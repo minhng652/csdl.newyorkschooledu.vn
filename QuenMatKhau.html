@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CƠ SỞ DỮ LIỆU NGÀNH GIÁO DỤC VÀ ĐÀO TẠO</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= HEADER ================= */
+        .head-bar {
+            background-color: #9b264b;
+            height: 84px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .img-logo {
+            width: 66px;
+            height: 66px;
+            margin-right: 12px;
+            object-fit: contain;
+        }
+
+        .title-banner {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .sub-text-lg {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 2px 0;
+            letter-spacing: 0.3px;
+        }
+
+        .text-logo-lg {
+            color: #ffea00;
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.3px;
+        }
+
+        .header-right .hotline {
+            color: #ffffff;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+        }
+
+        .form-recover {
+            width: 100%;
+            max-width: 680px;
+            background-color: #ffffff;
+            border: 1px solid #e2e2e2;
+            padding: 25px 40px 24px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        .form-recover-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+            color: #333;
+            margin: 0 0 22px 0;
+        }
+
+        .recovery-pass-lock {
+            font-size: 28px;
+            color: #9b264b;
+            margin-right: 10px;
+            top: -1px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .control-label {
+            text-align: right;
+            font-weight: 700;
+            font-size: 14px;
+            color: #333;
+            padding-right: 15px;
+            margin-bottom: 0;
+            cursor: default;
+            user-select: none;
+        }
+
+        .required-star {
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        /* ================= CUSTOM COMBOBOX ================= */
+        .telerik-combo {
+            position: relative;
+            width: 100%;
+        }
+
+        .telerik-combo-box {
+            display: flex;
+            width: 100%;
+            height: 36px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fff;
+            overflow: hidden;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .telerik-combo.open .telerik-combo-box {
+            border-color: #66afe9;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(102, 175, 233, 0.6);
+        }
+
+        .telerik-combo-input {
+            flex: 1;
+            height: 100%;
+            border: none;
+            outline: none;
+            padding: 6px 10px;
+            font-size: 14px;
+            color: #333;
+            background-color: #ffffff;
+            min-width: 0;
+        }
+
+        .telerik-combo-input.is-placeholder {
+            font-style: italic;
+            color: #555;
+        }
+
+        .telerik-combo-arrow {
+            width: 34px;
+            height: 100%;
+            border: none;
+            border-left: 1px solid #ccc;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            outline: none;
+            color: #333;
+            font-size: 10px;
+        }
+
+        .telerik-combo-arrow:hover {
+            background-color: #fafafa;
+        }
+
+        .telerik-combo.no-divider .telerik-combo-arrow {
+            border-left: none;
+            background-color: #ffffff;
+        }
+
+        .telerik-combo.no-divider .telerik-combo-arrow:hover {
+            background-color: #fafafa;
+        }
+
+        .telerik-combo.is-disabled .telerik-combo-box {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .telerik-combo.is-disabled .telerik-combo-input,
+        .telerik-combo.is-disabled .telerik-combo-arrow {
+            background-color: #f1f5f9;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        .telerik-combo.is-disabled .telerik-combo-dropdown {
+            display: none !important;
+        }
+
+        .telerik-combo-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            max-height: 295px;
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #c5c5c5;
+            border-radius: 3px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+            z-index: 9999;
+            margin-top: 2px;
+        }
+
+        .telerik-combo.open .telerik-combo-dropdown {
+            display: block;
+        }
+
+        .telerik-combo-dropdown::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .telerik-combo-dropdown::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .telerik-combo-dropdown::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        .telerik-combo-list {
+            list-style: none;
+            margin: 0;
+            padding: 4px 0;
+        }
+
+        .telerik-combo-item {
+            padding: 6px 14px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            line-height: 1.45;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .telerik-combo-item:hover,
+        .telerik-combo-item.active {
+            background-color: #eeeeee;
+            color: #000;
+        }
+
+        .telerik-combo-empty {
+            padding: 8px 14px;
+            font-size: 13px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .form-control {
+            height: 36px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            box-shadow: none;
+        }
+
+        .form-control:focus {
+            border-color: #9b264b;
+            box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 5px rgba(155, 38, 75, 0.3);
+        }
+
+        #txtUserName,
+        #txtEmail,
+        #txtOtpCode,
+        #txtNewPassword,
+        #txtConfirmPassword {
+            border-color: #ccc;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        #txtUserName:focus,
+        #txtEmail:focus,
+        #txtOtpCode:focus,
+        #txtNewPassword:focus,
+        #txtConfirmPassword:focus {
+            border-color: #1e88e5;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(30, 136, 229, 0.45);
+        }
+
+        /* Captcha row */
+        .captcha-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-captcha {
+            width: 170px;
+            height: 44px;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        .input-captcha::placeholder {
+            font-weight: 700;
+            color: #888;
+            text-transform: none;
+        }
+
+        #captchaCanvas {
+            border: none;
+            background-color: #fff;
+            height: 46px;
+            width: 210px;
+        }
+
+        .btn-refresh-captcha {
+            background: none;
+            border: none;
+            padding: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-refresh-captcha:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Submit Button */
+        .btn-recover {
+            background-color: #9b264b;
+            border: 2px solid #881f40;
+            color: #ffffff;
+            font-size: 15px;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-top: 4px;
+            transition: background-color 0.2s;
+            outline: none;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-recover:hover,
+        .btn-recover:focus,
+        .btn-recover:active {
+            background-color: #9b264b;
+            border: 2px solid #1e88e5;
+            color: #ffffff;
+            outline: none;
+            text-decoration: none;
+        }
+
+        .btn-secondary-link {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            color: #333;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            margin-top: 4px;
+            margin-left: 8px;
+        }
+
+        .btn-secondary-link:hover {
+            background-color: #f7f7f7;
+            color: #111;
+        }
+
+        .hint-box {
+            margin-top: 14px;
+            padding: 9px 12px;
+            background-color: #f8f9fa;
+            border-left: 3px solid #9b264b;
+            border-radius: 3px;
+            font-size: 12.5px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .otp-info-box {
+            background-color: #fdf6f8;
+            border: 1px solid #e6c2ce;
+            border-radius: 4px;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .otp-demo-badge {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background-color: #fff8dc;
+            border: 1px dashed #d4a017;
+            border-radius: 3px;
+            font-size: 13px;
+            color: #5c4300;
+        }
+
+        .otp-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-otp {
+            width: 180px;
+            height: 40px;
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 5px;
+            text-align: center;
+        }
+
+        .error-msg {
+            color: #ff0000;
+            font-size: 13px;
+            margin-top: 3px;
+            display: none;
+            line-height: 1.35;
+        }
+
+        .success-box {
+            text-align: center;
+            padding: 16px 10px;
+        }
+
+        .success-box h3 {
+            color: #1e7e34;
+            font-weight: 700;
+            margin-top: 0;
+        }
+
+        /* ================= VÒNG TRÒN XOAY CHÍNH GIỮA MÀN HÌNH KHI TẢI TRANG ================= */
+        .page-loader-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10050;
+        }
+
+        .page-loader-overlay.show {
+            display: flex;
+        }
+
+        .spinner-ring {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(155, 38, 75, 0.2);
+            border-top-color: #9b264b;
+            border-radius: 50%;
+            animation: spinCenterRing 0.75s linear infinite;
+        }
+
+        @keyframes spinCenterRing {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ================= TOAST LỖI ================= */
+        .toast-error-box {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            width: 440px;
+            max-width: calc(100vw - 32px);
+            background-color: rgba(207, 82, 73, 0.78);
+            color: rgba(255, 255, 255, 0.88);
+            border-radius: 4px;
+            padding: 16px 38px 18px 22px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+            display: none;
+            flex-direction: row;
+            align-items: center;
+            gap: 20px;
+            z-index: 10000;
+            transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .toast-error-box.show {
+            display: flex;
+        }
+
+        .toast-error-box:hover {
+            background-color: rgba(196, 56, 46, 0.98);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .toast-shield-icon {
+            flex-shrink: 0;
+            width: 30px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            opacity: 0.85;
+        }
+
+        .toast-error-box:hover .toast-shield-icon {
+            opacity: 1;
+        }
+
+        .toast-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 1.3;
+            margin-bottom: 4px;
+            color: inherit;
+        }
+
+        .toast-message {
+            font-size: 14.5px;
+            font-weight: 400;
+            line-height: 1.38;
+            color: inherit;
+        }
+
+        .toast-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 18px;
+            height: 18px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 18px;
+            text-align: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .toast-close-btn:hover,
+        .toast-error-box:hover .toast-close-btn {
+            color: #ffffff;
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            background-color: #9b264b;
+            padding: 10px 20px;
+            text-align: right;
+            width: 100%;
+        }
+
+        .title-footer {
+            color: #ffea00;
+            font-size: 15px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .thong-tin-ho-tro {
+            font-size: 13.5px;
+            color: #ffffff;
+        }
+
+        .thong-tin-ho-tro a,
+        .thong-tin-ho-tro .highlight-yellow {
+            color: #ffea00;
+            text-decoration: none;
+        }
+
+        .thong-tin-ho-tro a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 767px) {
+            .head-bar {
+                height: auto;
+                padding: 10px 15px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-right {
+                display: none;
+            }
+            .form-recover {
+                padding: 20px 15px;
+            }
+            .form-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .control-label {
+                text-align: left;
+                margin-bottom: 6px;
+            }
+            .captcha-row,
+            .otp-row {
+                flex-wrap: wrap;
+            }
+            .toast-error-box {
+                padding: 14px 34px 14px 16px;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- HEADER -->
+        <header class="head-bar">
+            <div class="header-left">
+                <div style="width: 75px; position: relative; z-index: 10;">
+                    <a href="login.aspx%3Fdv=3C.html" class="nav-loading-link">
+                        <img class="img-logo" src="https://truong.hanoi.edu.vn/images/CSDLDiaPhuong/HaNoi/logo.png" alt="Logo"/>
+                    </a>
+                </div>
+                <div class="title-banner">
+                    <span class="sub-text-lg">SỞ GIÁO DỤC VÀ ĐÀO TẠO THÀNH PHỐ HÀ NỘI</span>
+                    <span class="text-logo-lg">CƠ SỞ DỮ LIỆU NGÀNH GIÁO DỤC VÀ ĐÀO TẠO</span>
+                </div>
+            </div>
+            <div class="header-right hidden-xs hidden-sm">
+                <p class="hotline">HOTLINE: <b>19004740</b></p>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="form-recover">
+                <!-- BƯỚC 1: KIỂM TRA ĐƠN VỊ + TÀI KHOẢN + EMAIL + CAPTCHA -->
+                <form id="recoverForm" class="step-panel active" novalidate>
+                    <h2 class="form-recover-heading">
+                        <span class="glyphicon glyphicon-lock recovery-pass-lock"></span>
+                        Quên mật khẩu đăng nhập?
+                    </h2>
+
+                    <!-- 1. Sở GD&ĐT -->
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Sở GD&amp;ĐT <span class="required-star">(*)</span>
+                        </div>
+                        <div class="col-md-8">
+                            <div id="comboSoGD" class="telerik-combo"></div>
+                            <span class="error-msg" id="errSoGD">Thông tin bắt buộc</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Phường/Xã -->
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Phường/Xã
+                        </div>
+                        <div class="col-md-8">
+                            <div id="comboPhuongXa" class="telerik-combo"></div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Cấp học -->
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Cấp học
+                        </div>
+                        <div class="col-md-8">
+                            <div id="comboCapHoc" class="telerik-combo no-divider"></div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Đơn vị -->
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Đơn vị <span class="required-star">(*)</span>
+                        </div>
+                        <div class="col-md-8">
+                            <div id="comboDonVi" class="telerik-combo"></div>
+                            <span class="error-msg" id="errTruong">Thông tin bắt buộc</span>
+                        </div>
+                    </div>
+
+                    <!-- Tài khoản đăng nhập -->
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Tài khoản đăng nhập <span class="required-star">(*)</span>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" id="txtUserName" class="form-control" placeholder="Tài khoản đăng nhập" autocomplete="off" />
+                            <span class="error-msg" id="errUserName">Thông tin bắt buộc</span>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Email <span class="required-star">(*)</span>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="email" id="txtEmail" class="form-control" placeholder="Địa chỉ Email" autocomplete="off" />
+                            <span class="error-msg" id="errEmail">Thông tin bắt buộc</span>
+                        </div>
+                    </div>
+
+                    <!-- Mã xác nhận -->
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Mã xác nhận <span class="required-star">(*)</span>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="captcha-row">
+                                <input type="text" id="tbCaptcha" class="form-control input-captcha" placeholder="nhập mã xác nhận" autocomplete="off" />
+                                <canvas id="captchaCanvas" width="210" height="46"></canvas>
+                                <button type="button" id="btnRefreshCaptcha" class="btn-refresh-captcha" title="Mã xác nhận khác">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e88e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <span class="error-msg" id="errCaptcha">Thông tin bắt buộc</span>
+                        </div>
+                    </div>
+
+                    <!-- Button Submit -->
+                    <div class="form-group row" style="margin-bottom: 5px;">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-8">
+                            <button type="submit" class="btn btn-recover">Khôi phục mật khẩu</button>
+                            <div id="recoveryHintBox" class="hint-box"></div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- BƯỚC 2: TRANG GỬI & XÁC THỰC MÃ XÁC THỰC 6 SỐ QUA EMAIL -->
+                <form id="otpForm" class="step-panel" novalidate>
+                    <h2 class="form-recover-heading">
+                        <span class="glyphicon glyphicon-envelope recovery-pass-lock"></span>
+                        Xác thực mã OTP qua Email
+                    </h2>
+
+                    <div class="otp-info-box">
+                        <div>Tài khoản: <strong id="lblVerifiedUser"></strong></div>
+                        <div>Đơn vị: <strong id="lblVerifiedSchool"></strong></div>
+                        <div>Mã xác thực 6 số đã được gửi tới email: <strong id="lblVerifiedEmail"></strong></div>
+                        <div class="otp-demo-badge">
+                            Mã OTP hệ thống vừa tạo (mô phỏng gửi mail): <strong id="lblDemoOtpCode">------</strong>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Mã xác thực 6 số <span class="required-star">(*)</span>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="otp-row">
+                                <input type="text" id="txtOtpCode" class="form-control input-otp" maxlength="6" placeholder="000000" autocomplete="off" />
+                                <button type="button" id="btnResendOtp" class="btn btn-default">Gửi lại mã</button>
+                            </div>
+                            <span class="error-msg" id="errOtp">Vui lòng nhập đủ 6 chữ số xác thực</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group row" style="margin-bottom: 5px;">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-8">
+                            <button type="submit" class="btn btn-recover">Xác nhận mã</button>
+                            <button type="button" id="btnBackToStep1" class="btn btn-secondary-link">Quay lại</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- BƯỚC 3: TRANG KHỞI TẠO MẬT KHẨU MỚI -->
+                <form id="resetPasswordForm" class="step-panel" novalidate>
+                    <h2 class="form-recover-heading">
+                        <span class="glyphicon glyphicon-edit recovery-pass-lock"></span>
+                        Khởi tạo mật khẩu mới
+                    </h2>
+
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Mật khẩu mới <span class="required-star">(*)</span>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="password" id="txtNewPassword" class="form-control" placeholder="Nhập mật khẩu mới (tối thiểu 6 ký tự)" autocomplete="new-password" />
+                            <span class="error-msg" id="errNewPassword">Mật khẩu mới phải có ít nhất 6 ký tự</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-md-4 control-label">
+                            Nhập lại mật khẩu <span class="required-star">(*)</span>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="password" id="txtConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" />
+                            <span class="error-msg" id="errConfirmPassword">Mật khẩu nhập lại không khớp</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group row" style="margin-bottom: 5px;">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-8">
+                            <button type="submit" class="btn btn-recover">Lưu mật khẩu mới</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- HOÀN TẤT -->
+                <div id="donePanel" class="step-panel">
+                    <div class="success-box">
+                        <span class="glyphicon glyphicon-ok-circle" style="font-size: 46px; color: #1e7e34; margin-bottom: 10px;"></span>
+                        <h3>Khởi tạo mật khẩu mới thành công!</h3>
+                        <p>Mật khẩu cho tài khoản <strong id="lblDoneUser"></strong> đã được cập nhật.</p>
+                        <a href="login.aspx%3Fdv=3C.html" id="btnBackToLogin" class="btn btn-recover nav-loading-link" style="margin-top: 10px;">Quay lại trang đăng nhập</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span class="title-footer">CƠ SỞ DỮ LIỆU NGÀNH GIÁO DỤC VÀ ĐÀO TẠO</span>
+            <div class="thong-tin-ho-tro">
+                <span>Hỗ trợ trực tuyến: </span>
+                <span class="highlight-yellow">Hotline: 19004740</span>
+                - <a href="http://www.quangich.com/home/vn/upload/info/attach/13113069258761_TeamViewer.rar">Teamviewer</a>
+                - <a href="http://dl2.ultraviewer.net/UltraViewer_setup_6.1_vi.exe">Ultraviewer</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- VÒNG TRÒN XOAY CHÍNH GIỮA MÀN HÌNH KHI TẢI TRANG -->
+    <div id="pageLoaderOverlay" class="page-loader-overlay" aria-hidden="true">
+        <div class="spinner-ring"></div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO LỖI -->
+    <div id="toastError" class="toast-error-box" role="alert">
+        <div class="toast-shield-icon">
+            <svg width="30" height="34" viewBox="0 0 30 34" fill="none">
+                <path d="M15 2L3 7.2V16.2C3 24.1 8.12 31.3 15 33C21.88 31.3 27 24.1 27 16.2V7.2L15 2Z" fill="#ffffff"/>
+                <rect x="13.4" y="8.5" width="3.2" height="10.8" rx="1.6" fill="rgba(207, 82, 73, 0.88)"/>
+                <circle cx="15" cy="23.2" r="1.85" fill="rgba(207, 82, 73, 0.88)"/>
+            </svg>
+        </div>
+        <div class="toast-content">
+            <div id="toastTitle" class="toast-title">Lỗi</div>
+            <div id="toastMessage" class="toast-message">Sai mã xác nhận, vui lòng thử lại.</div>
+        </div>
+        <button type="button" id="btnCloseToast" class="toast-close-btn" aria-label="Đóng">&times;</button>
+    </div>
+
+    <script>
+        // ĐỔI TÀI KHOẢN, EMAIL VÀ ĐƠN VỊ HỢP LỆ TẠI ĐÂY
+        const VALID_RECOVERY_ACCOUNT = {
+            so: "HaNoi",
+            phuong: "BaDinh",
+            cap: "THCS",
+            donVi: "THCS_BD_01",
+            username: "0399452011",
+            email: "gminh6757@gmail.com"
+        };
+
+        const dataSoGD = [
+            { value: "TruongTrucThuocBo", label: "Trường trực thuộc bộ" },
+            { value: "HaNoi", label: "Sở Giáo dục và Đào tạo Hà Nội" },
+            { value: "CaoBang", label: "Sở Giáo dục và Đào tạo Cao Bằng" },
+            { value: "TuyenQuang", label: "Sở Giáo dục và Đào tạo Tuyên Quang" },
+            { value: "DienBien", label: "Sở Giáo dục và Đào tạo Điện Biên" },
+            { value: "LaiChau", label: "Sở Giáo dục và Đào tạo Lai Châu" },
+            { value: "SonLa", label: "Sở Giáo dục và Đào tạo Sơn La" },
+            { value: "LaoCai", label: "Sở Giáo dục và Đào tạo Lào Cai" },
+            { value: "ThaiNguyen", label: "Sở Giáo dục và Đào tạo Thái Nguyên" },
+            { value: "LangSon", label: "Sở Giáo dục và Đào tạo Lạng Sơn" },
+            { value: "QuangNinh", label: "Sở Giáo dục và Đào tạo Quảng Ninh" },
+            { value: "BacNinh", label: "Sở Giáo dục và Đào tạo Bắc Ninh" },
+            { value: "PhuTho", label: "Sở Giáo dục và Đào tạo Phú Thọ" },
+            { value: "HaiPhong", label: "Sở Giáo dục và Đào tạo Hải Phòng" },
+            { value: "HungYen", label: "Sở Giáo dục và Đào tạo Hưng Yên" },
+            { value: "NinhBinh", label: "Sở Giáo dục và Đào tạo Ninh Bình" },
+            { value: "ThanhHoa", label: "Sở Giáo dục và Đào tạo Thanh Hóa" },
+            { value: "NgheAn", label: "Sở Giáo dục và Đào tạo Nghệ An" },
+            { value: "HaTinh", label: "Sở Giáo dục và Đào tạo Hà Tĩnh" },
+            { value: "QuangTri", label: "Sở Giáo dục và Đào tạo Quảng Trị" },
+            { value: "ThuaThienHue", label: "Sở Giáo dục và Đào tạo Thừa Thiên Huế" },
+            { value: "DaNang", label: "Sở Giáo dục và Đào tạo Đà Nẵng" },
+            { value: "QuangNgai", label: "Sở Giáo dục và Đào tạo Quảng Ngãi" },
+            { value: "GiaLai", label: "Sở Giáo dục và Đào tạo Gia Lai" },
+            { value: "KhanhHoa", label: "Sở Giáo dục và Đào tạo Khánh Hòa" },
+            { value: "DakLak", label: "Sở Giáo dục và Đào tạo Đăk Lăk" },
+            { value: "LamDong", label: "Sở Giáo dục và Đào tạo Lâm Đồng" },
+            { value: "DongNai", label: "Sở Giáo dục và Đào tạo Đồng Nai" },
+            { value: "HoChiMinh", label: "Sở Giáo dục và Đào tạo Hồ Chí Minh" },
+            { value: "TayNinh", label: "Sở Giáo dục và Đào tạo Tây Ninh" },
+            { value: "DongThap", label: "Sở Giáo dục và Đào tạo Đồng Tháp" },
+            { value: "VinhLong", label: "Sở Giáo dục và Đào tạo Vĩnh Long" },
+            { value: "AnGiang", label: "Sở Giáo dục và Đào tạo An Giang" },
+            { value: "CanTho", label: "Sở Giáo dục và Đào tạo Cần Thơ" },
+            { value: "CaMau", label: "Sở Giáo dục và Đào tạo Cà Mau" }
+        ];
+
+        const phuongXaBySo = {
+            "HaNoi": [
+                { value: "TTTS", label: "Trường trực thuộc sở" },
+                { value: "BaDinh", label: "Phường Ba Đình" },
+                { value: "BachMai", label: "Phường Bạch Mai" },
+                { value: "BoDe", label: "Phường Bồ Đề" },
+                { value: "CauGiay", label: "Phường Cầu Giấy" },
+                { value: "ChuongMy", label: "Phường Chương Mỹ" },
+                { value: "CuaNam", label: "Phường Cửa Nam" },
+                { value: "DaiMo", label: "Phường Đại Mỗ" },
+                { value: "DinhCong", label: "Phường Định Công" },
+                { value: "DongDa", label: "Phường Đống Đa" },
+                { value: "DongNgac", label: "Phường Đông Ngạc" },
+                { value: "DuongNoi", label: "Phường Dương Nội" },
+                { value: "GiangVo", label: "Phường Giảng Võ" },
+                { value: "HaDong", label: "Phường Hà Đông" },
+                { value: "HaiBaTrung", label: "Phường Hai Bà Trưng" },
+                { value: "HoanKiem", label: "Phường Hoàn Kiếm" },
+                { value: "HoangLiet", label: "Phường Hoàng Liệt" },
+                { value: "HongHa", label: "Phường Hồng Hà" },
+                { value: "KhuongDinh", label: "Phường Khương Đình" },
+                { value: "KienHung", label: "Phường Kiến Hưng" },
+                { value: "KimLien", label: "Phường Kim Liên" },
+                { value: "Lang", label: "Phường Láng" },
+                { value: "LinhNam", label: "Phường Lĩnh Nam" },
+                { value: "LongBien", label: "Phường Long Biên" },
+                { value: "NghiaDo", label: "Phường Nghĩa Đô" },
+                { value: "NgocHa", label: "Phường Ngọc Hà" },
+                { value: "OChoDua", label: "Phường Ô Chợ Dừa" },
+                { value: "PhuDien", label: "Phường Phú Diễn" },
+                { value: "PhuThuong", label: "Phường Phú Thượng" },
+                { value: "PhucLoi", label: "Phường Phúc Lợi" },
+                { value: "PhuongLiet", label: "Phường Phương Liệt" },
+                { value: "SonTay", label: "Phường Sơn Tây" },
+                { value: "TayHo", label: "Phường Tây Hồ" },
+                { value: "TayMo", label: "Phường Tây Mỗ" },
+                { value: "TayTuu", label: "Phường Tây Tựu" },
+                { value: "ThanhLiet", label: "Phường Thanh Liệt" },
+                { value: "ThanhXuan", label: "Phường Thanh Xuân" },
+                { value: "ThuongCat", label: "Phường Thượng Cát" },
+                { value: "TuLiem", label: "Phường Từ Liêm" },
+                { value: "TungThien", label: "Phường Tùng Thiện" },
+                { value: "TuongMai", label: "Phường Tương Mai" },
+                { value: "VanMieuQuocTuGiam", label: "Phường Văn Miếu - Quốc Tử Giám" },
+                { value: "VietHung", label: "Phường Việt Hưng" },
+                { value: "VinhHung", label: "Phường Vĩnh Hưng" },
+                { value: "VinhTuy", label: "Phường Vĩnh Tuy" },
+                { value: "XuanDinh", label: "Phường Xuân Đỉnh" },
+                { value: "XuanPhuong", label: "Phường Xuân Phương" },
+                { value: "YenHoa", label: "Phường Yên Hoà" },
+                { value: "YenNghia", label: "Phường Yên Nghĩa" },
+                { value: "YenSo", label: "Phường Yên Sở" },
+                { value: "Ankhanh", label: "Xã An Khánh" },
+                { value: "BaVi", label: "Xã Ba Vì" },
+                { value: "BatBat", label: "Xã Bất Bạt" },
+                { value: "BatTrang", label: "Xã Bát Tràng" },
+                { value: "BinhMinh", label: "Xã Bình Minh" },
+                { value: "ChuongDuong", label: "Xã Chương Dương" },
+                { value: "ChuyenMy", label: "Xã Chuyên Mỹ" },
+                { value: "CoDo", label: "Xã Cổ Đô" },
+                { value: "DaPhuc", label: "Xã Đa Phúc" },
+                { value: "DaiThanh", label: "Xã Đại Thanh" },
+                { value: "DaiXuyen", label: "Xã Đại Xuyên" },
+                { value: "DanHoa", label: "Xã Dân Hoà" },
+                { value: "DanPhuong", label: "Xã Đan Phượng" },
+                { value: "DoaiPhuong", label: "Xã Đoài Phương" },
+                { value: "DongAnh", label: "Xã Đông Anh" },
+                { value: "DuongHoa", label: "Xã Dương Hoà" },
+                { value: "GiaLam", label: "Xã Gia Lâm" },
+                { value: "HaBang", label: "Xã Hạ Bằng" },
+                { value: "HatMon", label: "Xã Hát Môn" },
+                { value: "HoaLac", label: "Xã Hoà Lạc" },
+                { value: "HoaPhu", label: "Xã Hoà Phú" },
+                { value: "HoaXa", label: "Xã Hoà Xá" },
+                { value: "HoaiDuc", label: "Xã Hoài Đức" },
+                { value: "HongSon", label: "Xã Hồng Sơn" },
+                { value: "HongVan", label: "Xã Hồng Vân" },
+                { value: "HungDao", label: "Xã Hưng Đạo" },
+                { value: "HuongSon", label: "Xã Hương Sơn" },
+                { value: "KieuPhu", label: "Xã Kiều Phú" },
+                { value: "KimAnh", label: "Xã Kim Anh" },
+                { value: "LienMinh", label: "Xã Liên Minh" },
+                { value: "MeLinh", label: "Xã Mê Linh" },
+                { value: "MinhChau", label: "Xã Minh Châu" },
+                { value: "MyDuc", label: "Xã Mỹ Đức" },
+                { value: "NamPhu", label: "Xã Nam Phù" },
+                { value: "NgocHoi", label: "Xã Ngọc Hồi" },
+                { value: "NoiBai", label: "Xã Nội Bài" },
+                { value: "ODien", label: "Xã Ô Diên" },
+                { value: "PhuCat", label: "Xã Phú Cát" },
+                { value: "PhuDong", label: "Xã Phù Đổng" },
+                { value: "PhuNghia", label: "Xã Phú Nghĩa" },
+                { value: "PhuXuyen", label: "Xã Phú Xuyên" },
+                { value: "PhucLoc", label: "Xã Phúc Lộc" },
+                { value: "PhucSon", label: "Xã Phúc Sơn" },
+                { value: "PhucThinh", label: "Xã Phúc Thịnh" },
+                { value: "PhuongDuc", label: "Xã Phượng Dực" },
+                { value: "QuangBi", label: "Xã Quảng Bị" },
+                { value: "QuangMinh", label: "Xã Quang Minh" },
+                { value: "QuangOai", label: "Xã Quảng Oai" },
+                { value: "QuocOai", label: "Xã Quốc Oai" },
+                { value: "SocSon", label: "Xã Sóc Sơn" },
+                { value: "SonDong", label: "Xã Sơn Đồng" },
+                { value: "SuoiHai", label: "Xã Suối Hai" },
+                { value: "TamHung", label: "Xã Tam Hưng" },
+                { value: "TayPhuong", label: "Xã Tây Phương" },
+                { value: "ThachThat", label: "Xã Thạch Thất" },
+                { value: "ThanhOai", label: "Xã Thanh Oai" },
+                { value: "ThanhTri", label: "Xã Thanh Trì" },
+                { value: "ThienLoc", label: "Xã Thiên Lộc" },
+                { value: "ThuLam", label: "Xã Thư Lâm" },
+                { value: "ThuanAn", label: "Thuận An" },
+                { value: "ThuongTin", label: "Xã Thường Tín" },
+                { value: "TienThang", label: "Xã Tiến Thắng" },
+                { value: "TranPhu", label: "Xã Trần Phú" },
+                { value: "TrungGia", label: "Xã Trung Giã" },
+                { value: "UngHoa", label: "Xã Ứng Hoà" },
+                { value: "UngThien", label: "Xã Ứng Thiên" },
+                { value: "VanDinh", label: "Xã Vân Đình" },
+                { value: "VatLai", label: "Xã Vật Lại" },
+                { value: "VinhThanh", label: "Xã Vĩnh Thanh" },
+                { value: "XuanMai", label: "Xã Xuân Mai" },
+                { value: "YenBai", label: "Xã Yên Bài" },
+                { value: "YenLang", label: "Xã Yên Lãng" },
+                { value: "YenXuan", label: "Xã Yên Xuân" }
+            ],
+            "HoChiMinh": [
+                { value: "BenNghe", label: "Phường Bến Nghé" },
+                { value: "VoThiSau", label: "Phường Võ Thị Sáu" },
+                { value: "ThuDuc", label: "Phường Thủ Đức" }
+            ],
+            "DaNang": [
+                { value: "HaiChau", label: "Phường Hải Châu" },
+                { value: "ThanhKhe", label: "Phường Thanh Khê" }
+            ]
+        };
+
+        const dataCapHoc = [
+            { value: "MN", label: "Mầm non" },
+            { value: "TH", label: "Tiểu học" },
+            { value: "THCS", label: "Trung học cơ sở" },
+            { value: "THPT", label: "Trung học phổ thông" },
+            { value: "GDTX", label: "Giáo dục thường xuyên" }
+        ];
+
+        const dataTruong = [
+            { so: "HaNoi", phuong: "BaDinh", cap: "MN", value: "MN_BD_01", label: "Trường Mầm non Ba Đình" },
+            { so: "HaNoi", phuong: "BaDinh", cap: "MN", value: "MN_BD_02", label: "Trường Mầm non Họa Mi Ba Đình" },
+            { so: "HaNoi", phuong: "BaDinh", cap: "TH", value: "TH_BD_01", label: "Trường Tiểu học Ba Đình" },
+            { so: "HaNoi", phuong: "BaDinh", cap: "TH", value: "TH_BD_02", label: "Trường Tiểu học Hoàng Diệu" },
+            { so: "HaNoi", phuong: "BaDinh", cap: "THCS", value: "THCS_BD_01", label: "Trường Trung học cơ sở Ba Đình" },
+            { so: "HaNoi", phuong: "BaDinh", cap: "THCS", value: "THCS_BD_02", label: "Trường Trung học cơ sở Nguyễn Công Trứ" },
+            { so: "HaNoi", phuong: "BaDinh", cap: "THPT", value: "THPT_BD_01", label: "Trường Trung học phổ thông Nguyễn Trãi - Ba Đình" },
+
+            { so: "HaNoi", phuong: "HoanKiem", cap: "MN", value: "MN_HK_01", label: "Trường Mầm non Chim Non" },
+            { so: "HaNoi", phuong: "HoanKiem", cap: "TH", value: "TH_HK_01", label: "Trường Tiểu học Trưng Vương" },
+            { so: "HaNoi", phuong: "HoanKiem", cap: "THCS", value: "THCS_HK_01", label: "Trường Trung học cơ sở Ngô Sĩ Liên" },
+            { so: "HaNoi", phuong: "HoanKiem", cap: "THPT", value: "THPT_HK_01", label: "Trường Trung học phổ thông Việt Đức" },
+
+            { so: "HaNoi", phuong: "CauGiay", cap: "MN", value: "MN_CG_01", label: "Trường Mầm non Hoa Hồng" },
+            { so: "HaNoi", phuong: "CauGiay", cap: "TH", value: "TH_CG_01", label: "Trường Tiểu học Dịch Vọng A" },
+            { so: "HaNoi", phuong: "CauGiay", cap: "THCS", value: "THCS_CG_01", label: "Trường Trung học cơ sở Cầu Giấy" },
+            { so: "HaNoi", phuong: "CauGiay", cap: "THPT", value: "THPT_CG_01", label: "Trường Trung học phổ thông Yên Hòa" },
+
+            { so: "HaNoi", phuong: "DongDa", cap: "MN", value: "MN_DD_01", label: "Trường Mầm non Mầm Non A" },
+            { so: "HaNoi", phuong: "DongDa", cap: "TH", value: "TH_DD_01", label: "Trường Tiểu học Khương Thượng" },
+            { so: "HaNoi", phuong: "DongDa", cap: "THCS", value: "THCS_DD_01", label: "Trường Trung học cơ sở Đống Đa" },
+            { so: "HaNoi", phuong: "DongDa", cap: "THPT", value: "THPT_DD_01", label: "Trường Trung học phổ thông Kim Liên" },
+
+            { so: "HaNoi", phuong: "TayHo", cap: "THCS", value: "THCS_TH_01", label: "Trường Trung học cơ sở Tây Hồ" },
+            { so: "HaNoi", phuong: "LongBien", cap: "THCS", value: "THCS_LB_01", label: "Trường Trung học cơ sở Long Biên" },
+            { so: "HaNoi", phuong: "HaiBaTrung", cap: "THCS", value: "THCS_HBT_01", label: "Trường Trung học cơ sở Trưng Nhị" },
+            { so: "HaNoi", phuong: "HoangMai", cap: "THCS", value: "THCS_HM_01", label: "Trường Trung học cơ sở Hoàng Mai" },
+            { so: "HaNoi", phuong: "ThanhXuan", cap: "THCS", value: "THCS_TX_01", label: "Trường Trung học cơ sở Thanh Xuân" },
+            { so: "HaNoi", phuong: "HaDong", cap: "THCS", value: "THCS_HD_01", label: "Trường Trung học cơ sở Hà Đông" },
+            { so: "HaNoi", phuong: "Lang", cap: "THCS", value: "THCS_L_01", label: "Trường Trung học cơ sở Láng Thượng" },
+
+            { so: "HoChiMinh", phuong: "BenNghe", cap: "THCS", value: "THCS_HCM_01", label: "Trường Trung học cơ sở Minh Đức" },
+            { so: "DaNang", phuong: "HaiChau", cap: "THCS", value: "THCS_DN_01", label: "Trường Trung học cơ sở Nguyễn Huệ" }
+        ];
+
+        (function renderRecoveryHint() {
+            const soLabel = (dataSoGD.find(x => x.value === VALID_RECOVERY_ACCOUNT.so) || {}).label || VALID_RECOVERY_ACCOUNT.so;
+            const phuongLabel = ((phuongXaBySo[VALID_RECOVERY_ACCOUNT.so] || []).find(x => x.value === VALID_RECOVERY_ACCOUNT.phuong) || {}).label || VALID_RECOVERY_ACCOUNT.phuong;
+            const capLabel = (dataCapHoc.find(x => x.value === VALID_RECOVERY_ACCOUNT.cap) || {}).label || VALID_RECOVERY_ACCOUNT.cap;
+            const truongLabel = (dataTruong.find(x => x.value === VALID_RECOVERY_ACCOUNT.donVi) || {}).label || VALID_RECOVERY_ACCOUNT.donVi;
+
+            document.getElementById("recoveryHintBox").innerHTML =
+                `<strong>Gợi ý test:</strong> Sở: <b>${soLabel}</b> | Phường/Xã: <b>${phuongLabel}</b> | Cấp: <b>${capLabel}</b> | Đơn vị: <b>${truongLabel}</b> | TK: <b>${VALID_RECOVERY_ACCOUNT.username}</b> | Email: <b>${VALID_RECOVERY_ACCOUNT.email}</b>`;
+        })();
+
+        const allCombos = [];
+
+        function createTelerikCombo(containerId, options) {
+            const container = document.getElementById(containerId);
+            const placeholder = options.placeholder || "";
+            let items = options.items || [];
+            let selectedValue = options.defaultValue || "";
+            let selectedLabel = options.defaultLabel || "";
+            let isDisabled = Boolean(options.disabled);
+            const onChange = options.onChange || null;
+
+            container.innerHTML = `
+                <div class="telerik-combo-box">
+                    <input type="text" class="telerik-combo-input" autocomplete="off" />
+                    <button type="button" class="telerik-combo-arrow" tabindex="-1">&#9660;</button>
+                </div>
+                <div class="telerik-combo-dropdown">
+                    <ul class="telerik-combo-list"></ul>
+                </div>
+            `;
+
+            const input = container.querySelector(".telerik-combo-input");
+            const arrow = container.querySelector(".telerik-combo-arrow");
+            const listEl = container.querySelector(".telerik-combo-list");
+
+            function syncDisplay() {
+                if (selectedLabel) {
+                    input.value = selectedLabel;
+                    input.classList.remove("is-placeholder");
+                } else {
+                    input.value = placeholder;
+                    input.classList.toggle("is-placeholder", Boolean(placeholder));
+                }
+            }
+
+            function renderList(filterText = "") {
+                const query = filterText.trim().toLowerCase();
+                const filtered = query
+                    ? items.filter(it => it.label.toLowerCase().includes(query))
+                    : items;
+
+                listEl.innerHTML = "";
+                if (filtered.length === 0) {
+                    const li = document.createElement("li");
+                    li.className = "telerik-combo-empty";
+                    li.textContent = "Không có dữ liệu phù hợp";
+                    listEl.appendChild(li);
+                    return;
+                }
+
+                filtered.forEach(it => {
+                    const li = document.createElement("li");
+                    li.className = "telerik-combo-item" + (it.value === selectedValue ? " active" : "");
+                    li.textContent = it.label;
+                    li.addEventListener("mousedown", function (e) {
+                        e.preventDefault();
+                        if (isDisabled) return;
+                        selectedValue = it.value;
+                        selectedLabel = it.label;
+                        syncDisplay();
+                        closeMenu();
+                        if (typeof onChange === "function") {
+                            onChange(selectedValue, selectedLabel);
+                        }
+                    });
+                    listEl.appendChild(li);
+                });
+            }
+
+            function openMenu(clearInput = false) {
+                if (isDisabled) return;
+                allCombos.forEach(c => {
+                    if (c !== api) c.close();
+                });
+                if (clearInput) {
+                    input.value = "";
+                    input.classList.remove("is-placeholder");
+                    renderList("");
+                } else {
+                    renderList(input.value === placeholder ? "" : input.value);
+                }
+                container.classList.add("open");
+            }
+
+            function closeMenu() {
+                container.classList.remove("open");
+                syncDisplay();
+            }
+
+            function setDisabled(disabled) {
+                isDisabled = Boolean(disabled);
+                container.classList.toggle("is-disabled", isDisabled);
+                input.disabled = isDisabled;
+                arrow.disabled = isDisabled;
+                if (isDisabled) {
+                    selectedValue = "";
+                    selectedLabel = "";
+                    container.classList.remove("open");
+                    syncDisplay();
+                }
+            }
+
+            input.addEventListener("focus", function () {
+                if (!isDisabled) openMenu(true);
+            });
+
+            input.addEventListener("input", function () {
+                if (isDisabled) return;
+                if (!container.classList.contains("open")) {
+                    container.classList.add("open");
+                }
+                renderList(this.value);
+            });
+
+            input.addEventListener("blur", function () {
+                setTimeout(() => {
+                    if (!container.contains(document.activeElement)) {
+                        closeMenu();
+                    }
+                }, 120);
+            });
+
+            arrow.addEventListener("mousedown", function (e) {
+                e.preventDefault();
+                if (isDisabled) return;
+                if (container.classList.contains("open")) {
+                    closeMenu();
+                    input.blur();
+                } else {
+                    input.focus();
+                    openMenu(true);
+                }
+            });
+
+            syncDisplay();
+            renderList("");
+            setDisabled(isDisabled);
+
+            const api = {
+                getValue: () => selectedValue,
+                getLabel: () => selectedLabel,
+                setItems: (newItems, resetValue = true) => {
+                    items = newItems || [];
+                    if (resetValue) {
+                        selectedValue = "";
+                        selectedLabel = "";
+                        syncDisplay();
+                    }
+                    renderList("");
+                },
+                setDisabled,
+                close: closeMenu
+            };
+            allCombos.push(api);
+            return api;
+        }
+
+        function isKhoaPhuongCapHoc(capVal) {
+            return capVal === "THPT" || capVal === "GDTX";
+        }
+
+        function filterTruongList() {
+            const soVal = comboSo.getValue();
+            const capVal = comboCap.getValue();
+            const khoaPhuong = isKhoaPhuongCapHoc(capVal);
+
+            comboPhuong.setDisabled(khoaPhuong);
+            const phuongVal = khoaPhuong ? "" : comboPhuong.getValue();
+
+            let filtered = dataTruong.filter(t => {
+                if (soVal && t.so !== soVal) return false;
+                if (phuongVal && t.phuong !== phuongVal) return false;
+                if (capVal && t.cap !== capVal) return false;
+                return true;
+            });
+
+            comboDonVi.setItems(filtered, true);
+        }
+
+        const comboSo = createTelerikCombo("comboSoGD", {
+            placeholder: "Chọn sở",
+            items: dataSoGD,
+            onChange: function (soVal) {
+                const dsPhuong = phuongXaBySo[soVal] || [];
+                comboPhuong.setItems(dsPhuong, true);
+                filterTruongList();
+            }
+        });
+
+        const comboPhuong = createTelerikCombo("comboPhuongXa", {
+            placeholder: "Chọn Phường/Xã",
+            items: [],
+            onChange: function () {
+                filterTruongList();
+            }
+        });
+
+        const comboCap = createTelerikCombo("comboCapHoc", {
+            placeholder: "",
+            defaultValue: "MN",
+            defaultLabel: "Mầm non",
+            items: dataCapHoc,
+            onChange: function () {
+                filterTruongList();
+            }
+        });
+
+        const comboDonVi = createTelerikCombo("comboDonVi", {
+            placeholder: "Chọn trường",
+            items: []
+        });
+
+        filterTruongList();
+
+        document.addEventListener("click", function (e) {
+            allCombos.forEach(c => {
+                const el = document.getElementById(
+                    c === comboSo ? "comboSoGD" :
+                    c === comboPhuong ? "comboPhuongXa" :
+                    c === comboCap ? "comboCapHoc" : "comboDonVi"
+                );
+                if (el && !el.contains(e.target)) {
+                    c.close();
+                }
+            });
+        });
+
+        const captchaInputEl = document.getElementById("tbCaptcha");
+        captchaInputEl.addEventListener("input", function () {
+            const cleaned = this.value
+                .replace(/[^A-Za-z0-9]/g, "")
+                .toUpperCase();
+            if (this.value !== cleaned) {
+                this.value = cleaned;
+            }
+        });
+
+        let currentCaptcha = "";
+        const canvas = document.getElementById("captchaCanvas");
+        const ctx = canvas.getContext("2d");
+
+        function generateCaptcha() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            currentCaptcha = "";
+            for (let i = 0; i < 8; i++) {
+                currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < 160; i++) {
+                ctx.fillStyle = "#111111";
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                ctx.fillRect(x, y, 2, 2);
+            }
+
+            ctx.font = "bold 26px 'Courier New', monospace";
+            ctx.fillStyle = "#000000";
+            ctx.textBaseline = "middle";
+
+            for (let i = 0; i < currentCaptcha.length; i++) {
+                const char = currentCaptcha[i];
+                const x = 14 + i * 24;
+                const y = 24 + (i % 2 === 0 ? 3 : -3);
+                const angle = (i % 2 === 0 ? -0.15 : 0.15);
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.fillText(char, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        generateCaptcha();
+
+        document.getElementById("btnRefreshCaptcha").addEventListener("click", () => {
+            generateCaptcha();
+        });
+
+        const toastEl = document.getElementById("toastError");
+        const toastTitleEl = document.getElementById("toastTitle");
+        const toastMessageEl = document.getElementById("toastMessage");
+        let toastTimer = null;
+
+        function clearToasts() {
+            toastEl.classList.remove("show");
+            if (toastTimer) {
+                clearTimeout(toastTimer);
+                toastTimer = null;
+            }
+        }
+
+        function showErrorToast(message, title = "Lỗi") {
+            clearToasts();
+            toastTitleEl.textContent = title;
+            toastMessageEl.textContent = message;
+            toastEl.classList.add("show");
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove("show");
+            }, 6000);
+        }
+
+        document.getElementById("btnCloseToast").addEventListener("click", () => {
+            clearToasts();
+        });
+
+        function showError(id, message) {
+            const el = document.getElementById(id);
+            el.textContent = message;
+            el.style.display = "block";
+        }
+
+        // Vòng xoay tròn chính giữa màn hình khi tải qua mỗi trang/bước
+        const pageLoaderEl = document.getElementById("pageLoaderOverlay");
+        function showPageSpinner(show) {
+            pageLoaderEl.classList.toggle("show", Boolean(show));
+            pageLoaderEl.setAttribute("aria-hidden", show ? "false" : "true");
+        }
+
+        function navigateToStep(stepId, afterLoadCallback) {
+            clearToasts();
+            showPageSpinner(true);
+            setTimeout(() => {
+                document.querySelectorAll(".step-panel").forEach(panel => {
+                    panel.classList.remove("active");
+                });
+                const target = document.getElementById(stepId);
+                if (target) {
+                    target.classList.add("active");
+                }
+                showPageSpinner(false);
+                if (typeof afterLoadCallback === "function") {
+                    afterLoadCallback();
+                }
+            }, 500);
+        }
+
+        // Khi bấm link chuyển sang trang khác (ví dụ Quay lại trang đăng nhập)
+        document.querySelectorAll("a.nav-loading-link").forEach(link => {
+            link.addEventListener("click", function (e) {
+                const href = this.getAttribute("href");
+                if (!href || href === "#") return;
+                e.preventDefault();
+                showPageSpinner(true);
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 450);
+            });
+        });
+
+        let currentOtpCode = "";
+        let resendCountdownTimer = null;
+
+        function generateSixDigitOtp() {
+            let otp = "";
+            for (let i = 0; i < 6; i++) {
+                otp += Math.floor(Math.random() * 10);
+            }
+            currentOtpCode = otp;
+            document.getElementById("lblDemoOtpCode").textContent = otp;
+            startResendCountdown();
+        }
+
+        function startResendCountdown() {
+            const btnResend = document.getElementById("btnResendOtp");
+            let secondsLeft = 60;
+            btnResend.disabled = true;
+            btnResend.textContent = `Gửi lại mã (${secondsLeft}s)`;
+
+            if (resendCountdownTimer) {
+                clearInterval(resendCountdownTimer);
+            }
+
+            resendCountdownTimer = setInterval(() => {
+                secondsLeft -= 1;
+                if (secondsLeft <= 0) {
+                    clearInterval(resendCountdownTimer);
+                    resendCountdownTimer = null;
+                    btnResend.disabled = false;
+                    btnResend.textContent = "Gửi lại mã";
+                } else {
+                    btnResend.textContent = `Gửi lại mã (${secondsLeft}s)`;
+                }
+            }, 1000);
+        }
+
+        // BƯỚC 1: Kiểm tra đủ thông tin, đúng đơn vị, tài khoản, email & captcha -> Chuyển sang trang OTP
+        document.getElementById("recoverForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            let hasEmptyRequired = false;
+
+            const userName = document.getElementById("txtUserName");
+            const email = document.getElementById("txtEmail");
+            const captchaInput = document.getElementById("tbCaptcha");
+
+            document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+            clearToasts();
+
+            if (!comboSo.getValue()) {
+                showError("errSoGD", "Thông tin bắt buộc");
+                hasEmptyRequired = true;
+            }
+            if (!comboDonVi.getValue()) {
+                showError("errTruong", "Thông tin bắt buộc");
+                hasEmptyRequired = true;
+            }
+            if (!userName.value.trim()) {
+                showError("errUserName", "Thông tin bắt buộc");
+                hasEmptyRequired = true;
+            }
+            if (!email.value.trim()) {
+                showError("errEmail", "Thông tin bắt buộc");
+                hasEmptyRequired = true;
+            }
+            if (!captchaInput.value.trim()) {
+                showError("errCaptcha", "Thông tin bắt buộc");
+                hasEmptyRequired = true;
+            }
+
+            if (hasEmptyRequired) {
+                return;
+            }
+
+            const userInputCaptcha = captchaInput.value.trim();
+            if (userInputCaptcha.toUpperCase() !== currentCaptcha.toUpperCase()) {
+                showErrorToast("Sai mã xác nhận, vui lòng thử lại.", "Lỗi");
+                captchaInput.value = "";
+                generateCaptcha();
+                captchaInput.focus();
+                return;
+            }
+
+            const soVal = comboSo.getValue();
+            const capVal = comboCap.getValue();
+            const phuongVal = isKhoaPhuongCapHoc(capVal) ? "" : comboPhuong.getValue();
+            const donViVal = comboDonVi.getValue();
+            const inputUser = userName.value.trim().toLowerCase();
+            const inputEmail = email.value.trim().toLowerCase();
+
+            const isSoValid = soVal === VALID_RECOVERY_ACCOUNT.so;
+            const isCapValid = capVal === VALID_RECOVERY_ACCOUNT.cap;
+            const isWardValid = isKhoaPhuongCapHoc(capVal)
+                ? true
+                : (phuongVal === VALID_RECOVERY_ACCOUNT.phuong);
+            const isSchoolValid = donViVal === VALID_RECOVERY_ACCOUNT.donVi;
+            const isUserValid = inputUser === VALID_RECOVERY_ACCOUNT.username.toLowerCase();
+            const isEmailValid = inputEmail === VALID_RECOVERY_ACCOUNT.email.toLowerCase();
+
+            if (!isSoValid || !isCapValid || !isWardValid || !isSchoolValid || !isUserValid || !isEmailValid) {
+                showErrorToast("Thông tin đơn vị, tài khoản hoặc email chưa khớp với hệ thống.", "Lỗi");
+                captchaInput.value = "";
+                generateCaptcha();
+                return;
+            }
+
+            document.getElementById("lblVerifiedUser").textContent = userName.value.trim();
+            document.getElementById("lblVerifiedSchool").textContent = comboDonVi.getLabel();
+            document.getElementById("lblVerifiedEmail").textContent = email.value.trim();
+            document.getElementById("txtOtpCode").value = "";
+            generateSixDigitOtp();
+
+            navigateToStep("otpForm", () => {
+                document.getElementById("txtOtpCode").focus();
+            });
+        });
+
+        document.getElementById("btnResendOtp").addEventListener("click", function () {
+            document.getElementById("errOtp").style.display = "none";
+            document.getElementById("txtOtpCode").value = "";
+            generateSixDigitOtp();
+            document.getElementById("txtOtpCode").focus();
+        });
+
+        document.getElementById("txtOtpCode").addEventListener("input", function () {
+            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 6);
+            document.getElementById("errOtp").style.display = "none";
+        });
+
+        // BƯỚC 2: Vòng xoay giữa màn hình đối chiếu OTP -> Đúng thì chuyển sang trang khởi tạo mật khẩu mới
+        document.getElementById("otpForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const otpInputEl = document.getElementById("txtOtpCode");
+            const otpVal = otpInputEl.value.trim();
+
+            document.getElementById("errOtp").style.display = "none";
+            clearToasts();
+
+            if (otpVal.length !== 6) {
+                showError("errOtp", "Vui lòng nhập đủ 6 chữ số xác thực");
+                otpInputEl.focus();
+                return;
+            }
+
+            showPageSpinner(true);
+            setTimeout(() => {
+                if (otpVal !== currentOtpCode) {
+                    showPageSpinner(false);
+                    showErrorToast("Mã xác thực 6 số không khớp với mã hệ thống, vui lòng thử lại.", "Lỗi");
+                    otpInputEl.focus();
+                    return;
+                }
+
+                document.getElementById("txtNewPassword").value = "";
+                document.getElementById("txtConfirmPassword").value = "";
+                document.querySelectorAll(".step-panel").forEach(panel => {
+                    panel.classList.remove("active");
+                });
+                document.getElementById("resetPasswordForm").classList.add("active");
+                showPageSpinner(false);
+                document.getElementById("txtNewPassword").focus();
+            }, 650);
+        });
+
+        document.getElementById("btnBackToStep1").addEventListener("click", function () {
+            generateCaptcha();
+            document.getElementById("tbCaptcha").value = "";
+            navigateToStep("recoverForm");
+        });
+
+        // BƯỚC 3: Lưu mật khẩu mới -> Chuyển sang trang hoàn tất (có nút Quay lại trang đăng nhập)
+        document.getElementById("resetPasswordForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const newPassEl = document.getElementById("txtNewPassword");
+            const confirmPassEl = document.getElementById("txtConfirmPassword");
+            const newPass = newPassEl.value;
+            const confirmPass = confirmPassEl.value;
+
+            document.getElementById("errNewPassword").style.display = "none";
+            document.getElementById("errConfirmPassword").style.display = "none";
+            clearToasts();
+
+            let hasErr = false;
+            if (!newPass || newPass.length < 6) {
+                showError("errNewPassword", "Mật khẩu mới phải có ít nhất 6 ký tự");
+                hasErr = true;
+            }
+            if (!confirmPass || confirmPass !== newPass) {
+                showError("errConfirmPassword", "Mật khẩu nhập lại không khớp");
+                hasErr = true;
+            }
+            if (hasErr) {
+                return;
+            }
+
+            try {
+                localStorage.setItem("saved_new_password", newPass);
+                localStorage.setItem("saved_account_username", document.getElementById("txtUserName").value.trim());
+            } catch (err) {}
+
+            document.getElementById("lblDoneUser").textContent = document.getElementById("txtUserName").value.trim();
+            navigateToStep("donePanel");
+        });
+    </script>
+</body>
+</html>
