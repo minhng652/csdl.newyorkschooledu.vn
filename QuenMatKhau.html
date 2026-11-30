@@ -95,6 +95,14 @@
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
         }
 
+        /* Bỏ nền trắng nổi bật đằng sau thông báo yêu cầu */
+        .form-recover.is-sent-view {
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+        }
+
         .step-panel {
             display: none;
         }
@@ -303,19 +311,13 @@
         }
 
         #txtUserName,
-        #txtEmail,
-        #txtOtpCode,
-        #txtNewPassword,
-        #txtConfirmPassword {
+        #txtEmail {
             border-color: #ccc;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         #txtUserName:focus,
-        #txtEmail:focus,
-        #txtOtpCode:focus,
-        #txtNewPassword:focus,
-        #txtConfirmPassword:focus {
+        #txtEmail:focus {
             border-color: #1e88e5;
             box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(30, 136, 229, 0.45);
         }
@@ -389,69 +391,6 @@
             text-decoration: none;
         }
 
-        .btn-secondary-link {
-            background-color: #ffffff;
-            border: 1px solid #ccc;
-            color: #333;
-            font-size: 14px;
-            padding: 8px 16px;
-            border-radius: 4px;
-            margin-top: 4px;
-            margin-left: 8px;
-        }
-
-        .btn-secondary-link:hover {
-            background-color: #f7f7f7;
-            color: #111;
-        }
-
-        .hint-box {
-            margin-top: 14px;
-            padding: 9px 12px;
-            background-color: #f8f9fa;
-            border-left: 3px solid #9b264b;
-            border-radius: 3px;
-            font-size: 12.5px;
-            color: #555;
-            line-height: 1.5;
-        }
-
-        .otp-info-box {
-            background-color: #fdf6f8;
-            border: 1px solid #e6c2ce;
-            border-radius: 4px;
-            padding: 12px 15px;
-            margin-bottom: 18px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .otp-demo-badge {
-            display: inline-block;
-            margin-top: 6px;
-            padding: 4px 10px;
-            background-color: #fff8dc;
-            border: 1px dashed #d4a017;
-            border-radius: 3px;
-            font-size: 13px;
-            color: #5c4300;
-        }
-
-        .otp-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .input-otp {
-            width: 180px;
-            height: 40px;
-            font-weight: 700;
-            font-size: 17px;
-            letter-spacing: 5px;
-            text-align: center;
-        }
-
         .error-msg {
             color: #ff0000;
             font-size: 13px;
@@ -460,21 +399,49 @@
             line-height: 1.35;
         }
 
-        .success-box {
-            text-align: center;
-            padding: 16px 10px;
+        /* ================= TRANG THÔNG BÁO CHÍNH GIỮA SAU KHI GỬI YÊU CẦU ================= */
+        .email-sent-box {
+            max-width: 580px;
+            margin: 0 auto;
+            padding: 0;
         }
 
-        .success-box h3 {
-            color: #1e7e34;
-            font-weight: 700;
-            margin-top: 0;
+        .email-sent-alert {
+            background-color: #d9edf7;
+            border: 1px solid #bce8f1;
+            border-radius: 5px;
+            padding: 22px 26px;
+            color: #4f738b;
+            font-size: 16px;
+            line-height: 1.55;
+            text-align: left;
+        }
+
+        .email-sent-back-wrap {
+            margin-top: 16px;
+            text-align: right;
+        }
+
+        .email-sent-back-link {
+            color: #428bca;
+            font-size: 15.5px;
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        .email-sent-back-link:hover,
+        .email-sent-back-link:focus {
+            color: #2a6496;
+            text-decoration: underline;
         }
 
         /* ================= VÒNG TRÒN XOAY CHÍNH GIỮA MÀN HÌNH KHI TẢI TRANG ================= */
         .page-loader-overlay {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             background-color: rgba(255, 255, 255, 0.55);
             display: none;
             align-items: center;
@@ -487,8 +454,9 @@
         }
 
         .spinner-ring {
-            width: 44px;
-            height: 44px;
+            width: 52px;
+            height: 52px;
+            margin: 0;
             border: 4px solid rgba(155, 38, 75, 0.2);
             border-top-color: #9b264b;
             border-radius: 50%;
@@ -632,6 +600,9 @@
             .form-recover {
                 padding: 20px 15px;
             }
+            .form-recover.is-sent-view {
+                padding: 0;
+            }
             .form-group {
                 flex-direction: column;
                 align-items: flex-start;
@@ -640,9 +611,12 @@
                 text-align: left;
                 margin-bottom: 6px;
             }
-            .captcha-row,
-            .otp-row {
+            .captcha-row {
                 flex-wrap: wrap;
+            }
+            .email-sent-alert {
+                padding: 18px 18px;
+                font-size: 15px;
             }
             .toast-error-box {
                 padding: 14px 34px 14px 16px;
@@ -673,8 +647,8 @@
 
         <!-- MAIN CONTENT -->
         <main class="main-content">
-            <div class="form-recover">
-                <!-- BƯỚC 1: KIỂM TRA ĐƠN VỊ + TÀI KHOẢN + EMAIL + CAPTCHA -->
+            <div class="form-recover" id="formRecoverBox">
+                <!-- FORM NHẬP THÔNG TIN KHÔI PHỤC MẬT KHẨU -->
                 <form id="recoverForm" class="step-panel active" novalidate>
                     <h2 class="form-recover-heading">
                         <span class="glyphicon glyphicon-lock recovery-pass-lock"></span>
@@ -769,91 +743,21 @@
                         <div class="col-md-4"></div>
                         <div class="col-md-8">
                             <button type="submit" class="btn btn-recover">Khôi phục mật khẩu</button>
-                            <div id="recoveryHintBox" class="hint-box"></div>
                         </div>
                     </div>
                 </form>
 
-                <!-- BƯỚC 2: TRANG GỬI & XÁC THỰC MÃ XÁC THỰC 6 SỐ QUA EMAIL -->
-                <form id="otpForm" class="step-panel" novalidate>
-                    <h2 class="form-recover-heading">
-                        <span class="glyphicon glyphicon-envelope recovery-pass-lock"></span>
-                        Xác thực mã OTP qua Email
-                    </h2>
-
-                    <div class="otp-info-box">
-                        <div>Tài khoản: <strong id="lblVerifiedUser"></strong></div>
-                        <div>Đơn vị: <strong id="lblVerifiedSchool"></strong></div>
-                        <div>Mã xác thực 6 số đã được gửi tới email: <strong id="lblVerifiedEmail"></strong></div>
-                        <div class="otp-demo-badge">
-                            Mã OTP hệ thống vừa tạo (mô phỏng gửi mail): <strong id="lblDemoOtpCode">------</strong>
+                <!-- TRANG THÔNG BÁO ĐÃ GỬI YÊU CẦU QUA EMAIL (CHÍNH GIỮA, KHÔNG NỀN TRẮNG) -->
+                <div id="emailSentPanel" class="step-panel">
+                    <div class="email-sent-box">
+                        <div class="email-sent-alert">
+                            Yêu cầu đã được thực hiện, hãy kiểm tra Email để hoàn thành cấp lại mật khẩu
                         </div>
-                    </div>
-
-                    <div class="form-group row">
-                        <div class="col-md-4 control-label">
-                            Mã xác thực 6 số <span class="required-star">(*)</span>
+                        <div class="email-sent-back-wrap">
+                            <a href="login.aspx%3Fdv=3C.html" id="btnBackToLogin" class="email-sent-back-link nav-loading-link">
+                                &lt;&lt; Quay về trang đăng nhập
+                            </a>
                         </div>
-                        <div class="col-md-8">
-                            <div class="otp-row">
-                                <input type="text" id="txtOtpCode" class="form-control input-otp" maxlength="6" placeholder="000000" autocomplete="off" />
-                                <button type="button" id="btnResendOtp" class="btn btn-default">Gửi lại mã</button>
-                            </div>
-                            <span class="error-msg" id="errOtp">Vui lòng nhập đủ 6 chữ số xác thực</span>
-                        </div>
-                    </div>
-
-                    <div class="form-group row" style="margin-bottom: 5px;">
-                        <div class="col-md-4"></div>
-                        <div class="col-md-8">
-                            <button type="submit" class="btn btn-recover">Xác nhận mã</button>
-                            <button type="button" id="btnBackToStep1" class="btn btn-secondary-link">Quay lại</button>
-                        </div>
-                    </div>
-                </form>
-
-                <!-- BƯỚC 3: TRANG KHỞI TẠO MẬT KHẨU MỚI -->
-                <form id="resetPasswordForm" class="step-panel" novalidate>
-                    <h2 class="form-recover-heading">
-                        <span class="glyphicon glyphicon-edit recovery-pass-lock"></span>
-                        Khởi tạo mật khẩu mới
-                    </h2>
-
-                    <div class="form-group row">
-                        <div class="col-md-4 control-label">
-                            Mật khẩu mới <span class="required-star">(*)</span>
-                        </div>
-                        <div class="col-md-8">
-                            <input type="password" id="txtNewPassword" class="form-control" placeholder="Nhập mật khẩu mới (tối thiểu 6 ký tự)" autocomplete="new-password" />
-                            <span class="error-msg" id="errNewPassword">Mật khẩu mới phải có ít nhất 6 ký tự</span>
-                        </div>
-                    </div>
-
-                    <div class="form-group row">
-                        <div class="col-md-4 control-label">
-                            Nhập lại mật khẩu <span class="required-star">(*)</span>
-                        </div>
-                        <div class="col-md-8">
-                            <input type="password" id="txtConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password" />
-                            <span class="error-msg" id="errConfirmPassword">Mật khẩu nhập lại không khớp</span>
-                        </div>
-                    </div>
-
-                    <div class="form-group row" style="margin-bottom: 5px;">
-                        <div class="col-md-4"></div>
-                        <div class="col-md-8">
-                            <button type="submit" class="btn btn-recover">Lưu mật khẩu mới</button>
-                        </div>
-                    </div>
-                </form>
-
-                <!-- HOÀN TẤT -->
-                <div id="donePanel" class="step-panel">
-                    <div class="success-box">
-                        <span class="glyphicon glyphicon-ok-circle" style="font-size: 46px; color: #1e7e34; margin-bottom: 10px;"></span>
-                        <h3>Khởi tạo mật khẩu mới thành công!</h3>
-                        <p>Mật khẩu cho tài khoản <strong id="lblDoneUser"></strong> đã được cập nhật.</p>
-                        <a href="login!dv=3C" id="btnBackToLogin" class="btn btn-recover nav-loading-link" style="margin-top: 10px;">Quay lại trang đăng nhập</a>
                     </div>
                 </div>
             </div>
@@ -1122,16 +1026,6 @@
             { so: "DaNang", phuong: "HaiChau", cap: "THCS", value: "THCS_DN_01", label: "Trường Trung học cơ sở Nguyễn Huệ" }
         ];
 
-        (function renderRecoveryHint() {
-            const soLabel = (dataSoGD.find(x => x.value === VALID_RECOVERY_ACCOUNT.so) || {}).label || VALID_RECOVERY_ACCOUNT.so;
-            const phuongLabel = ((phuongXaBySo[VALID_RECOVERY_ACCOUNT.so] || []).find(x => x.value === VALID_RECOVERY_ACCOUNT.phuong) || {}).label || VALID_RECOVERY_ACCOUNT.phuong;
-            const capLabel = (dataCapHoc.find(x => x.value === VALID_RECOVERY_ACCOUNT.cap) || {}).label || VALID_RECOVERY_ACCOUNT.cap;
-            const truongLabel = (dataTruong.find(x => x.value === VALID_RECOVERY_ACCOUNT.donVi) || {}).label || VALID_RECOVERY_ACCOUNT.donVi;
-
-            document.getElementById("recoveryHintBox").innerHTML =
-                `<strong>Gợi ý test:</strong> Sở: <b>${soLabel}</b> | Phường/Xã: <b>${phuongLabel}</b> | Cấp: <b>${capLabel}</b> | Đơn vị: <b>${truongLabel}</b> | TK: <b>${VALID_RECOVERY_ACCOUNT.username}</b> | Email: <b>${VALID_RECOVERY_ACCOUNT.email}</b>`;
-        })();
-
         const allCombos = [];
 
         function createTelerikCombo(containerId, options) {
@@ -1293,6 +1187,7 @@
             return capVal === "THPT" || capVal === "GDTX";
         }
 
+        // Phường/Xã chỉ là bộ lọc tùy chọn: chưa chọn phường thì vẫn lọc theo Sở + Cấp học
         function filterTruongList() {
             const soVal = comboSo.getValue();
             const capVal = comboCap.getValue();
@@ -1301,10 +1196,10 @@
             comboPhuong.setDisabled(khoaPhuong);
             const phuongVal = khoaPhuong ? "" : comboPhuong.getValue();
 
-            let filtered = dataTruong.filter(t => {
+            const filtered = dataTruong.filter(t => {
                 if (soVal && t.so !== soVal) return false;
-                if (phuongVal && t.phuong !== phuongVal) return false;
                 if (capVal && t.cap !== capVal) return false;
+                if (phuongVal && t.phuong !== phuongVal) return false;
                 return true;
             });
 
@@ -1448,7 +1343,7 @@
             el.style.display = "block";
         }
 
-        // Vòng xoay tròn chính giữa màn hình khi tải qua mỗi trang/bước
+        // Vòng xoay tròn chính giữa màn hình khi tải trang
         const pageLoaderEl = document.getElementById("pageLoaderOverlay");
         function showPageSpinner(show) {
             pageLoaderEl.classList.toggle("show", Boolean(show));
@@ -1466,14 +1361,18 @@
                 if (target) {
                     target.classList.add("active");
                 }
+                const formBox = document.getElementById("formRecoverBox");
+                if (formBox) {
+                    formBox.classList.toggle("is-sent-view", stepId === "emailSentPanel");
+                }
                 showPageSpinner(false);
                 if (typeof afterLoadCallback === "function") {
                     afterLoadCallback();
                 }
-            }, 500);
+            }, 600);
         }
 
-        // Khi bấm link chuyển sang trang khác (ví dụ Quay lại trang đăng nhập)
+        // Khi bấm link chuyển sang trang khác (ví dụ Quay về trang đăng nhập)
         document.querySelectorAll("a.nav-loading-link").forEach(link => {
             link.addEventListener("click", function (e) {
                 const href = this.getAttribute("href");
@@ -1486,43 +1385,7 @@
             });
         });
 
-        let currentOtpCode = "";
-        let resendCountdownTimer = null;
-
-        function generateSixDigitOtp() {
-            let otp = "";
-            for (let i = 0; i < 6; i++) {
-                otp += Math.floor(Math.random() * 10);
-            }
-            currentOtpCode = otp;
-            document.getElementById("lblDemoOtpCode").textContent = otp;
-            startResendCountdown();
-        }
-
-        function startResendCountdown() {
-            const btnResend = document.getElementById("btnResendOtp");
-            let secondsLeft = 60;
-            btnResend.disabled = true;
-            btnResend.textContent = `Gửi lại mã (${secondsLeft}s)`;
-
-            if (resendCountdownTimer) {
-                clearInterval(resendCountdownTimer);
-            }
-
-            resendCountdownTimer = setInterval(() => {
-                secondsLeft -= 1;
-                if (secondsLeft <= 0) {
-                    clearInterval(resendCountdownTimer);
-                    resendCountdownTimer = null;
-                    btnResend.disabled = false;
-                    btnResend.textContent = "Gửi lại mã";
-                } else {
-                    btnResend.textContent = `Gửi lại mã (${secondsLeft}s)`;
-                }
-            }, 1000);
-        }
-
-        // BƯỚC 1: Kiểm tra đủ thông tin, đúng đơn vị, tài khoản, email & captcha -> Chuyển sang trang OTP
+        // Kiểm tra đủ thông tin, đúng đơn vị, tài khoản, email & captcha -> Vòng xoay giữa trang -> Vào màn hình thông báo chính giữa
         document.getElementById("recoverForm").addEventListener("submit", function (e) {
             e.preventDefault();
             let hasEmptyRequired = false;
@@ -1570,123 +1433,24 @@
 
             const soVal = comboSo.getValue();
             const capVal = comboCap.getValue();
-            const phuongVal = isKhoaPhuongCapHoc(capVal) ? "" : comboPhuong.getValue();
             const donViVal = comboDonVi.getValue();
             const inputUser = userName.value.trim().toLowerCase();
             const inputEmail = email.value.trim().toLowerCase();
 
             const isSoValid = soVal === VALID_RECOVERY_ACCOUNT.so;
             const isCapValid = capVal === VALID_RECOVERY_ACCOUNT.cap;
-            const isWardValid = isKhoaPhuongCapHoc(capVal)
-                ? true
-                : (phuongVal === VALID_RECOVERY_ACCOUNT.phuong);
             const isSchoolValid = donViVal === VALID_RECOVERY_ACCOUNT.donVi;
             const isUserValid = inputUser === VALID_RECOVERY_ACCOUNT.username.toLowerCase();
             const isEmailValid = inputEmail === VALID_RECOVERY_ACCOUNT.email.toLowerCase();
 
-            if (!isSoValid || !isCapValid || !isWardValid || !isSchoolValid || !isUserValid || !isEmailValid) {
+            if (!isSoValid || !isCapValid || !isSchoolValid || !isUserValid || !isEmailValid) {
                 showErrorToast("Thông tin đơn vị, tài khoản hoặc email chưa khớp với hệ thống.", "Lỗi");
                 captchaInput.value = "";
                 generateCaptcha();
                 return;
             }
 
-            document.getElementById("lblVerifiedUser").textContent = userName.value.trim();
-            document.getElementById("lblVerifiedSchool").textContent = comboDonVi.getLabel();
-            document.getElementById("lblVerifiedEmail").textContent = email.value.trim();
-            document.getElementById("txtOtpCode").value = "";
-            generateSixDigitOtp();
-
-            navigateToStep("otpForm", () => {
-                document.getElementById("txtOtpCode").focus();
-            });
-        });
-
-        document.getElementById("btnResendOtp").addEventListener("click", function () {
-            document.getElementById("errOtp").style.display = "none";
-            document.getElementById("txtOtpCode").value = "";
-            generateSixDigitOtp();
-            document.getElementById("txtOtpCode").focus();
-        });
-
-        document.getElementById("txtOtpCode").addEventListener("input", function () {
-            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 6);
-            document.getElementById("errOtp").style.display = "none";
-        });
-
-        // BƯỚC 2: Vòng xoay giữa màn hình đối chiếu OTP -> Đúng thì chuyển sang trang khởi tạo mật khẩu mới
-        document.getElementById("otpForm").addEventListener("submit", function (e) {
-            e.preventDefault();
-            const otpInputEl = document.getElementById("txtOtpCode");
-            const otpVal = otpInputEl.value.trim();
-
-            document.getElementById("errOtp").style.display = "none";
-            clearToasts();
-
-            if (otpVal.length !== 6) {
-                showError("errOtp", "Vui lòng nhập đủ 6 chữ số xác thực");
-                otpInputEl.focus();
-                return;
-            }
-
-            showPageSpinner(true);
-            setTimeout(() => {
-                if (otpVal !== currentOtpCode) {
-                    showPageSpinner(false);
-                    showErrorToast("Mã xác thực 6 số không khớp với mã hệ thống, vui lòng thử lại.", "Lỗi");
-                    otpInputEl.focus();
-                    return;
-                }
-
-                document.getElementById("txtNewPassword").value = "";
-                document.getElementById("txtConfirmPassword").value = "";
-                document.querySelectorAll(".step-panel").forEach(panel => {
-                    panel.classList.remove("active");
-                });
-                document.getElementById("resetPasswordForm").classList.add("active");
-                showPageSpinner(false);
-                document.getElementById("txtNewPassword").focus();
-            }, 650);
-        });
-
-        document.getElementById("btnBackToStep1").addEventListener("click", function () {
-            generateCaptcha();
-            document.getElementById("tbCaptcha").value = "";
-            navigateToStep("recoverForm");
-        });
-
-        // BƯỚC 3: Lưu mật khẩu mới -> Chuyển sang trang hoàn tất (có nút Quay lại trang đăng nhập)
-        document.getElementById("resetPasswordForm").addEventListener("submit", function (e) {
-            e.preventDefault();
-            const newPassEl = document.getElementById("txtNewPassword");
-            const confirmPassEl = document.getElementById("txtConfirmPassword");
-            const newPass = newPassEl.value;
-            const confirmPass = confirmPassEl.value;
-
-            document.getElementById("errNewPassword").style.display = "none";
-            document.getElementById("errConfirmPassword").style.display = "none";
-            clearToasts();
-
-            let hasErr = false;
-            if (!newPass || newPass.length < 6) {
-                showError("errNewPassword", "Mật khẩu mới phải có ít nhất 6 ký tự");
-                hasErr = true;
-            }
-            if (!confirmPass || confirmPass !== newPass) {
-                showError("errConfirmPassword", "Mật khẩu nhập lại không khớp");
-                hasErr = true;
-            }
-            if (hasErr) {
-                return;
-            }
-
-            try {
-                localStorage.setItem("saved_new_password", newPass);
-                localStorage.setItem("saved_account_username", document.getElementById("txtUserName").value.trim());
-            } catch (err) {}
-
-            document.getElementById("lblDoneUser").textContent = document.getElementById("txtUserName").value.trim();
-            navigateToStep("donePanel");
+            navigateToStep("emailSentPanel");
         });
     </script>
 </body>
