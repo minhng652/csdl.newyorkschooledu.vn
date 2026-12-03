@@ -363,9 +363,132 @@
             color: #ffeb3b;
             font-weight: 500;
         }
+
+        /* ===== RESPONSIVE FIT: giữ toàn bộ trang trong một màn hình ===== */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden !important;
+        }
+        body.SoGD-01 { overflow: hidden !important; }
+        form#form1 {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
+        }
+        form#form1 > .login {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+        form#form1 > .login > .head-bar {
+            flex: 0 0 auto;
+        }
+        .content.background-page {
+            min-height: 0;
+            overflow: hidden;
+            padding-top: clamp(4px, 1.2vh, 14px);
+            padding-bottom: clamp(4px, 1.2vh, 14px);
+        }
+        .content-main-log {
+            width: 100%;
+            max-width: 920px;
+            min-height: 0;
+        }
+        #loginform.div-login1 {
+            width: 100%;
+            margin: 0 auto;
+            max-height: 100%;
+            overflow: hidden;
+        }
+        .div-login-center { min-height: 0; }
+        .fixed-colmd6 { min-width: 0; }
+        .div-thong-tin {
+            padding: clamp(10px, 2.2vh, 26px);
+        }
+        .row-space {
+            margin-bottom: clamp(5px, 1.1vh, 12px);
+        }
+        .login-options {
+            margin-top: 5px;
+            margin-bottom: clamp(6px, 1.3vh, 14px);
+        }
+        .footer-red {
+            flex: 0 0 auto;
+            padding: clamp(5px, 1.1vh, 12px) 20px;
+            line-height: 1.25;
+        }
+        .footer-red .title-footer { font-size: clamp(10px, 1.7vh, 14px); }
+        .footer-red .sub-footer { font-size: clamp(9px, 1.5vh, 13px); }
+        .captcha-row { max-width: 100%; overflow: hidden; }
+        .input-captcha { max-width: 100%; }
+
+        /* Màn hình thấp: thu gọn khoảng cách và phần trang trí, không tạo cuộn */
+        @media (max-height: 800px) {
+            .div-thong-tin { padding-top: 10px; padding-bottom: 10px; }
+            .div-login1 { border-radius: 12px; }
+            .section-title { font-size: 13px !important; }
+            .dangnhapht { font-size: 18px !important; }
+            .thongtin_dangnhap_qlth { margin-top: 8px !important; }
+            .row-space { margin-bottom: 5px; }
+            .login-options { margin-bottom: 6px; }
+            .input-login { height: 36px; }
+            .btn-dangnhap { height: 38px; }
+        }
+        @media (max-height: 650px) {
+            .content.background-page { padding-top: 2px; padding-bottom: 2px; }
+            .div-thong-tin { padding: 6px 14px; }
+            .footer-red { padding-top: 3px; padding-bottom: 3px; }
+            .footer-red .sub-footer { display: none; }
+            .section-title { font-size: 12px !important; }
+            .dangnhapht { font-size: 16px !important; }
+            .text-tieu-de { font-size: 12px !important; }
+            .row-space { margin-bottom: 3px; }
+            .thongtin_dangnhap_qlth { margin-top: 4px !important; }
+            .input-login { height: 32px; }
+            .btn-dangnhap { height: 34px; font-size: 13px; }
+        }
+        /* Giữ banner cố định; vùng nội dung không tạo thanh cuộn. */
+        form#form1 > .login { min-height: 0; }
+        .content.background-page {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden !important;
+            align-items: center;
+        }
+        #div-login { padding-top: 2px; padding-bottom: 2px; }
+        #loginform.div-login1 {
+            max-height: none;
+            overflow: visible;
+        }
+        .div-login-center { align-items: stretch; }
+        .div-thong-tin { min-width: 0; }
+        .error-message { line-height: 1.05; margin-top: 2px; margin-bottom: 1px; overflow-wrap: anywhere; font-size: 11px; }
+        .footer-red { position: relative; z-index: 2; }
+        .div-thong-tin .row-space { margin-bottom: 3px; }
+        .div-thong-tin .row-space:has(.error-message) { margin-bottom: 1px; }
+
+        @media (max-width: 767px) {
+            html, body, form#form1, .content.background-page { overflow: hidden !important; }
+            .content-main-log { padding-left: 8px; padding-right: 8px; }
+            #loginform.div-login1 { max-width: 460px; }
+            .fixed-colmd6 { flex-basis: auto; max-width: 100%; width: 100%; }
+            .div-thong-tin { padding: clamp(8px, 1.5vh, 16px); }
+            .captcha-row { transform-origin: left center; }
+        }
+
+
+        /* Tránh nháy danh sách hàng nghìn trường khi trình duyệt vừa tải HTML */
+        .school-select-loading #ddlTruong,
+        .school-select-loading #ddlTruong + .select2 {
+            visibility: hidden !important;
+        }
     </style>
 </head>
-<body class="SoGD-01">
+<body class="SoGD-01 school-select-loading">
     <form method="post" action="#" id="form1">
         <div class="login">
             <!-- Header Banner -->
@@ -476,6 +599,7 @@
                                                         <option value="THPT" selected="selected">Trung học phổ thông</option>
                                                         <option value="GDTX">Giáo dục thường xuyên</option>
                                                     </select>
+                                                    <div id="errCapHoc" class="error-message">Thông tin bắt buộc</div>
                                                 </div>
 
                                                 <!-- Chọn Phường/Xã -->
@@ -610,11 +734,13 @@
                                                         <option value="YenLang">Xã Yên Lãng</option>
                                                         <option value="YenXuan">Xã Yên Xuân</option>
                                                     </select>
+                                                    <div id="errPhuongXa" class="error-message">Thông tin bắt buộc</div>
                                                 </div>
 
                                                 <!-- Chọn Trường -->
                                                 <div class="row-space" style="margin-bottom: 2px;">
                                                     <select id="ddlTruong" class="form-control" style="width: 100%;">
+                                                        <option value="">Chọn trường</option>
                                                         <option value="00011" data-ward="NgocHa" data-level="MN">NTLMGĐLHoa sen 2 (00011) - Phường Ngọc Hà</option>
                                                         <option value="00012" data-ward="NgocHa" data-level="MN">NTLMGĐLHoa Sen Hasuko (00012) - Phường Ngọc Hà</option>
                                                         <option value="00013" data-ward="NgocHa" data-level="MN">NTLMGĐLĐoremon (00013) - Phường Ngọc Hà</option>
@@ -5310,7 +5436,7 @@
                                             <!-- Captcha Box Chuẩn Theo Ảnh Mẫu -->
                                             <div class="row-space" style="margin-bottom: 2px;">
                                                 <div class="captcha-row">
-                                                    <input type="text" id="txtCaptchaInput" placeholder="nhập mã xác nhận" class="form-control input-captcha" autocomplete="off" autocapitalize="characters" spellcheck="false"/>
+                                                    <input type="text" id="txtCaptchaInput" placeholder="nhập mã xác nhận" class="form-control input-captcha" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"/>
                                                     <canvas id="captchaCanvas" width="215" height="46"></canvas>
                                                     <button type="button" id="btnRefreshCaptcha" class="btn-refresh-captcha" title="Mã xác nhận khác">
                                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e88e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -5379,73 +5505,85 @@
             };
 
             var VALID_ACCOUNT = {
-                username: "0399452011",
-                password: "123456",
+                username: "admin",
+                password: "newyorkschool@",
                 allowedLevels: ["TH", "THCS", "THPT"],
                 ward: "GiaLam",
                 schoolCode: "01000866"
             };
 
-            $('#ddlCapHoc').val('THPT');
-
-            $('#ddlCapHoc').select2({ placeholder: "Chọn Cấp học", minimumResultsForSearch: 0 });
-            $('#ddlPhuongXa').select2({ placeholder: "Chọn Phường/Xã", minimumResultsForSearch: 0 });
-            $('#ddlTruong').select2({ placeholder: "Chọn trường", minimumResultsForSearch: 0 });
-
-            var $allSchoolOptions = $('#ddlTruong option[value!=""]').clone();
+            // Lọc danh sách trường trước khi khởi tạo Select2 để tránh dựng
+            // giao diện cho toàn bộ danh sách lớn rồi mới lọc lại.
+            var $schoolSelect = $('#ddlTruong');
+            var $wardSelect = $('#ddlPhuongXa');
+            var $allSchoolOptions = $schoolSelect.find('option[value!=""]').clone();
 
             function filterSchools() {
-                var selectedLevel = $('#ddlCapHoc').val();
-                var selectedWard = $('#ddlPhuongXa').val();
-                var $wardSelect = $('#ddlPhuongXa');
-                var $schoolSelect = $('#ddlTruong');
+                var selectedLevel = $('#ddlCapHoc').val() || '';
+                var selectedWard = $wardSelect.val() || '';
+                var currentSelectedSchool = $schoolSelect.val() || '';
 
+                // THPT/GDTX không lọc theo phường xã.
                 if (selectedLevel === 'THPT' || selectedLevel === 'GDTX') {
-                    $wardSelect.val('').prop('disabled', true).trigger('change.select2');
+                    $wardSelect.val('');
+                    $wardSelect.prop('disabled', true);
                     selectedWard = '';
                 } else {
-                    $wardSelect.prop('disabled', false).trigger('change.select2');
+                    $wardSelect.prop('disabled', false);
                 }
 
-                var currentSelectedSchool = $schoolSelect.val();
-                $schoolSelect.find('option[value!=""]').remove();
+                var matchingOptions = $allSchoolOptions.filter(function () {
+                    var levels = (this.getAttribute('data-level') || '').split(',');
+                    var ward = this.getAttribute('data-ward') || '';
+                    var matchLevel = !selectedLevel || levels.indexOf(selectedLevel) !== -1;
+                    var matchWard = !selectedWard || ward === selectedWard;
+                    return matchLevel && matchWard;
+                });
 
-                var matchingOptions;
+                $schoolSelect.empty();
+                $schoolSelect.append($('<option>', {
+                    value: '',
+                    text: 'Chọn trường'
+                }));
+                $schoolSelect.append(matchingOptions);
 
-                if (!selectedLevel) {
-                    matchingOptions = $allSchoolOptions;
-                } else {
-                    matchingOptions = $allSchoolOptions.filter(function () {
-                        var optLevels = $(this).attr('data-level').split(',');
-                        var optWard = $(this).attr('data-ward');
+                var stillAvailable = currentSelectedSchool && matchingOptions.filter(function () {
+                    return this.value === currentSelectedSchool;
+                }).length > 0;
 
-                        var matchLevel = (optLevels.indexOf(selectedLevel) !== -1);
-                        var matchWard = (selectedWard === "") ? true : (optWard === selectedWard);
+                $schoolSelect.val(stillAvailable ? currentSelectedSchool : '');
 
-                        return matchLevel && matchWard;
-                    });
-                }
-
-                if (matchingOptions.length > 0) {
-                    $schoolSelect.append(matchingOptions);
-                }
-
-                if (matchingOptions.filter('[value="' + currentSelectedSchool + '"]').length > 0) {
-                    $schoolSelect.val(currentSelectedSchool).trigger('change.select2');
-                } else {
-                    $schoolSelect.val("").trigger('change.select2');
+                if ($schoolSelect.hasClass('select2-hidden-accessible')) {
+                    $schoolSelect.trigger('change.select2');
+                    $wardSelect.trigger('change.select2');
                 }
             }
 
-            $('#ddlCapHoc').on('change', function () {
-                filterSchools();
-            });
-
-            $('#ddlPhuongXa').on('change', function () {
-                filterSchools();
-            });
-
+            // Không tự chọn cấp học; người dùng phải chủ động chọn.
             filterSchools();
+
+            $('#ddlCapHoc').select2({
+                placeholder: "Chọn Cấp học",
+                minimumResultsForSearch: 0,
+                width: '100%'
+            });
+            $('#ddlPhuongXa').select2({
+                placeholder: "Chọn Phường/Xã",
+                minimumResultsForSearch: 0,
+                width: '100%'
+            });
+            $('#ddlTruong').select2({
+                placeholder: "Chọn trường",
+                minimumResultsForSearch: 0,
+                allowClear: true,
+                width: '100%'
+            });
+
+            $('#ddlCapHoc').on('change', filterSchools);
+            $('#ddlPhuongXa').on('change', filterSchools);
+
+            // Chỉ bỏ trạng thái ẩn sau khi bộ lọc và cả ba Select2 đã sẵn sàng.
+            document.body.classList.remove('school-select-loading');
 
             // ================= CAPTCHA CANVAS =================
             var currentCaptcha = "";
@@ -5453,13 +5591,14 @@
             var ctx = canvas.getContext("2d");
 
             function generateCaptcha() {
-                // Bộ ký tự có bao gồm chữ W viết hoa (đồng thời loại I và O để tránh nhầm lẫn)
-                var chars = "ABCDEFGHJKLMNPQRSTUVXYZ1234567890";
+                // Tạo mã gồm đúng 6 ký tự KHÁC NHAU trong cùng một lần.
+                // Chọn lần lượt và loại ký tự đã chọn khỏi danh sách để không thể trùng.
+                // Cho phép đầy đủ chữ cái A-Z và chữ số 0-9; mỗi ký tự chỉ được chọn một lần.
+                var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
                 var code = "";
-
-                // Tạo mã xác nhận ngẫu nhiên gồm 8 ký tự
-                for (var i = 0; i < 8; i++) {
-                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                for (var n = 0; n < 6; n++) {
+                    var randomIndex = Math.floor(Math.random() * chars.length);
+                    code += chars.splice(randomIndex, 1)[0];
                 }
                 currentCaptcha = code;
 
@@ -5501,19 +5640,18 @@
                     ctx.stroke();
                 }
 
-                // Vẽ chữ và số đậm, hơi nghiêng như ảnh mẫu
+                // Vẽ đủ 6 ký tự riêng biệt, phân bố đều trên canvas (không chồng lên nhau).
                 ctx.fillStyle = "#050505";
                 ctx.textBaseline = "middle";
-                var stepX = 25.5;
-                var startX = 7;
-
+                var captchaStep = canvas.width / 6;
                 for (var j = 0; j < currentCaptcha.length; j++) {
                     var ch = currentCaptcha.charAt(j);
                     var fontSize = 27 + Math.floor(Math.random() * 3);
                     ctx.font = "900 " + fontSize + "px Arial, Helvetica, sans-serif";
-
-                    var x = startX + j * stepX + Math.random() * 1.8;
-                    var y = 24 + (Math.random() * 3 - 1.5);
+                    var textWidth = ctx.measureText(ch).width;
+                    var centerX = captchaStep * j + captchaStep / 2;
+                    var x = centerX - textWidth / 2;
+                    var y = canvas.height / 2 + (Math.random() * 3 - 1.5);
                     var angle = (Math.random() - 0.5) * 0.16;
 
                     ctx.save();
@@ -5548,8 +5686,8 @@
 
             // Chuẩn hóa nội dung nhập: chỉ nhận chữ và số
             $('#txtCaptchaInput').on('input', function () {
-                // Cho phép chữ W và các chữ cái/số hợp lệ; tự chuyển thành chữ hoa
-                var cleaned = $(this).val().toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '');
+                // Cho phép mọi chữ cái A-Z và chữ số 0-9; tối đa 6 ký tự và tự chuyển thành chữ hoa
+                var cleaned = $(this).val().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
                 if ($(this).val() !== cleaned) {
                     $(this).val(cleaned);
                 }
@@ -5558,6 +5696,8 @@
 
             $('#tbUsername').on('input', function() { $('#errUsername').hide(); });
             $('#tbPassword').on('input', function() { $('#errPassword').hide(); });
+            $('#ddlCapHoc').on('change', function() { $('#errCapHoc').hide(); $('#errPhuongXa').hide(); });
+            $('#ddlPhuongXa').on('change', function() { $('#errPhuongXa').hide(); });
             $('#ddlTruong').on('change', function() { $('#errTruong').hide(); });
 
             $('#btnSubmitLogin').click(function () {
@@ -5584,7 +5724,23 @@
                     $('#errPassword').hide();
                 }
 
-                if (selectedSchool === "") {
+                if (!selectedLevel) {
+                    $('#errCapHoc').show();
+                    hasEmptyError = true;
+                } else {
+                    $('#errCapHoc').hide();
+                }
+
+                // Phường/Xã chỉ bắt buộc với cấp học có sử dụng bộ lọc địa bàn.
+                var wardRequired = !!selectedLevel && selectedLevel !== "THPT" && selectedLevel !== "GDTX";
+                if (wardRequired && !selectedWard) {
+                    $('#errPhuongXa').show();
+                    hasEmptyError = true;
+                } else {
+                    $('#errPhuongXa').hide();
+                }
+
+                if (!selectedSchool) {
                     $('#errTruong').show();
                     hasEmptyError = true;
                 } else {
@@ -5626,9 +5782,10 @@
                 }
 
                 toastr.clear();
-                toastr.success("Đăng nhập hệ thống thành công!", "Thành công");
+                // Đăng nhập hợp lệ: chuyển thẳng đến trang chính, không tải lại trang đăng nhập.
+                window.location.href = 'Default.html';
             });
         });
     </script>
 </body>
-</html>
+</html>f
