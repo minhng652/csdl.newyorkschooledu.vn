@@ -753,7 +753,18 @@
             }
         ];
 
-        const DEFAULT_MODULE_ID = 'ql_tieu_hoc';
+        // Ánh xạ cấp học được chọn ở trang đăng nhập sang phân hệ tương ứng.
+        const LOGIN_LEVEL_TO_MODULE = {
+            TH: 'ql_tieu_hoc',
+            THCS: 'ql_thcs',
+            THPT: 'ql_thpt'
+        };
+
+        // Đọc cấp học đã lưu từ trang index.html.
+        // Nếu mở Default.html trực tiếp hoặc không có dữ liệu thì mặc định Tiểu học.
+        const savedEducationLevel = sessionStorage.getItem('selectedEducationLevel');
+        const DEFAULT_MODULE_ID =
+            LOGIN_LEVEL_TO_MODULE[savedEducationLevel] || 'ql_tieu_hoc';
 
         const moduleDropdown = document.getElementById('moduleDropdown');
         const moduleTrigger = document.getElementById('moduleTrigger');
@@ -867,6 +878,10 @@
         logoutSystemItem.addEventListener('click', (e) => {
             e.stopPropagation();
             closeSystemDropdown();
+
+            // Xóa cấp học của phiên đăng nhập khi người dùng thoát.
+            sessionStorage.removeItem('selectedEducationLevel');
+
             window.location.href = LOGOUT_URL;
         });
 
