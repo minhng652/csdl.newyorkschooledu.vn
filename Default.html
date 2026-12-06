@@ -498,7 +498,7 @@
     <header class="navbar">
         <div class="nav-left">
             <div class="brand-section">
-                <a href="Default.html" aria-label="Về trang Default.html">
+                <a href="Default_3.html" aria-label="Về trang Default_3.html">
                     <img
                         class="logo-hanoi"
                         src="https://truong.hanoi.edu.vn/images/CSDLDiaPhuong/HaNoi/logo.png"
@@ -606,6 +606,7 @@
     <script>
         const LOGOUT_URL = 'index.html';
         const CHANGE_PASSWORD_URL = 'ChangePassword.html';
+        const ACTIVE_MODULE_STORAGE_KEY = 'selectedActiveModule';
 
         const ICONS = {
             cap: `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -760,11 +761,16 @@
             THPT: 'ql_thpt'
         };
 
-        // Đọc cấp học đã lưu từ trang index.html.
-        // Nếu mở Default.html trực tiếp hoặc không có dữ liệu thì mặc định Tiểu học.
-        const savedEducationLevel = sessionStorage.getItem('selectedEducationLevel');
-        const DEFAULT_MODULE_ID =
-            LOGIN_LEVEL_TO_MODULE[savedEducationLevel] || 'ql_tieu_hoc';
+        function getInitialModuleId() {
+            const savedActiveModule = sessionStorage.getItem(ACTIVE_MODULE_STORAGE_KEY);
+            if (savedActiveModule && MODULES.some(m => m.id === savedActiveModule)) {
+                return savedActiveModule;
+            }
+            const savedEducationLevel = sessionStorage.getItem('selectedEducationLevel');
+            return LOGIN_LEVEL_TO_MODULE[savedEducationLevel] || 'ql_tieu_hoc';
+        }
+
+        const DEFAULT_MODULE_ID = getInitialModuleId();
 
         const moduleDropdown = document.getElementById('moduleDropdown');
         const moduleTrigger = document.getElementById('moduleTrigger');
@@ -802,6 +808,7 @@
         function selectModule(id) {
             const mod = MODULES.find(m => m.id === id) || MODULES[0];
             selectedId = mod.id;
+            sessionStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, mod.id);
 
             currentModuleBadge.style.backgroundColor = mod.color;
             currentModuleBadge.style.border = mod.border || 'none';
@@ -872,6 +879,7 @@
         changePasswordItem.addEventListener('click', (e) => {
             e.stopPropagation();
             closeSystemDropdown();
+            sessionStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, selectedId);
             window.location.href = CHANGE_PASSWORD_URL;
         });
 
@@ -879,8 +887,9 @@
             e.stopPropagation();
             closeSystemDropdown();
 
-            // Xóa cấp học của phiên đăng nhập khi người dùng thoát.
+            // Xóa cấp học và phân hệ của phiên đăng nhập khi người dùng thoát.
             sessionStorage.removeItem('selectedEducationLevel');
+            sessionStorage.removeItem(ACTIVE_MODULE_STORAGE_KEY);
 
             window.location.href = LOGOUT_URL;
         });
@@ -902,7 +911,7 @@
         });
 
         window.addEventListener('pageshow', () => {
-            selectModule(DEFAULT_MODULE_ID);
+            selectModule(getInitialModuleId());
             closeDropdown();
             closeSystemDropdown();
         });
