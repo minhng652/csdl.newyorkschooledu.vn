@@ -5684,12 +5684,37 @@
                 $('#txtCaptchaInput').val('').focus();
             });
 
-            // Chuẩn hóa nội dung nhập: chỉ nhận chữ và số
-            $('#txtCaptchaInput').on('input', function () {
-                // Cho phép mọi chữ cái A-Z và chữ số 0-9; tối đa 6 ký tự và tự chuyển thành chữ hoa
-                var cleaned = $(this).val().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-                if ($(this).val() !== cleaned) {
-                    $(this).val(cleaned);
+            // CAPTCHA: cho phép đầy đủ A-Z (bao gồm W) và 0-9.
+            // Bắt phím W ở capture phase để tránh các xử lý bàn phím khác chặn ký tự này.
+            var captchaInput = document.getElementById('txtCaptchaInput');
+
+            captchaInput.addEventListener('keydown', function (e) {
+                if (e.key && e.key.toLowerCase() === 'w' &&
+                    !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing) {
+
+                    // Tự chèn W thay cho hành vi mặc định của trình duyệt.
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+
+                    var start = this.selectionStart;
+                    var end = this.selectionEnd;
+                    var currentValue = this.value;
+
+                    if (currentValue.length < 6 || start !== end) {
+                        var nextValue = currentValue.slice(0, start) + 'W' + currentValue.slice(end);
+                        this.value = nextValue.slice(0, 6);
+                        var nextCursor = Math.min(start + 1, 6);
+                        this.setSelectionRange(nextCursor, nextCursor);
+                        this.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                }
+            }, true);
+
+            // Chuẩn hóa nội dung nhập: nhận mọi chữ cái A-Z và chữ số 0-9.
+            captchaInput.addEventListener('input', function () {
+                var cleaned = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+                if (this.value !== cleaned) {
+                    this.value = cleaned;
                 }
                 $('#errCaptcha').hide();
             });
@@ -5782,10 +5807,15 @@
                 }
 
                 toastr.clear();
-                // Đăng nhập hợp lệ: chuyển thẳng đến trang chính, không tải lại trang đăng nhập.
+
+                // Lưu cấp học người dùng đã chọn để Default.html tự mở đúng phân hệ.
+                // sessionStorage giữ dữ liệu trong phiên tab hiện tại.
+                sessionStorage.setItem('selectedEducationLevel', selectedLevel);
+
+                // Đăng nhập hợp lệ: chuyển thẳng đến trang chính.
                 window.location.href = 'Default.html';
             });
         });
     </script>
 </body>
-</html>f
+</html>
