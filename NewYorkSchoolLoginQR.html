@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trường Tiểu Học - THCS &amp; THPT New York</title>
+  <link rel="shortcut icon" href="https://cdn.phototourl.com/member/2026-10-24-32994162-f298-437d-84d7-427250d22b6e.png"/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Inter Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- Chart.js cho Biểu đồ Dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            nys: {
+              gold: '#f3b233',
+              goldHover: '#e09f1f',
+              navy: '#1b2c68',
+              blueBg: '#11224d',
+              cardBlue: '#132448',
+              sidebar: '#0c1a3a',
+              border: 'rgba(255, 255, 255, 0.12)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0b1736;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-diamond { transform: rotate(45deg); transition: all 0.5s ease; }
+    .diamond-img-container {
+      width: 140px; height: 140px; transform: rotate(45deg);
+      overflow: hidden; border-radius: 18px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); position: absolute;
+    }
+    @media (min-width: 768px) {
+      .diamond-img-container { width: 210px; height: 210px; border-radius: 28px; }
+    }
+    .diamond-img {
+      width: 150%; height: 150%; object-fit: cover;
+      transform: rotate(-45deg) scale(1.15) translate(-10%, -10%);
+    }
+    .glass-card {
+      background: rgba(27, 49, 108, 0.85); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Tab Switchers */
+    .dashboard-tab { display: none; }
+    .dashboard-tab.active { display: block; }
+
+    .teacher-tab { display: none; }
+    .teacher-tab.active { display: block; }
+
+    .nav-btn.active {
+      background-color: rgba(243, 178, 51, 0.15);
+      color: #f3b233; border-right: 4px solid #f3b233;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1736; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen text-white select-none">
+
+  <!-- =================================================================== -->
+  <!-- MÀN HÌNH 1: CỔNG ĐĂNG NHẬP (PORTAL LOGIN)                           -->
+  <!-- =================================================================== -->
+  <div id="loginPage" class="min-h-screen flex items-center justify-center relative p-4 bg-[#0b1736] overflow-hidden">
+    <!-- Ảnh nền toàn màn hình: thay URL bên dưới bằng ảnh banner của trường -->
+    <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+         style="background-image: url('https://online.vinschool.edu.vn/static/media/loginbg.73ec9217b389d5f9aacf.jpeg');">
+    </div>
+    <div class="absolute inset-0 z-0 bg-gradient-to-br from-[#07132f]/85 via-[#142b61]/75 to-[#07132f]/90"></div>
+
+    <main class="relative z-10 w-full max-w-[460px] mx-auto">
+      <div class="glass-card rounded-3xl p-8 md:p-10 text-center text-white transition-all duration-300">
+        <div class="flex flex-col items-center mb-8">
+          <!-- Logo trường sử dụng ảnh URL -->
+          <div class="w-28 h-28 md:w-32 md:h-32 mb-4 drop-shadow-xl">
+            <img src="https://cdn.phototourl.com/member/2026-10-24-32994162-f298-437d-84d7-427250d22b6e.png"
+                 class="w-full h-full object-contain rounded-full" alt="Logo Trường New York">
+          </div>
+          <h1 class="text-xl md:text-2xl font-extrabold tracking-wider text-white uppercase font-serif">TRƯỜNG TIỂU HỌC - THCS &amp; THPT NEW YORK</h1>
+          <p class="text-xs text-blue-200 tracking-widest mt-1 italic opacity-90">Cổng thông tin điện tử New York School</p>
+        </div>
+
+        <!-- KHU VỰC MÃ QR: thay phần nội dung trong khung bằng ảnh/QR URL của trường -->
+        <div class="mx-auto w-full max-w-[330px] border-t border-white/15 pt-6">
+          <h2 class="text-base md:text-lg font-bold tracking-wide text-white mb-4">QUÉT MÃ QR ĐỂ ĐĂNG NHẬP</h2>
+          <div id="qrPlaceholder" class="mx-auto w-[220px] h-[220px] md:w-[240px] md:h-[240px] rounded-2xl bg-white p-3 shadow-xl flex items-center justify-center">
+            <!-- Dán mã QR của trường vào đây, ví dụ: <img src="URL_MA_QR" class="w-full h-full object-contain" alt="Mã QR đăng nhập"> -->
+            <div class="w-full h-full border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center text-slate-500">
+              <i class="fa-solid fa-qrcode text-6xl mb-3"></i>
+              <span class="text-xs font-semibold tracking-wide">THÊM MÃ QR TẠI ĐÂY</span>
+            </div>
+          </div>
+          <button type="button" onclick="changeQrCode()" class="mt-4 inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl border border-amber-300/70 bg-amber-400 text-slate-900 text-sm font-bold shadow-lg hover:bg-amber-300 transition-colors">
+            <i class="fa-solid fa-rotate"></i> Đổi mã
+          </button>
+          <p id="qrStatus" class="min-h-[18px] mt-2 text-[11px] text-blue-200/80">Mã QR đăng nhập của nhà trường</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-6 text-xs text-blue-100/75">
+        © 2026 New York Schools. Tất cả quyền được bảo lưu.
+      </div>
+    </main>
+
+    <!-- MODAL ĐĂNG NHẬP -->
+    <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+      <div class="bg-[#14234d] border border-blue-400/30 w-full max-w-md rounded-3xl p-6 md:p-8 shadow-2xl transform scale-95 transition-transform duration-300 text-white relative">
+        <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="text-center mb-6">
+          <div id="modalIcon" class="w-14 h-14 rounded-2xl bg-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3 text-xl">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white">Đăng nhập hệ thống</h3>
+          <p class="text-xs text-blue-200 mt-1">Hệ thống LMS lms.newyorkschools.edu.vn</p>
+          <div class="mt-4 text-left">
+            <label for="loginRoleSelect" class="block text-xs font-semibold text-blue-200 uppercase mb-1">Loại tài khoản</label>
+            <select id="loginRoleSelect" onchange="currentRole=this.value; document.getElementById('roleTitle').innerText=this.value;" class="w-full px-3 py-2.5 bg-blue-950/80 border border-blue-400/30 rounded-xl text-sm text-white focus:outline-none focus:border-amber-400">
+              <option value="Admin">Quản trị viên</option>
+              <option value="Giáo viên">Giáo viên</option>
+            </select>
+            <span id="roleTitle" class="hidden">Admin</span>
+          </div>
+        </div>
+
+        <div id="errorMessage" class="hidden mb-4 p-3 bg-red-500/20 border border-red-500/50 rounded-xl text-xs text-red-200 text-center flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>Tên đăng nhập hoặc mật khẩu không chính xác!</span>
+        </div>
+
+        <div id="successMessage" class="hidden mb-4 p-3 bg-green-500/20 border border-green-500/50 rounded-xl text-xs text-green-200 text-center flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Đăng nhập thành công! Đang chuyển hướng...</span>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-blue-200 uppercase mb-1">Tên đăng nhập / Email</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-blue-300 pointer-events-none">
+                <i class="fa-regular fa-user"></i>
+              </span>
+              <input id="usernameInput" type="text" required="" placeholder="Nhập mã cán bộ / email..." class="w-full pl-10 pr-4 py-3 bg-blue-950/60 border border-blue-400/30 rounded-xl focus:outline-none focus:border-amber-400 text-sm text-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-blue-200 uppercase mb-1">Mật khẩu</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-blue-300 pointer-events-none">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input id="passwordInput" type="password" required="" placeholder="••••••••" class="w-full pl-10 pr-4 py-3 bg-blue-950/60 border border-blue-400/30 rounded-xl focus:outline-none focus:border-amber-400 text-sm text-white">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-blue-200 pt-1">
+            <label class="flex items-center cursor-pointer">
+              <input type="checkbox" checked="" class="rounded bg-blue-950 border-blue-400/30 text-amber-400 mr-2"> Ghi nhớ đăng nhập
+            </label>
+
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold rounded-xl shadow-lg transition-all mt-2">
+            Xác nhận đăng nhập
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL KHÔI PHỤC MẬT KHẨU -->
+    <div id="forgotModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+      <div class="bg-[#14234d] border border-blue-400/30 w-full max-w-md rounded-3xl p-6 md:p-8 shadow-2xl text-white relative">
+        <button onclick="closeModal('forgotModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3 text-xl">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3 class="text-xl font-bold">Khôi phục mật khẩu</h3>
+          <p class="text-xs text-blue-200 mt-1">Nhập Email tổ chức cấp để nhận liên kết đặt lại mật khẩu</p>
+        </div>
+        <form onsubmit="handleForgot(event)" class="space-y-4">
+          <div>
+            <input type="email" required="" placeholder="example@newyorkschools.edu.vn" class="w-full px-4 py-3 bg-blue-950/60 border border-blue-400/30 rounded-xl text-sm text-white">
+          </div>
+          <button type="submit" class="w-full py-3.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold rounded-xl shadow-lg">
+            Gửi yêu cầu khôi phục
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =================================================================== -->
+  <!-- MÀN HÌNH 2: TRANG QUẢN TRỊ ADMIN DASHBOARD                          -->
+  <!-- =================================================================== -->
+  <div id="dashboardPage" class="hidden h-screen flex overflow-hidden bg-[#081126]">
+
+    <aside class="w-64 bg-nys-sidebar border-r border-nys-border flex flex-col justify-between shrink-0">
+      <div>
+        <div class="p-5 border-b border-nys-border flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-amber-400/20 text-amber-400 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm tracking-wider text-white">NEW YORK SCHOOLS</h1>
+            <p class="text-[10px] text-amber-400 font-semibold tracking-widest">LMS ADMIN PORTAL</p>
+          </div>
+        </div>
+
+        <nav class="mt-4 space-y-1">
+          <button onclick="switchAdminTab('home')" id="btn-admin-home" class="nav-btn active w-full flex items-center space-x-3 px-6 py-3.5 text-sm font-medium text-slate-300 hover:text-white transition-all">
+            <i class="fa-solid fa-house w-5"></i>
+            <span>Trang chủ</span>
+          </button>
+
+          <div class="pt-2">
+            <div class="px-6 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Quản lý hệ thống</div>
+            <button onclick="switchAdminTab('students')" id="btn-admin-students" class="nav-btn w-full flex items-center space-x-3 px-6 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all">
+              <i class="fa-solid fa-user-graduate w-5"></i>
+              <span>Học sinh</span>
+            </button>
+            <button onclick="switchAdminTab('teachers')" id="btn-admin-teachers" class="nav-btn w-full flex items-center space-x-3 px-6 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all">
+              <i class="fa-solid fa-chalkboard-user w-5"></i>
+              <span>Giáo viên</span>
+            </button>
+            <button onclick="switchAdminTab('grades')" id="btn-admin-grades" class="nav-btn w-full flex items-center space-x-3 px-6 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all">
+              <i class="fa-solid fa-file-invoice w-5"></i>
+              <span>Quản lý điểm số</span>
+            </button>
+            <button onclick="switchAdminTab('attendance')" id="btn-admin-attendance" class="nav-btn w-full flex items-center space-x-3 px-6 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all">
+              <i class="fa-solid fa-clipboard-user w-5"></i>
+              <span>Điểm danh toàn trường</span>
+            </button>
+            <button onclick="switchAdminTab('notifications')" id="btn-admin-notifications" class="nav-btn w-full flex items-center space-x-3 px-6 py-3 text-sm font-medium text-slate-300 hover:text-white transition-all">
+              <i class="fa-solid fa-paper-plane w-5"></i>
+              <span>Gửi thông báo</span>
+            </button>
+          </div>
+
+          <div class="pt-2">
+            <div class="px-6 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Cấu hình</div>
+            <button onclick="switchAdminTab('settings')" id="btn-admin-settings" class="nav-btn w-full flex items-center space-x-3 px-6 py-3.5 text-sm font-medium text-slate-300 hover:text-white transition-all">
+              <i class="fa-solid fa-gear w-5"></i>
+              <span>Cài đặt</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-nys-border flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 rounded-full bg-amber-400 text-slate-900 font-bold flex items-center justify-center text-sm">AD</div>
+          <div>
+            <p class="text-xs font-bold text-white">Quản trị viên</p>
+            <p class="text-[10px] text-slate-400">admin@newyorkschools.edu.vn</p>
+          </div>
+        </div>
+        <button onclick="logout()" class="text-slate-400 hover:text-amber-400 p-1.5 transition-colors" title="Đăng xuất">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#081126]">
+      <header class="h-16 border-b border-nys-border px-8 flex items-center justify-between shrink-0 bg-nys-sidebar/50 backdrop-blur-md">
+        <div class="flex items-center space-x-3">
+          <h2 id="admin-page-title" class="text-lg font-bold text-white">Trang chủ Quản trị</h2>
+          <span class="text-xs px-2.5 py-1 bg-green-500/20 text-green-400 border border-green-500/30 rounded-full flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Đồng bộ App NYS
+          </span>
+        </div>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-8">
+
+        <!-- TRANG CHỦ ADMIN -->
+        <section id="tab-admin-home" class="dashboard-tab active space-y-6">
+          <div class="bg-gradient-to-r from-[#1b2c68] via-[#122254] to-[#0f1d47] rounded-3xl p-6 md:p-8 border border-amber-400/40 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-8 -bottom-8 opacity-10 text-amber-400 text-9xl pointer-events-none">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+              <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 text-center sm:text-left">
+                <div class="relative shrink-0">
+                  <div class="w-24 h-24 rounded-full border-4 border-amber-400 p-1 shadow-xl bg-slate-900 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover rounded-full" alt="Nguyễn Gia Minh">
+                  </div>
+                  <span class="absolute bottom-1 right-1 w-5 h-5 bg-amber-400 border-2 border-slate-900 rounded-full flex items-center justify-center text-[10px] text-slate-900 font-bold">
+                    <i class="fa-solid fa-key"></i>
+                  </span>
+                </div>
+
+                <div>
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
+                    <h2 class="text-2xl font-extrabold text-white tracking-wide">Nguyễn Gia Minh</h2>
+                    <span class="px-2.5 py-0.5 bg-amber-400/20 text-amber-400 border border-amber-400/40 rounded-full text-[11px] font-bold">
+                      Mã Admin: AD-2026-001
+                    </span>
+                  </div>
+
+                  <div class="flex flex-wrap justify-center sm:justify-start gap-2 mb-3">
+                    <span class="px-3 py-1 bg-amber-500/30 border border-amber-400/50 text-amber-300 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                      <i class="fa-solid fa-crown text-amber-400"></i> Quản trị viên Hệ thống LMS
+                    </span>
+                    <span class="px-3 py-1 bg-blue-600/40 border border-blue-400/40 text-blue-200 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                      <i class="fa-solid fa-building-columns text-amber-400"></i> Ban Giám Hiệu Nhà Trường
+                    </span>
+                  </div>
+
+                  <p class="text-xs text-slate-300 flex items-center justify-center sm:justify-start gap-2">
+                    <i class="fa-regular fa-envelope text-amber-400"></i> admin@newyorkschools.edu.vn
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-950/50 p-4 rounded-2xl border border-white/10 text-center w-full lg:w-auto">
+                <div class="p-2">
+                  <p class="text-[10px] text-slate-400 uppercase font-semibold">Trạng thái</p>
+                  <p class="text-sm font-bold text-green-400 mt-1 flex items-center justify-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Online
+                  </p>
+                </div>
+                <div class="p-2 border-l border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase font-semibold">Tài khoản</p>
+                  <p class="text-lg font-bold text-amber-400 mt-0.5">1,334</p>
+                </div>
+                <div class="p-2 border-l border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase font-semibold">Lớp học</p>
+                  <p class="text-lg font-bold text-white mt-0.5">32 Lớp</p>
+                </div>
+                <div class="p-2 border-l border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase font-semibold">API Server</p>
+                  <p class="text-lg font-bold text-blue-400 mt-0.5">99.9%</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+            <div class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Tổng học sinh</p>
+                <h3 class="text-2xl font-bold text-white mt-1">1,248</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-user-graduate"></i>
+              </div>
+            </div>
+            <div class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Tổng giáo viên</p>
+                <h3 class="text-2xl font-bold text-white mt-1">86</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+            </div>
+            <div class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Tỷ lệ đi học hôm nay</p>
+                <h3 class="text-2xl font-bold text-white mt-1">98.5%</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+            </div>
+            <div class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Bài tập đã giao</p>
+                <h3 class="text-2xl font-bold text-white mt-1">342</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-nys-cardBlue p-6 rounded-2xl border border-nys-border">
+            <h3 class="text-sm font-bold text-white mb-4">Thống kê Điểm danh tuần này</h3>
+            <div class="h-64">
+              <canvas id="attendanceChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-admin-students" class="dashboard-tab space-y-4">
+          <h3 class="text-base font-bold text-white">Quản lý Học sinh</h3>
+          <p class="text-xs text-slate-400">Danh sách học sinh toàn trường.</p>
+        </section>
+
+        <section id="tab-admin-teachers" class="dashboard-tab space-y-4">
+          <h3 class="text-base font-bold text-white">Quản lý Giáo viên</h3>
+          <p class="text-xs text-slate-400">Danh sách giáo viên &amp; phân công.</p>
+        </section>
+
+        <section id="tab-admin-grades" class="dashboard-tab space-y-4">
+          <h3 class="text-base font-bold text-white">Quản lý Điểm số học tập</h3>
+          <p class="text-xs text-slate-400">Duyệt bảng điểm trước khi xuất lên App NYS.</p>
+        </section>
+
+        <section id="tab-admin-attendance" class="dashboard-tab space-y-4">
+          <h3 class="text-base font-bold text-white">Điểm danh toàn trường</h3>
+          <p class="text-xs text-slate-400">Thống kê điểm danh theo tiết học.</p>
+        </section>
+
+        <!-- TAB GỬI THÔNG BÁO TẠI CỔNG ADMIN -->
+        <section id="tab-admin-notifications" class="dashboard-tab space-y-6">
+          <div class="bg-nys-cardBlue p-6 rounded-2xl border border-nys-border space-y-6">
+            <div class="flex items-center space-x-3 border-b border-nys-border pb-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-paper-plane"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">Gửi Thông Báo Hệ Thống (Push Notification App NYS)</h3>
+                <p class="text-xs text-slate-400">Thông báo gửi trực tiếp đến ứng dụng di động theo đối tượng lựa chọn</p>
+              </div>
+            </div>
+
+            <form onsubmit="sendAdminNotification(event)" class="space-y-4 text-xs">
+              <div>
+                <label class="block text-slate-300 font-semibold mb-2 uppercase">Chọn Đối Tượng Nhận Thông Báo *</label>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <label class="flex items-center p-3 bg-slate-900/60 border border-nys-border rounded-xl cursor-pointer hover:border-amber-400">
+                    <input type="radio" name="targetGroup" value="all" checked="" class="text-amber-400 mr-2">
+                    <div>
+                      <p class="font-bold text-white">🌐 Tất cả người dùng</p>
+                      <p class="text-[10px] text-slate-400">Toàn thể GV, PH &amp; Học sinh</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-center p-3 bg-slate-900/60 border border-nys-border rounded-xl cursor-pointer hover:border-amber-400">
+                    <input type="radio" name="targetGroup" value="teachers" class="text-amber-400 mr-2">
+                    <div>
+                      <p class="font-bold text-amber-400">👨‍🏫 Chỉ Giáo viên</p>
+                      <p class="text-[10px] text-slate-400">86 Giáo viên toàn trường</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-center p-3 bg-slate-900/60 border border-nys-border rounded-xl cursor-pointer hover:border-amber-400">
+                    <input type="radio" name="targetGroup" value="parents_students" class="text-amber-400 mr-2">
+                    <div>
+                      <p class="font-bold text-blue-400">👨‍👩‍👧 Phụ huynh &amp; Học sinh</p>
+                      <p class="text-[10px] text-slate-400">1,248 Học sinh &amp; Phụ huynh</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">Tiêu đề thông báo *</label>
+                  <input id="adminNotifTitle" type="text" required="" placeholder="Nhập tiêu đề ngắn gọn..." class="w-full p-3 bg-slate-900 border border-nys-border rounded-xl text-white focus:border-amber-400">
+                </div>
+
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">Loại thông báo</label>
+                  <select id="adminNotifType" class="w-full p-3 bg-slate-900 border border-nys-border rounded-xl text-slate-300">
+                    <option value="Công vụ">📢 Thông báo Công vụ / Hoạt động trường</option>
+                    <option value="Chuyên môn">📚 Thông báo Chuyên môn / Học tập</option>
+                    <option value="Khẩn cấp">🚨 Thông báo Khẩn cấp</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">Nội dung chi tiết *</label>
+                <textarea id="adminNotifContent" rows="4" required="" placeholder="Soạn nội dung thông báo..." class="w-full p-3 bg-slate-900 border border-nys-border rounded-xl text-white focus:border-amber-400"></textarea>
+              </div>
+
+              <button type="submit" class="px-6 py-3 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold rounded-xl shadow-lg transition-all flex items-center space-x-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Phát hành &amp; Gửi Push Notification</span>
+              </button>
+            </form>
+
+            <div class="pt-4 border-t border-nys-border">
+              <h4 class="text-sm font-bold text-white mb-3">Lịch Sử Thông Báo Đã Gửi</h4>
+              <div id="adminSentNotifList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-admin-settings" class="dashboard-tab space-y-4">
+          <h3 class="text-base font-bold text-white">Cài đặt Hệ thống</h3>
+          <p class="text-xs text-slate-400">Kết nối App NYS qua API Server Endpoint.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- =================================================================== -->
+  <!-- MÀN HÌNH 3: TRANG CỔNG GIÁO VIÊN (TEACHER PORTAL)                   -->
+  <!-- =================================================================== -->
+  <div id="teacherPage" class="hidden h-screen flex overflow-hidden bg-[#081126]">
+
+    <aside class="w-64 bg-nys-sidebar border-r border-nys-border flex flex-col justify-between shrink-0">
+      <div>
+        <div class="p-5 border-b border-nys-border flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-sm tracking-wider text-white">NEW YORK SCHOOLS</h1>
+            <p class="text-[10px] text-blue-400 font-semibold tracking-widest">CỔNG GIÁO VIÊN</p>
+          </div>
+        </div>
+
+        <nav class="mt-4 space-y-1">
+          <button onclick="switchTeacherTab('home')" id="btn-teacher-home" class="nav-btn active w-full flex items-center space-x-3 px-6 py-3.5 text-sm font-medium text-slate-300 hover:text-white transition-all">
+            <i class="fa-solid fa-house w-5"></i>
+            <span>Trang chủ</span>
+          </button>
+          <button onclick="switchTeacherTab('tasks')" id="btn-teacher-tasks" class="nav-btn w-full flex items-center space-x-3 px-6 py-3.5 text-sm font-medium text-slate-300 hover:text-white transition-all">
+            <i class="fa-solid fa-list-check w-5"></i>
+            <span>Tác vụ</span>
+          </button>
+          <button onclick="switchTeacherTab('notifications')" id="btn-teacher-notifications" class="nav-btn w-full flex items-center space-x-3 px-6 py-3.5 text-sm font-medium text-slate-300 hover:text-white transition-all relative">
+            <i class="fa-solid fa-bullhorn w-5"></i>
+            <span>Thông báo</span>
+            <span id="teacherNotifBadgeNav" class="hidden absolute right-4 top-1/2 -translate-y-1/2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full animate-pulse">0</span>
+          </button>
+          <button onclick="switchTeacherTab('settings')" id="btn-teacher-settings" class="nav-btn w-full flex items-center space-x-3 px-6 py-3.5 text-sm font-medium text-slate-300 hover:text-white transition-all">
+            <i class="fa-solid fa-gear w-5"></i>
+            <span>Cài đặt</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-nys-border flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center text-sm">GM</div>
+          <div>
+            <p class="text-xs font-bold text-white">ThS. Nguyễn Gia Minh</p>
+            <p class="text-[10px] text-slate-400">GVCN Lớp 10A1</p>
+          </div>
+        </div>
+        <button onclick="logout()" class="text-slate-400 hover:text-amber-400 p-1.5 transition-colors" title="Đăng xuất">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#081126]">
+      <header class="h-16 border-b border-nys-border px-8 flex items-center justify-between shrink-0 bg-nys-sidebar/50 backdrop-blur-md">
+        <div class="flex items-center space-x-3">
+          <h2 id="teacher-page-title" class="text-lg font-bold text-white">Trang chủ Giáo viên</h2>
+          <span class="text-xs px-2.5 py-1 bg-green-500/20 text-green-400 border border-green-500/30 rounded-full flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Đồng bộ App NYS
+          </span>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button onclick="switchTeacherTab('notifications')" class="relative p-2 text-slate-300 hover:text-white transition-colors" title="Thông báo công vụ">
+            <i class="fa-regular fa-bell text-lg"></i>
+            <span id="teacherNotifBadgeHeader" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-8">
+
+        <!-- 1. TRANG CHỦ GIÁO VIÊN (ĐÃ BỎ KINH NGHIỆM & ĐÁNH GIÁ) -->
+        <section id="tab-teacher-home" class="teacher-tab active space-y-6">
+          <div class="bg-gradient-to-r from-[#13285c] via-[#10224d] to-[#182f6e] rounded-3xl p-6 md:p-8 border border-amber-400/30 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-amber-400 text-9xl pointer-events-none">
+              <i class="fa-solid fa-award"></i>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+              <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 text-center sm:text-left">
+                <div class="relative shrink-0">
+                  <div class="w-24 h-24 rounded-full border-4 border-amber-400 p-1 shadow-xl bg-slate-900 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&amp;w=400&amp;auto=format&amp;fit=crop" class="w-full h-full object-cover rounded-full" alt="ThS. Nguyễn Gia Minh">
+                  </div>
+                  <span class="absolute bottom-1 right-1 w-5 h-5 bg-green-500 border-2 border-slate-900 rounded-full"></span>
+                </div>
+
+                <div>
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
+                    <h2 class="text-2xl font-extrabold text-white tracking-wide">ThS. Nguyễn Gia Minh</h2>
+                    <span class="px-2.5 py-0.5 bg-amber-400/20 text-amber-400 border border-amber-400/40 rounded-full text-[11px] font-bold">
+                      Mã cán bộ: GV-2026-088
+                    </span>
+                  </div>
+
+                  <div class="flex flex-wrap justify-center sm:justify-start gap-2 mb-3">
+                    <span class="px-3 py-1 bg-blue-600/40 border border-blue-400/40 text-blue-200 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                      <i class="fa-solid fa-user-shield text-amber-400"></i> GVCN Lớp 10A1
+                    </span>
+                    <span class="px-3 py-1 bg-amber-500/30 border border-amber-400/50 text-amber-300 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                      <i class="fa-solid fa-crown text-amber-400"></i> Khối trưởng Khối Toán THPT
+                    </span>
+                  </div>
+
+                  <p class="text-xs text-slate-300 flex items-center justify-center sm:justify-start gap-2">
+                    <i class="fa-regular fa-envelope text-amber-400"></i> nguyengiaminh@newyorkschools.edu.vn
+                  </p>
+                </div>
+              </div>
+
+              <!-- Thống kê rút gọn (Đã bỏ Kinh nghiệm & Đánh giá) -->
+              <div class="grid grid-cols-2 gap-3 bg-slate-950/40 p-4 rounded-2xl border border-white/10 text-center w-full lg:w-auto">
+                <div class="p-2 min-w-[110px]">
+                  <p class="text-[10px] text-slate-400 uppercase font-semibold">Lớp phụ trách</p>
+                  <p class="text-lg font-bold text-white mt-0.5">4 Lớp</p>
+                </div>
+                <div class="p-2 border-l border-white/10 min-w-[110px]">
+                  <p class="text-[10px] text-slate-400 uppercase font-semibold">Học sinh</p>
+                  <p class="text-lg font-bold text-amber-400 mt-0.5">142 HS</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Sĩ số Lớp 10A1 (Chủ nhiệm)</p>
+                <h3 class="text-2xl font-bold text-white mt-1">36 Học sinh</h3>
+                <p class="text-[10px] text-green-400 mt-1">Đủ sĩ số hôm nay</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-users"></i>
+              </div>
+            </div>
+
+            <div class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Điểm danh hôm nay</p>
+                <h3 class="text-2xl font-bold text-white mt-1">Đã hoàn tất</h3>
+                <p class="text-[10px] text-amber-400 mt-1">Đã thông báo tới App NYS</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+            </div>
+
+            <div class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Thông báo gửi phụ huynh</p>
+                <h3 class="text-2xl font-bold text-white mt-1">3 Lượt</h3>
+                <p class="text-[10px] text-purple-400 mt-1">Đồng bộ App NYS</p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-bullhorn"></i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TAB TÁC VỤ GIÁO VIÊN (ĐÃ BỎ BẢNG ĐIỂM & GIAO BÀI TẬP, THANH CHỌN LỚP ĐƠN GIẢN) -->
+        <section id="tab-teacher-tasks" class="teacher-tab space-y-6">
+
+          <!-- Thanh chọn lớp đơn giản -->
+          <div class="bg-nys-cardBlue p-4 rounded-2xl border border-nys-border flex items-center space-x-3">
+            <span class="text-xs text-slate-300 font-bold shrink-0"><i class="fa-solid fa-filter text-amber-400 mr-1.5"></i> Chọn lớp:</span>
+            <select class="p-2.5 bg-slate-900 border border-nys-border rounded-xl text-xs text-white font-bold focus:border-amber-400 w-full sm:w-72">
+              <option>Lớp 10A1 (Chủ nhiệm)</option>
+              <option>Lớp 10A2 (Giảng dạy môn Toán)</option>
+              <option>Lớp 11A1 (Giảng dạy môn Toán)</option>
+            </select>
+          </div>
+
+          <!-- Lưới 5 Widget Icon bấm được -->
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div onclick="openWidgetModal('Học sinh Lớp Chủ Nhiệm 10A1', 'Sĩ số: 36 Học sinh. Đầy đủ hồ sơ liên lạc phụ huynh.')" class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border hover:border-amber-400 cursor-pointer transition-all flex flex-col items-center text-center space-y-3 group">
+              <div class="w-14 h-14 rounded-2xl bg-blue-500/20 text-blue-400 group-hover:scale-110 transition-transform flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-users-rectangle"></i>
+              </div>
+              <p class="text-xs font-bold text-white">Học sinh lớp CN</p>
+              <p class="text-[10px] text-slate-400">Xem danh sách &amp; sơ đồ</p>
+            </div>
+
+            <div onclick="openWidgetModal('Điểm Danh Tiết Học', 'Hôm nay: 36/36 Học sinh có mặt đúng giờ.')" class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border hover:border-amber-400 cursor-pointer transition-all flex flex-col items-center text-center space-y-3 group">
+              <div class="w-14 h-14 rounded-2xl bg-green-500/20 text-green-400 group-hover:scale-110 transition-transform flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <p class="text-xs font-bold text-white">Điểm danh</p>
+              <p class="text-[10px] text-green-400">Đã cập nhật hôm nay</p>
+            </div>
+
+            <div onclick="openWidgetModal('Sổ Báo Giảng Điện Tử', 'Tuần 8: Đã thực hiện 10/12 tiết dạy theo tiến độ.')" class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border hover:border-amber-400 cursor-pointer transition-all flex flex-col items-center text-center space-y-3 group">
+              <div class="w-14 h-14 rounded-2xl bg-amber-400/20 text-amber-400 group-hover:scale-110 transition-transform flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-book-open-reader"></i>
+              </div>
+              <p class="text-xs font-bold text-white">Sổ báo giảng</p>
+              <p class="text-[10px] text-slate-400">Xem tiến trình tuần</p>
+            </div>
+
+            <div onclick="openWidgetModal('Sổ Ghi Đầu Bài', 'Tiết 1 - 2 Toán: Lớp trật tự, phát biểu sôi nổi. Xếp loại: Tiết Tốt.')" class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border hover:border-amber-400 cursor-pointer transition-all flex flex-col items-center text-center space-y-3 group">
+              <div class="w-14 h-14 rounded-2xl bg-purple-500/20 text-purple-400 group-hover:scale-110 transition-transform flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-pen-ruler"></i>
+              </div>
+              <p class="text-xs font-bold text-white">Sổ ghi đầu bài</p>
+              <p class="text-[10px] text-purple-300">Ghi nhận tiết dạy</p>
+            </div>
+
+            <div onclick="openWidgetModal('Đơn Xin Nghỉ Phép Trực Tuyến', 'Tạo yêu cầu xin nghỉ phép / dạy bù gửi trực tiếp BGH.')" class="bg-nys-cardBlue p-5 rounded-2xl border border-nys-border hover:border-amber-400 cursor-pointer transition-all flex flex-col items-center text-center space-y-3 group col-span-2 md:col-span-1">
+              <div class="w-14 h-14 rounded-2xl bg-red-500/20 text-red-400 group-hover:scale-110 transition-transform flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-file-signature"></i>
+              </div>
+              <p class="text-xs font-bold text-white">Yêu cầu nghỉ phép</p>
+              <p class="text-[10px] text-slate-400">Gửi đơn trực tuyến</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TAB THÔNG BÁO TẠI CỔNG GIÁO VIÊN -->
+        <section id="tab-teacher-notifications" class="teacher-tab space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-nys-cardBlue p-6 rounded-2xl border border-nys-border space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+                  <i class="fa-solid fa-envelope-open-text"></i> Thông Báo Trực Tiếp Từ BGH / Admin
+                </h3>
+                <span class="text-[10px] px-2 py-0.5 bg-green-500/20 text-green-400 rounded-full flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Live
+                </span>
+              </div>
+              <div id="teacherNotifList" class="space-y-3 max-h-[480px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="bg-nys-cardBlue p-6 rounded-2xl border border-nys-border space-y-4">
+              <h3 class="text-sm font-bold text-blue-400 flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Gửi Thông Báo Lớp Phụ Trách
+              </h3>
+
+              <form onsubmit="sendTeacherNotification(event)" class="space-y-3 text-xs">
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">Chọn lớp gửi *</label>
+                  <select class="w-full p-2.5 bg-slate-900 border border-nys-border rounded-xl text-white">
+                    <option>Lớp 10A1 (Chủ nhiệm)</option>
+                    <option>Lớp 10A2 (Bộ môn Toán)</option>
+                    <option>Lớp 11A1 (Bộ môn Toán)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">Tiêu đề thông báo *</label>
+                  <input id="teacherNotifTitle" type="text" required="" placeholder="Ví dụ: Nhắc nhở lịch kiểm tra môn Toán..." class="w-full p-2.5 bg-slate-900 border border-nys-border rounded-xl text-white">
+                </div>
+
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">Nội dung *</label>
+                  <textarea id="teacherNotifContent" rows="3" required="" placeholder="Soạn thông báo gửi tới Phụ huynh &amp; Học sinh..." class="w-full p-2.5 bg-slate-900 border border-nys-border rounded-xl text-white"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Gửi tới App NYS Phụ huynh &amp; Học sinh</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. TAB CÀI ĐẶT TÀI KHOẢN GIÁO VIÊN (THÔNG TIN CÁ NHÂN, TÀI KHOẢN & BẢO MẬT, NHÀ PHÁT TRIỂN) -->
+        <section id="tab-teacher-settings" class="teacher-tab space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Thông tin cá nhân -->
+            <div class="bg-nys-cardBlue rounded-2xl border border-nys-border p-6 space-y-4 text-xs">
+              <h4 class="font-bold text-amber-400 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-user-pen"></i> Đổi Thông Tin Cá Nhân
+              </h4>
+              <div>
+                <label class="block text-slate-400 mb-1">Họ và tên giáo viên</label>
+                <input type="text" value="ThS. Nguyễn Gia Minh" class="w-full p-2.5 bg-slate-900 border border-nys-border rounded-xl text-white">
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Số điện thoại liên hệ</label>
+                <input type="text" value="0988 123 456" class="w-full p-2.5 bg-slate-900 border border-nys-border rounded-xl text-white">
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Email giảng dạy</label>
+                <input type="email" value="nguyengiaminh@newyorkschools.edu.vn" readonly="" class="w-full p-2.5 bg-slate-900 border border-nys-border rounded-xl text-slate-400 font-mono">
+              </div>
+              <button onclick="alert('Đã cập nhật thông tin cá nhân!')" class="px-4 py-2 bg-amber-400 text-slate-900 font-bold rounded-xl hover:bg-amber-500 transition-colors">
+                Lưu Thay Đổi
+              </button>
+            </div>
+
+            <!-- Tài khoản & Bảo mật + Nút Nhà phát triển -->
+            <div class="space-y-6">
+              <div class="bg-nys-cardBlue rounded-2xl border border-nys-border p-6 space-y-4 text-xs">
+                <h4 class="font-bold text-blue-400 text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-lock"></i> Tài Khoản &amp; Bảo Mật
+                </h4>
+                <div>
+                  <label class="block text-slate-400 mb-1">Mật khẩu hiện tại</label>
+                  <input type="password" value="••••••••" class="w-full p-2.5 bg-slate-900 border border-nys-border rounded-xl text-white">
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Mật khẩu mới</label>
+                  <input type="password" placeholder="Nhập mật khẩu mới..." class="w-full p-2.5 bg-slate-900 border border-nys-border rounded-xl text-white">
+                </div>
+                <button onclick="alert('Đã đổi mật khẩu thành công!')" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-colors">
+                  Cập Nhật Mật Khẩu
+                </button>
+              </div>
+
+              <!-- Thẻ Nhà Phát Trợ -->
+              <div class="bg-nys-cardBlue rounded-2xl border border-nys-border p-6 text-xs flex justify-between items-center">
+                <div>
+                  <h4 class="font-bold text-white text-sm">Thông Tin Nhà Phát Triển</h4>
+                  <p class="text-slate-400 mt-0.5">Hệ thống quản lý LMS New York Schools</p>
+                </div>
+                <button onclick="openDevModal()" class="px-4 py-2 bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold rounded-xl hover:bg-amber-400/30 transition-all flex items-center gap-1.5">
+                  <i class="fa-solid fa-code"></i> Xem Nhà Phát Triển
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- MODAL WIDGET CHI TIẾT -->
+  <div id="widgetModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-[#14234d] border border-blue-400/30 w-full max-w-md rounded-3xl p-6 shadow-2xl text-white relative">
+      <button onclick="closeModal('widgetModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300 hover:text-white">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="widgetModalTitle" class="text-lg font-bold text-amber-400 mb-2">Tiện ích Tác vụ</h3>
+      <p id="widgetModalContent" class="text-xs text-slate-300 leading-relaxed mb-6"></p>
+      <button onclick="closeModal('widgetModal')" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs">
+        Đóng
+      </button>
+    </div>
+  </div>
+
+
+  <!-- MODAL NHÀ PHÁT TRIỂN (DEVELOPER INFO MODAL) -->
+  <div id="devModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-[#14234d] border border-amber-400/40 w-full max-w-md rounded-3xl p-6 md:p-8 shadow-2xl text-white relative">
+      <button onclick="closeModal('devModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300 hover:text-white">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <h3 class="text-xl font-extrabold text-white">THÔNG TIN NHÀ PHÁT TRIỂN</h3>
+        <p class="text-xs text-blue-200 mt-1">Đội ngũ kỹ thuật phát triển hệ thống LMS</p>
+      </div>
+
+      <div class="space-y-4 bg-slate-950/60 p-5 rounded-2xl border border-nys-border text-xs mb-6">
+        <div class="flex items-center space-x-3">
+          <i class="fa-solid fa-users text-amber-400 w-5 text-center text-sm"></i>
+          <div>
+            <p class="text-slate-400 text-[10px] uppercase font-semibold">Team phát triển</p>
+            <p class="font-bold text-white text-xs">Trường Tiểu học - THCS &amp; THPT New york</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3 border-t border-white/10 pt-3">
+          <i class="fa-solid fa-envelope text-amber-400 w-5 text-center text-sm"></i>
+          <div>
+            <p class="text-slate-400 text-[10px] uppercase font-semibold">Email hỗ trợ</p>
+            <p class="font-bold text-amber-300 text-xs font-mono">support@newyorkschools.vn</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3 border-t border-white/10 pt-3">
+          <i class="fa-solid fa-globe text-amber-400 w-5 text-center text-sm"></i>
+          <div>
+            <p class="text-slate-400 text-[10px] uppercase font-semibold">Website chính thức</p>
+            <p class="font-bold text-blue-400 text-xs font-mono">www.newyorkschools.vn</p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeModal('devModal')" class="w-full py-3 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold rounded-xl shadow-lg transition-all text-xs uppercase tracking-wider">
+        Đóng
+      </button>
+    </div>
+  </div>
+
+
+  <!-- JAVASCRIPT CONTROL & REAL-TIME STATE MANAGEMENT -->
+  <script>
+    const ACCOUNTS = {
+      'Admin': { users: ['admin', 'admin@newyorkschools.edu.vn'], pass: 'admin123' },
+      'Giáo viên': { users: ['giaovien', 'teacher@newyorkschools.edu.vn', 'teacher', 'nguyengiaminh'], pass: 'teacher123' }
+    };
+
+    window.APP_STATE = {
+      notifications: [
+        {
+          id: 1,
+          type: 'Công vụ',
+          title: 'Lịch họp Hội đồng Giáo viên tháng 10',
+          content: 'Yêu cầu tất cả Khối trưởng chuẩn bị báo cáo tiến độ học tập kỳ I.',
+          sender: 'Ban Giám Hiệu',
+          time: '10:30 - Hôm nay',
+          target: 'teachers'
+        },
+        {
+          id: 2,
+          type: 'Chuyên môn',
+          title: 'Thống nhất Đề thi Giữa kỳ I môn Toán THPT',
+          content: 'Khối trưởng Nguyễn Gia Minh chủ trì cuộc họp duyệt đề thi vào Thứ 6.',
+          sender: 'Ban Giám Hiệu',
+          time: '16:00 - Hôm qua',
+          target: 'teachers'
+        }
+      ],
+      unreadCount: 2
+    };
+
+    let currentRole = 'Admin';
+    let chartInitialized = false;
+
+    function renderTeacherNotifications() {
+      const container = document.getElementById('teacherNotifList');
+      if (!container) return;
+
+      container.innerHTML = '';
+      const teacherNotifs = window.APP_STATE.notifications.filter(n => n.target === 'all' || n.target === 'teachers');
+
+      teacherNotifs.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'p-3.5 bg-slate-900/60 rounded-xl border border-nys-border hover:border-amber-400/50 transition-all';
+        div.innerHTML = `
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-[10px] font-bold px-2 py-0.5 bg-amber-400/20 text-amber-400 rounded-md">${item.type}</span>
+            <span class="text-[10px] text-slate-400">${item.time}</span>
+          </div>
+          <p class="text-xs font-bold text-white">${item.title}</p>
+          <p class="text-[11px] text-slate-300 mt-1">${item.content}</p>
+          <p class="text-[9px] text-amber-400/80 mt-2 italic text-right">Gửi từ: ${item.sender}</p>
+        `;
+        container.appendChild(div);
+      });
+
+      const navBadge = document.getElementById('teacherNotifBadgeNav');
+      const headerBadge = document.getElementById('teacherNotifBadgeHeader');
+
+      if (window.APP_STATE.unreadCount > 0) {
+        if (navBadge) { navBadge.innerText = window.APP_STATE.unreadCount; navBadge.classList.remove('hidden'); }
+        if (headerBadge) { headerBadge.classList.remove('hidden'); }
+      } else {
+        if (navBadge) navBadge.classList.add('hidden');
+        if (headerBadge) headerBadge.classList.add('hidden');
+      }
+    }
+
+    function renderAdminSentNotifications() {
+      const container = document.getElementById('adminSentNotifList');
+      if (!container) return;
+      container.innerHTML = '';
+
+      window.APP_STATE.notifications.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'p-2.5 bg-slate-900/60 rounded-xl border border-nys-border text-xs flex justify-between items-center';
+        div.innerHTML = `
+          <div>
+            <span class="font-bold text-white">${item.title}</span>
+            <span class="text-[10px] text-slate-400 ml-2">(${item.type} - ${item.target})</span>
+          </div>
+          <span class="text-[10px] text-amber-400 font-mono">${item.time}</span>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function openLoginModal(role) {
+      currentRole = role;
+      const modal = document.getElementById('loginModal');
+      document.getElementById('errorMessage').classList.add('hidden');
+      document.getElementById('successMessage').classList.add('hidden');
+      document.getElementById('usernameInput').value = '';
+      document.getElementById('passwordInput').value = '';
+
+      document.getElementById('roleTitle').innerText = role;
+      const roleSelect = document.getElementById('loginRoleSelect');
+      if (roleSelect) roleSelect.value = role;
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.querySelector('div').classList.remove('scale-95');
+      modal.querySelector('div').classList.add('scale-100');
+    }
+
+    function openForgotModal() {
+      const modal = document.getElementById('forgotModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function openWidgetModal(title, content) {
+      document.getElementById('widgetModalTitle').innerText = title;
+      document.getElementById('widgetModalContent').innerText = content;
+      const modal = document.getElementById('widgetModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function openDevModal() {
+      const modal = document.getElementById('devModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('usernameInput').value.trim();
+      const password = document.getElementById('passwordInput').value;
+      const errorBox = document.getElementById('errorMessage');
+      const successBox = document.getElementById('successMessage');
+
+      const validAccount = ACCOUNTS[currentRole];
+
+      if (validAccount.users.includes(username.toLowerCase()) && password === validAccount.pass) {
+        errorBox.classList.add('hidden');
+        successBox.classList.remove('hidden');
+
+        setTimeout(() => {
+          closeModal('loginModal');
+          document.getElementById('loginPage').classList.add('hidden');
+
+          if (currentRole === 'Admin') {
+            document.getElementById('dashboardPage').classList.remove('hidden');
+            renderAdminSentNotifications();
+            if (!chartInitialized) {
+              initChart();
+              chartInitialized = true;
+            }
+          } else {
+            document.getElementById('teacherPage').classList.remove('hidden');
+            renderTeacherNotifications();
+          }
+        }, 600);
+      } else {
+        successBox.classList.add('hidden');
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    function handleForgot(event) {
+      event.preventDefault();
+      alert("Yêu cầu khôi phục mật khẩu đã được gửi đến email của bạn!");
+      closeModal('forgotModal');
+    }
+
+    function changeQrCode() {
+      const status = document.getElementById('qrStatus');
+      if (status) status.textContent = 'Nút đổi mã đã sẵn sàng; cần kết nối hệ thống tạo mã QR mới để tự động cập nhật.';
+    }
+
+    function logout() {
+      document.getElementById('dashboardPage').classList.add('hidden');
+      document.getElementById('teacherPage').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+    }
+
+    const adminPageTitles = {
+      home: 'Trang chủ Quản trị',
+      students: 'Quản lý Học sinh',
+      teachers: 'Quản lý Giáo viên',
+      grades: 'Quản lý Điểm số học tập',
+      attendance: 'Điểm danh toàn trường',
+      notifications: 'Gửi Thông Báo Hệ Thống Toàn Trường',
+      settings: 'Cài đặt & Cấu hình Hệ thống'
+    };
+
+    function switchAdminTab(tabId) {
+      document.querySelectorAll('#dashboardPage .dashboard-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('#dashboardPage .nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(`tab-admin-${tabId}`).classList.add('active');
+      document.getElementById(`btn-admin-${tabId}`).classList.add('active');
+      document.getElementById('admin-page-title').innerText = adminPageTitles[tabId] || 'LMS Admin Portal';
+
+      if (tabId === 'notifications') {
+        renderAdminSentNotifications();
+      }
+    }
+
+    const teacherPageTitles = {
+      home: 'Trang chủ Giáo viên',
+      tasks: 'Tác vụ Quản lý Lớp Học',
+      notifications: 'Thông Báo Công Vụ & Lớp Học',
+      settings: 'Cài đặt Tài khoản Giáo viên'
+    };
+
+    function switchTeacherTab(tabId) {
+      document.querySelectorAll('#teacherPage .teacher-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('#teacherPage .nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(`tab-teacher-${tabId}`).classList.add('active');
+      document.getElementById(`btn-teacher-${tabId}`).classList.add('active');
+      document.getElementById('teacher-page-title').innerText = teacherPageTitles[tabId] || 'Cổng Giáo Viên';
+
+      if (tabId === 'notifications') {
+        window.APP_STATE.unreadCount = 0;
+        renderTeacherNotifications();
+      }
+    }
+
+    function sendAdminNotification(event) {
+      event.preventDefault();
+      const title = document.getElementById('adminNotifTitle').value;
+      const content = document.getElementById('adminNotifContent').value;
+      const type = document.getElementById('adminNotifType').value;
+      const targetGroup = document.querySelector('input[name="targetGroup"]:checked').value;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' - Hôm nay';
+
+      window.APP_STATE.notifications.unshift({
+        id: Date.now(),
+        type: type,
+        title: title,
+        content: content,
+        sender: 'Ban Giám Hiệu (Admin Nguyễn Gia Minh)',
+        time: timeStr,
+        target: targetGroup
+      });
+
+      window.APP_STATE.unreadCount++;
+      alert(`Đã phát hành thông báo: "${title}"\nThông báo đã được gửi thành công đến đối tượng lựa chọn trên App NYS!`);
+
+      document.getElementById('adminNotifTitle').value = '';
+      document.getElementById('adminNotifContent').value = '';
+      renderAdminSentNotifications();
+    }
+
+    function sendTeacherNotification(event) {
+      event.preventDefault();
+      const title = document.getElementById('teacherNotifTitle').value;
+      alert(`Đã gửi thông báo lớp: "${title}" tới Phụ huynh & Học sinh trên App NYS!`);
+      document.getElementById('teacherNotifTitle').value = '';
+      document.getElementById('teacherNotifContent').value = '';
+    }
+
+    function initChart() {
+      const ctx = document.getElementById('attendanceChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'],
+          datasets: [{
+            label: 'Tỷ lệ đi học (%)',
+            data: [98.2, 99.1, 98.5, 97.8, 98.9, 99.0],
+            borderColor: '#f3b233',
+            backgroundColor: 'rgba(243, 178, 51, 0.1)',
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { min: 90, max: 100, grid: { color: 'rgba(255,255,255,0.05)' } },
+            x: { grid: { color: 'rgba(255,255,255,0.05)' } }
+          }
+        }
+      });
+    }
+
+    window.onload = function() {
+      renderTeacherNotifications();
+    };
+  </script>
+</body>
+</html>
