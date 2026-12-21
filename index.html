@@ -5737,6 +5737,7 @@
             </div>
         </form>
         <!-- JavaScript hỗ trợ kiểm tra tài khoản, thông tin đơn vị và Captcha -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script type="text/javascript">
             $(document).ready(function() {
                 toastr.options = {
@@ -5757,13 +5758,12 @@
                     "hideMethod": "fadeOut"
                 };
 
-                var VALID_ACCOUNT = {
-                    username: "admin",
-                    password: "newyorkschool@",
-                    allowedLevels: ["TH", "THCS", "THPT"],
-                    ward: "GiaLam",
-                    schoolCode: "01000866"
-                };
+                // Supabase client: chỉ dùng Publishable key ở trình duyệt.
+                // Không bao giờ đặt Service Role/Secret key trong HTML.
+                var supabaseClient = window.supabase.createClient(
+                    "https://mzcxqfplvwhfpfmddyky.supabase.co",
+                    "sb_publishable_bGXBgbotuRnepemdsXeX9w_emjmRgeS"
+                );
 
                 // Lọc danh sách trường trước khi khởi tạo Select2 để tránh dựng
                 // giao diện cho toàn bộ danh sách lớn rồi mới lọc lại.
@@ -5976,63 +5976,30 @@
                     $('#errTruong').hide();
                 });
 
-                $('#btnSubmitLogin').click(function() {
+                $('#btnSubmitLogin').click(async function() {
                     var username = $('#tbUsername').val().trim();
-                    var password = $('#tbPassword').val().trim();
+                    var password = $('#tbPassword').val();
                     var selectedLevel = $('#ddlCapHoc').val();
                     var selectedWard = $('#ddlPhuongXa').val();
                     var selectedSchool = $('#ddlTruong').val();
                     var userInput = $('#txtCaptchaInput').val().trim().replace(/\s+/g, '');
-
                     var hasEmptyError = false;
 
-                    if (username === "") {
-                        $('#errUsername').show();
-                        hasEmptyError = true;
-                    } else {
-                        $('#errUsername').hide();
-                    }
+                    if (!username) { $('#errUsername').show(); hasEmptyError = true; }
+                    else { $('#errUsername').hide(); }
+                    if (!password) { $('#errPassword').show(); hasEmptyError = true; }
+                    else { $('#errPassword').hide(); }
+                    if (!selectedLevel) { $('#errCapHoc').show(); hasEmptyError = true; }
+                    else { $('#errCapHoc').hide(); }
 
-                    if (password === "") {
-                        $('#errPassword').show();
-                        hasEmptyError = true;
-                    } else {
-                        $('#errPassword').hide();
-                    }
-
-                    if (!selectedLevel) {
-                        $('#errCapHoc').show();
-                        hasEmptyError = true;
-                    } else {
-                        $('#errCapHoc').hide();
-                    }
-
-                    // Phường/Xã chỉ bắt buộc với cấp học có sử dụng bộ lọc địa bàn.
                     var wardRequired = !!selectedLevel && selectedLevel !== "THPT" && selectedLevel !== "GDTX";
-                    if (wardRequired && !selectedWard) {
-                        $('#errPhuongXa').show();
-                        hasEmptyError = true;
-                    } else {
-                        $('#errPhuongXa').hide();
-                    }
-
-                    if (!selectedSchool) {
-                        $('#errTruong').show();
-                        hasEmptyError = true;
-                    } else {
-                        $('#errTruong').hide();
-                    }
-
-                    if (userInput === "") {
-                        $('#errCaptcha').show();
-                        hasEmptyError = true;
-                    } else {
-                        $('#errCaptcha').hide();
-                    }
-
-                    if (hasEmptyError) {
-                        return;
-                    }
+                    if (wardRequired && !selectedWard) { $('#errPhuongXa').show(); hasEmptyError = true; }
+                    else { $('#errPhuongXa').hide(); }
+                    if (!selectedSchool) { $('#errTruong').show(); hasEmptyError = true; }
+                    else { $('#errTruong').hide(); }
+                    if (!userInput) { $('#errCaptcha').show(); hasEmptyError = true; }
+                    else { $('#errCaptcha').hide(); }
+                    if (hasEmptyError) return;
 
                     if (userInput.toUpperCase() !== currentCaptcha.toUpperCase()) {
                         toastr.clear();
@@ -6043,29 +6010,102 @@
                         return;
                     }
 
-                    var isUserValid = (username.toLowerCase() === VALID_ACCOUNT.username.toLowerCase());
-                    var isPassValid = (password === VALID_ACCOUNT.password);
-                    var isLevelValid = (VALID_ACCOUNT.allowedLevels.indexOf(selectedLevel) !== -1);
-                    var isWardValid = (selectedLevel === "THPT" || selectedLevel === "GDTX") ? true : (selectedWard === VALID_ACCOUNT.ward);
-                    var isSchoolValid = (selectedSchool === VALID_ACCOUNT.schoolCode);
+                    var $loginButton = $('#btnSubmitLogin');
+                    if ($loginButton.data('busy')) return;
+                    $loginButton.data('busy', true).prop('disabled', true).text('Đang xác thực...');
 
-                    if (!isUserValid || !isPassValid || !isLevelValid || !isWardValid || !isSchoolValid) {
+                    try {
+                        // 1. Xác thực email/tên đăng nhập và mật khẩu bằng Supabase Auth.
+                        var authResult = await supabaseClient.auth.signInWithPassword({
+                            email: username,
+                            password: password
+                        });
+                        if (authResult.error || !authResult.data || !authResult.data.user) {
+                            throw new Error('Thông tin tài khoản hoặc mật khẩu không chính xác.');
+                        }
+
+                        // 2. Lấy hồ sơ của chính người vừa đăng nhập.
+                        var profileResult = await supabaseClient
+                            .from('profiles')
+                            .select('id, school_id, role, full_name')
+                            .eq('id', authResult.data.user.id)
+                            .single();
+                        if (profileResult.error || !profileResult.data) {
+                            throw new Error('Tài khoản chưa được cấp hồ sơ trong hệ thống trường.');
+                        }
+
+                        // 3. Đối chiếu trường và địa bàn đã chọn với dữ liệu Supabase.
+                        var schoolResult = await supabaseClient
+                            .from('schools')
+                            .select('id, school_code, school_name, ward_id')
+                            .eq('school_code', selectedSchool)
+                            .single();
+                        if (schoolResult.error || !schoolResult.data) {
+                            throw new Error('Không tìm thấy trường học trong cơ sở dữ liệu.');
+                        }
+                        var school = schoolResult.data;
+                        if (String(profileResult.data.school_id) !== String(school.id)) {
+                            throw new Error('Tài khoản này không thuộc trường bạn đã chọn.');
+                        }
+
+                        var wardResult = await supabaseClient
+                            .from('wards')
+                            .select('id, code, name')
+                            .eq('code', 'GIA_LAM')
+                            .single();
+                        if (wardResult.error || !wardResult.data || String(school.ward_id) !== String(wardResult.data.id)) {
+                            throw new Error('Thông tin phường/xã của trường không khớp dữ liệu đơn vị.');
+                        }
+                        if (wardRequired && selectedWard !== 'GiaLam') {
+                            throw new Error('Vui lòng chọn đúng xã Gia Lâm.');
+                        }
+
+                        // 4. Đối chiếu cấp học qua bảng liên kết của trường.
+                        var levelNames = {
+                            'TH': 'Tiểu học',
+                            'THCS': 'THCS',
+                            'THPT': 'THPT'
+                        };
+                        var selectedLevelName = levelNames[selectedLevel];
+                        if (!selectedLevelName) {
+                            throw new Error('Cấp học này chưa được cấu hình cho tài khoản trường.');
+                        }
+                        var levelResult = await supabaseClient
+                            .from('education_levels')
+                            .select('id, name')
+                            .eq('name', selectedLevelName)
+                            .single();
+                        if (levelResult.error || !levelResult.data) {
+                            throw new Error('Không tìm thấy cấp học đã chọn trong cơ sở dữ liệu.');
+                        }
+                        var schoolLevelResult = await supabaseClient
+                            .from('school_education_levels')
+                            .select('id')
+                            .eq('school_id', school.id)
+                            .eq('education_level_id', levelResult.data.id)
+                            .maybeSingle();
+                        if (schoolLevelResult.error || !schoolLevelResult.data) {
+                            throw new Error('Trường chưa được đăng ký cấp học bạn đã chọn.');
+                        }
+
+                        // Đăng nhập thành công: lưu phân hệ để trang chủ mở đúng cấp học.
+                        sessionStorage.setItem('selectedEducationLevel', selectedLevel);
+                        sessionStorage.setItem('schoolId', String(school.id));
+                        sessionStorage.setItem('schoolCode', school.school_code);
+                        sessionStorage.setItem('userRole', profileResult.data.role || '');
+                        sessionStorage.setItem('userFullName', profileResult.data.full_name || '');
                         toastr.clear();
-                        toastr.error("Tài khoản đăng nhập chưa đúng!", "Lỗi");
+                        window.location.href = 'Default.html';
+                    } catch (error) {
+                        // Xóa phiên nếu tài khoản đăng nhập nhưng thông tin đơn vị không khớp.
+                        await supabaseClient.auth.signOut();
+                        toastr.clear();
+                        toastr.error(error && error.message ? error.message : 'Không thể đăng nhập. Vui lòng thử lại.', 'Lỗi đăng nhập');
                         $('#txtCaptchaInput').val('');
                         generateCaptcha();
-                        return;
+                    } finally {
+                        $loginButton.data('busy', false).prop('disabled', false).text('Đăng nhập');
                     }
-
-                    toastr.clear();
-
-                    // Lưu cấp học người dùng đã chọn để Default.html tự mở đúng phân hệ.
-                    // sessionStorage giữ dữ liệu trong phiên tab hiện tại.
-                    sessionStorage.setItem('selectedEducationLevel', selectedLevel);
-
-                    // Đăng nhập hợp lệ: chuyển thẳng đến trang chính.
-                    window.location.href = 'Default.html';
-
                 });
             });
         </script>
