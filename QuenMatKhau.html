@@ -6286,7 +6286,7 @@
                 && inputEmail === String(account.email || "").trim().toLowerCase();
 
             if (!matchedRecoveryAccount) {
-                showErrorToast("Thông tin đơn vị, tài khoản hoặc email chưa khớp với hệ thống.", "Lỗi");
+                showErrorToast("Hệ thống không tìm thấy thông tin của bạn, vui lòng liên hệ cấp quản lý để được cấp lại mật khẩu", "Lỗi");
                 captchaInput.value = "";
                 generateCaptcha();
                 return;
