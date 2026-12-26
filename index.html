@@ -4359,7 +4359,7 @@
                                                             <option value="01000704" data-ward="" data-level="TH">MN, TH, THCS & THPT Hoa Sen (01000704)</option>
                                                             <option value="01000754" data-ward="BaDinh" data-level="TH">Trường Mầm non, Tiểu học, Trung học cơ sở và Trung học phổ thông Thủ Đô (01000754) - Phường Ba Đình</option>
                                                             <option value="01000865" data-ward="GiaLam" data-level="TH">Trường Tiểu học, Trung học cơ sở và Trung học phổ thông Vinschool Ocean Park (01000865) - Xã Gia Lâm</option>
-                                                            <option value="01000866" data-ward="GiaLam" data-level="TH">Trường Tiểu học, Trung học cơ sở và Trung học phổ thông New York School Ocean Park (01000866) - Xã Gia Lâm</option>
+                                                            <option value="01000866" data-ward="GiaLam" data-level="TH">Đơn vị trường học (01000866) - Xã Gia Lâm</option>
                                                             <option value="0100091017" data-ward="PhuThuong" data-level="TH">Trường Tiểu học, Trung học cơ sở Newton WestLake (0100091017) - Phường Phú Thượng</option>
                                                             <option value="01000919" data-ward="ThanhXuan" data-level="TH">TH &THCS Nguyễn Tuân (01000919) - Phường Thanh Xuân</option>
                                                             <option value="01001402" data-ward="NgocHa" data-level="TH">Tiểu học Ngọc Hà (01001402) - Phường Ngọc Hà</option>
@@ -4879,7 +4879,7 @@
                                                             <option value="01000754" data-ward="BaDinh" data-level="THCS">Trường Mầm non, Tiểu học, Trung học cơ sở và Trung học phổ thông Thủ Đô (01000754) - Phường Ba Đình</option>
                                                             <option value="01000864" data-ward="XuanDinh" data-level="THCS">Trung học Cơ sở và Trung học Phổ thông Dewey (01000864) - Phường Xuân Đỉnh</option>
                                                             <option value="01000865" data-ward="GiaLam" data-level="THCS">Trường Tiểu học, Trung học cơ sở và Trung học phổ thông Vinschool Ocean Park (01000865) - Xã Gia Lâm</option>
-                                                            <option value="01000866" data-ward="GiaLam" data-level="THCS">Trường Tiểu học, Trung học cơ sở và Trung học phổ thông New York School Ocean Park (01000866) - Xã Gia Lâm</option>
+                                                            <option value="01000866" data-ward="GiaLam" data-level="THCS">Đơn vị trường học (01000866) - Xã Gia Lâm</option>
                                                             <option value="0100091017" data-ward="PhuThuong" data-level="THCS">Trường Tiểu học, Trung học cơ sở Newton WestLake (0100091017) - Phường Phú Thượng</option>
                                                             <option value="01000919" data-ward="ThanhXuan" data-level="THCS">TH &THCS Nguyễn Tuân (01000919) - Phường Thanh Xuân</option>
                                                             <option value="0100103001" data-ward="GiangVo" data-level="THCS">THCS Giảng Võ 2 (0100103001) - Phường Giảng Võ</option>
@@ -5336,7 +5336,7 @@
                                                             <option value="01000787" data-ward="ThanhXuan" data-level="THPT">Trường Trung học phổ thôngChuyên Khoa học Xã hội và Nhân văn (01000787) - Phường Thanh Xuân</option>
                                                             <option value="01000864" data-ward="XuanDinh" data-level="THPT">Trung học Cơ sở và Trung học Phổ thông Dewey (01000864) - Phường Xuân Đỉnh</option>
                                                             <option value="01000865" data-ward="GiaLam" data-level="THPT">Trường Tiểu học, Trung học cơ sở và Trung học phổ thông Vinschool Ocean Park (01000865) - Xã Gia Lâm</option>
-                                                            <option value="01000866" data-ward="GiaLam" data-level="THPT">Trường Tiểu học, Trung học cơ sở và Trung học phổ thông New York School Ocean Park (01000866) - Xã Gia Lâm</option>
+                                                            <option value="01000866" data-ward="GiaLam" data-level="THPT">Đơn vị trường học (01000866) - Xã Gia Lâm</option>
                                                             <option value="01000870" data-ward="KhuongDinh" data-level="THPT">Trường Trung học phổ thông Khương Đình (01000870) - Phường Khương Đình</option>
                                                             <option value="01001601" data-ward="GiangVo" data-level="THPT">Trường Trung học phổ thông Nguyễn Trãi (01001601) - Phường Giảng Võ</option>
                                                             <option value="01001602" data-ward="GiangVo" data-level="THPT">Trường Trung học phổ thông Phạm Hồng Thái (01001602) - Phường Giảng Võ</option>
@@ -5717,7 +5717,7 @@
 
                                                 <!-- Mở link ở tab hiện tại -->
                                                 <button type="button" class="btn-dangnhap-alt" onclick="window.location.href='NewYorkSchoolLoginQR.html';">
-                                                    Đăng nhập qua New York SchoolOne
+                                                    Đăng nhập hệ thống
                                                 </button>
                                             </div>
                                         </div>
@@ -6027,7 +6027,7 @@
                         // 2. Lấy hồ sơ của chính người vừa đăng nhập.
                         var profileResult = await supabaseClient
                             .from('profiles')
-                            .select('id, school_id, role, full_name')
+                            .select('id, school_id, role, full_name, allowed_modules')
                             .eq('id', authResult.data.user.id)
                             .single();
                         if (profileResult.error || !profileResult.data) {
@@ -6088,12 +6088,52 @@
                             throw new Error('Trường chưa được đăng ký cấp học bạn đã chọn.');
                         }
 
-                        // Đăng nhập thành công: lưu phân hệ để trang chủ mở đúng cấp học.
+                        // 5. KIỂM TRA PHÂN QUYỀN NGHIÊM NGẶT TRƯỚC KHI CHO ĐĂNG NHẬP.
+                        // Chỉ chấp nhận 3 cấp học có phân hệ tương ứng; MN/GDTX không được đi vòng kiểm tra.
+                        var levelModuleMap = {
+                            'TH': 'ql_tieu_hoc',
+                            'THCS': 'ql_thcs',
+                            'THPT': 'ql_thpt'
+                        };
+                        var requestedModule = levelModuleMap[selectedLevel];
+                        if (!requestedModule) {
+                            throw new Error('Cấp học này chưa được hỗ trợ đăng nhập. Chỉ chọn Tiểu học, THCS hoặc THPT.');
+                        }
+
+                        // Hồ sơ phải thuộc đúng người vừa xác thực, không chấp nhận hồ sơ thiếu/sai ID.
+                        if (!profileResult.data.id || profileResult.data.id !== authResult.data.user.id) {
+                            throw new Error('Hồ sơ tài khoản không hợp lệ. Vui lòng liên hệ Admin.');
+                        }
+
+                        var roleKey = String(profileResult.data.role || '').trim().toLowerCase();
+                        var isAdminAccount = [
+                            'admin', 'super_admin', 'administrator', 'quản trị viên'
+                        ].includes(roleKey);
+                        var isTeacherAccount = ['teacher', 'giaovien', 'giáo viên'].includes(roleKey);
+
+                        // Không tự động cho qua với vai trò rỗng hoặc vai trò không được nhận diện.
+                        if (!isAdminAccount && !isTeacherAccount) {
+                            throw new Error('Vai trò tài khoản không hợp lệ hoặc chưa được Admin cấu hình.');
+                        }
+
+                        // Admin được vào cả 3 cấp học; giáo viên bắt buộc phải có đúng mã quyền.
+                        var allowedModules = Array.isArray(profileResult.data.allowed_modules)
+                            ? profileResult.data.allowed_modules.filter(function(x) { return typeof x === 'string'; })
+                            : [];
+                        if (!isAdminAccount && allowedModules.indexOf(requestedModule) === -1) {
+                            var levelLabels = { TH: 'Tiểu học', THCS: 'THCS', THPT: 'THPT' };
+                            throw new Error('TỪ CHỐI ĐĂNG NHẬP: tài khoản chưa được Admin cấp quyền ' + levelLabels[selectedLevel] + '.');
+                        }
+
+                        // Đăng nhập thành công: lưu thông tin hiển thị; Default.html vẫn
+                        // xác thực lại phiên và đọc quyền trực tiếp từ Supabase.
                         sessionStorage.setItem('selectedEducationLevel', selectedLevel);
                         sessionStorage.setItem('schoolId', String(school.id));
                         sessionStorage.setItem('schoolCode', school.school_code);
                         sessionStorage.setItem('userRole', profileResult.data.role || '');
                         sessionStorage.setItem('userFullName', profileResult.data.full_name || '');
+                        sessionStorage.setItem('userId', authResult.data.user.id);
+                        sessionStorage.setItem('allowedModules', JSON.stringify(isAdminAccount ? ['*'] : allowedModules));
                         toastr.clear();
                         window.location.href = 'Default.html';
                     } catch (error) {
