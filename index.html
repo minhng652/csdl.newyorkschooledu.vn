@@ -789,7 +789,7 @@
                                                         <td>
                                                             <ul style="list-style: none; margin-left: 5px; padding-top: 5px; margin-bottom: 0px !important;">
                                                                 <li>
-                                                                    <span class="dangnhapht" style="font-size: 20px; color: #111; font-weight: bold; text-transform: uppercase;">Đăng nhập hệ thống<span>
+                                                                    <span class="dangnhapht" style="font-size: 20px; color: #111; font-weight: bold; text-transform: uppercase;">Đăng nhập hệ thống</span>
                                                                 </li>
                                                                 <li>
                                                                     <span class="text-tieu-de" style="font-weight: 100 !important; font-size: 14px !important; color: #666;">Quản lý cấp Trường</span>
@@ -5717,7 +5717,7 @@
 
                                                 <!-- Mở link ở tab hiện tại -->
                                                 <button type="button" class="btn-dangnhap-alt" onclick="window.location.href='NewYorkSchoolLoginQR.html';">
-                                                    Đăng nhập bằng New York SchoolOne
+                                                    Đăng nhập hệ thống
                                                 </button>
                                             </div>
                                         </div>
@@ -6041,7 +6041,7 @@
                             .eq('school_code', selectedSchool)
                             .single();
                         if (schoolResult.error || !schoolResult.data) {
-                            throw new Error('Tài khoản đăng nhập chưa đúng!');
+                            throw new Error('Không tìm thấy trường học trong cơ sở dữ liệu.');
                         }
                         var school = schoolResult.data;
                         if (String(profileResult.data.school_id) !== String(school.id)) {
@@ -6106,9 +6106,9 @@
                         }
 
                         var roleKey = String(profileResult.data.role || '').trim().toLowerCase();
-                        var isAdminAccount = [
-                            'admin', 'super_admin', 'administrator', 'quản trị viên'
-                        ].includes(roleKey);
+                        // Mã quyền quản trị duy nhất là 'admin'.
+                        // Admin có toàn quyền; tài khoản giáo viên phải được cấp mã phân hệ tương ứng.
+                        var isAdminAccount = roleKey === 'admin';
                         var isTeacherAccount = ['teacher', 'giaovien', 'giáo viên'].includes(roleKey);
 
                         // Không tự động cho qua với vai trò rỗng hoặc vai trò không được nhận diện.
