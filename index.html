@@ -840,6 +840,7 @@
                                                     <!-- Chọn Cấp Học -->
                                                     <div class="row-space">
                                                         <select id="ddlCapHoc" class="form-control" style="width: 100%;">
+                                                            <option value="" selected disabled>Chọn Cấp học</option>
                                                             <option value="MN">Mầm non</option>
                                                             <option value="TH">Tiểu học</option>
                                                             <option value="THCS">Trung học cơ sở</option>
@@ -6027,7 +6028,7 @@
                         // 2. Lấy hồ sơ của chính người vừa đăng nhập.
                         var profileResult = await supabaseClient
                             .from('profiles')
-                            .select('id, school_id, role, full_name')
+                            .select('id, school_id, role, full_name, allowed_modules')
                             .eq('id', authResult.data.user.id)
                             .single();
                         if (profileResult.error || !profileResult.data) {
@@ -6060,7 +6061,42 @@
                             throw new Error('Vui lòng chọn đúng xã Gia Lâm.');
                         }
 
-                        // 4. Đối chiếu cấp học qua bảng liên kết của trường.
+                        // 4. Kiểm tra QUYỀN CẤP HỌC CỦA CHÍNH TÀI KHOẢN.
+                        // Không dùng school_education_levels để cấp quyền cho người dùng:
+                        // bảng đó chỉ cho biết trường có tổ chức cấp học, không chứng minh
+                        // giáo viên được phân công cấp học đó.
+                        var moduleBySelectedLevel = {
+                            'TH': 'ql_tieu_hoc',
+                            'THCS': 'ql_thcs',
+                            'THPT': 'ql_thpt'
+                        };
+
+                        var userRole = String(profileResult.data.role || '').trim().toLowerCase();
+                        var allowedModules = Array.isArray(profileResult.data.allowed_modules)
+                            ? profileResult.data.allowed_modules
+                            : [];
+
+                        // role='admin' là quyền quản trị hiện tại: được vào cả 3 phân hệ.
+                        // Giáo viên bắt buộc phải có đúng module được chọn trong allowed_modules.
+                        if (userRole !== 'admin') {
+                            var requiredModule = moduleBySelectedLevel[selectedLevel];
+                            if (!requiredModule) {
+                                throw new Error('Cấp học này chưa được hỗ trợ đăng nhập bằng tài khoản này.');
+                            }
+                            if (!allowedModules.includes(requiredModule)) {
+                                var levelLabels = {
+                                    'TH': 'Tiểu học',
+                                    'THCS': 'Trung học cơ sở',
+                                    'THPT': 'Trung học phổ thông'
+                                };
+                                throw new Error(
+                                    'Tài khoản của bạn chưa được phân công quyền truy cập cấp ' +
+                                    levelLabels[selectedLevel] + '. Vui lòng chọn đúng cấp học được phân công.'
+                                );
+                            }
+                        }
+
+                        // 5. Kiểm tra cấp học đã được khai báo cho trường.
                         var levelNames = {
                             'TH': 'Tiểu học',
                             'THCS': 'THCS',
