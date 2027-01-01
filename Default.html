@@ -34,7 +34,7 @@
             width: 100%;
             gap: 12px;
             position: relative;
-            z-index: 30;
+            z-index: 40;
         }
 
         .nav-left {
@@ -305,7 +305,6 @@
             display: block;
         }
 
-        /* Viền ngoài mũi tên hướng lên trên */
         .system-dropdown-panel::before {
             content: "";
             position: absolute;
@@ -318,7 +317,6 @@
             border-bottom: 10px solid #d4d4d4;
         }
 
-        /* Lõi trắng mũi tên liền khối với khung menu */
         .system-dropdown-panel::after {
             content: "";
             position: absolute;
@@ -365,18 +363,29 @@
         /* 2. Thanh Menu Chức Năng */
         .menu-bar {
             background-color: #eceeef;
-            border-bottom: 1px solid #d8dadc;
+            border-bottom: none;
             padding: 0 14px;
             height: 40px;
             display: flex;
             align-items: center;
             gap: 18px;
-            overflow-x: auto;
+            position: relative;
+            z-index: 30;
+            overflow: visible; /* Đổi từ overflow-x: auto sang visible để hiển thị dropdown con */
             white-space: nowrap;
         }
 
         .menu-bar.hidden {
             display: none;
+        }
+
+        /* Vùng bao bọc từng mục menu để xử lý hover */
+        .menu-item-wrapper {
+            position: relative;
+            height: 100%;
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
         }
 
         .menu-item {
@@ -386,19 +395,64 @@
             font-size: 12.5px;
             color: #2f3542;
             cursor: pointer;
-            padding: 6px 2px;
-            flex-shrink: 0;
+            padding: 6px 4px;
+            height: 100%;
+            transition: color 0.15s ease;
         }
 
-        .menu-item:hover {
-            color: #2f3542;
-            background-color: transparent;
+        .menu-item-wrapper:hover > .menu-item {
+            color: #000000;
         }
 
         .menu-item .caret {
             font-size: 8px;
             color: #555555;
             margin-left: 1px;
+        }
+
+        /* Menu thả xuống khi di chuột (giống ảnh mẫu 1.1. Hồ sơ trường) */
+        .menu-submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: -6px;
+            min-width: 195px;
+            background-color: #ffffff;
+            border: 1px solid #dcdcdc;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            padding: 6px 0;
+            z-index: 90;
+        }
+
+        /* Dropdown con riêng của mục 1. Hệ thống trong Quản trị hệ thống */
+        .admin-system-submenu {
+            min-width: 340px;
+            max-width: 420px;
+        }
+
+        .admin-system-submenu .menu-submenu-item {
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .menu-item-wrapper:hover > .menu-submenu {
+            display: block;
+        }
+
+        .menu-submenu-item {
+            display: block;
+            padding: 10px 22px;
+            font-size: 13px;
+            color: #4a4a4a;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .menu-submenu-item:hover {
+            background-color: #f4f6f9;
+            color: #4a4a4a;
         }
 
         /* Banner giới thiệu khi chọn phân hệ phụ */
@@ -498,7 +552,7 @@
     <header class="navbar">
         <div class="nav-left">
             <div class="brand-section">
-                <a href="Default.html" aria-label="Về trang Default_3.html">
+                <a href="Default.html" aria-label="Về trang Default.html">
                     <img
                         class="logo-hanoi"
                         src="https://truong.hanoi.edu.vn/images/CSDLDiaPhuong/HaNoi/logo.png"
@@ -622,82 +676,142 @@
                 <line x1="9.2" y1="14.5" x2="16.1" y2="14.5" stroke="#1da1f2" stroke-width="1.9" stroke-linecap="round"/>
                 <line x1="9.2" y1="17.8" x2="13.8" y2="17.8" stroke="#1da1f2" stroke-width="1.9" stroke-linecap="round"/>
             </svg>`,
-            newYorkSchoolOne: `<img src="https://instasize.com/api/image/f212845368ce2bf86c8eae22b0ee6aa033055fd5d3d0f413c3e2e3f0b8d19fe0.png" alt="New York SchoolOne" onerror="this.onerror=null;this.src='https://imagetourls.com/vi/v?u=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2F0HpMnTyu.png';" />`,
+            newYorkSchoolOne: `<img src="https://cdn.phototourl.com/member/2026-10-24-32994162-f298-437d-84d7-427250d22b6e.png" alt="New York SchoolOne" onerror="this.onerror=null;this.src='https://cdn.phototourl.com/member/2026-10-24-32994162-f298-437d-84d7-427250d22b6e.png';" />`,
             gear: `<svg viewBox="0 0 24 24" fill="#ffffff">
                 <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
             </svg>`
         };
 
         const LEVEL_BAR_1_TO_10 = `
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M4 21V5l8-3 8 3v16h-6v-6h-4v6H4zm2-2h2v-2H6v2zm0-4h2v-2H6v2zm0-4h2V9H6v2zm4 0h4V9h-4v2zm0-4h4V5h-4v2zm6 12h2v-2h-2v2zm0-4h2v-2h-2v2zm0-4h2V9h-2v2z"/></svg>
-                <span>1. Trường học</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M12 3L2 8v2h20V8L12 3zm-7 9v7H3v2h18v-2h-2v-7h-2v7h-3v-7h-4v7H7v-7H5z"/></svg>
+                    <span>1. Thông tin trường</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item" data-action="ho-so-truong" onclick="window.location.href='HoSoTruong.html'">1.1. Hồ sơ trường</div>
+                    <div class="menu-submenu-item">1.2. Cấu hình trường</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                <span>2. Lớp học</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    <span>2. Lớp học</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">2.1. Danh sách lớp</div>
+                    <div class="menu-submenu-item">2.2. Phân công giáo viên chủ nhiệm</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm12.71-5.29l-1.42-1.42L16.5 11.08l-1.79-1.79-1.42 1.42L16.5 13.91l5.21-5.2z"/></svg>
-                <span>3. Nhân sự</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm12.71-5.29l-1.42-1.42L16.5 11.08l-1.79-1.79-1.42 1.42L16.5 13.91l5.21-5.2z"/></svg>
+                    <span>3. Nhân sự</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">3.1. Hồ sơ nhân sự</div>
+                    <div class="menu-submenu-item">3.2. Phân công giảng dạy</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M8 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm6-7h8v2h-8V7zm0 4h8v2h-8v-2zm0 4h6v2h-6v-2z"/></svg>
-                <span>4. Học sinh</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M8 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm6-7h8v2h-8V7zm0 4h8v2h-8v-2zm0 4h6v2h-6v-2z"/></svg>
+                    <span>4. Học sinh</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">4.1. Hồ sơ học sinh</div>
+                    <div class="menu-submenu-item">4.2. Quản lý biến động học sinh</div>
+                    <div class="menu-submenu-item">4.3. Kết quả học tập rèn luyện</div>
+                    <div class="menu-submenu-item">4.4. Khen thưởng, kỷ luật</div>
+                    <div class="menu-submenu-item">4.5. Xét tốt nghiệp THCS</div>
+                    <div class="menu-submenu-item">4.6. Quản lý học sinh</div>
+                    <div class="menu-submenu-item">4.7. Quản lý năng khiếu, sở thích học sinh</div>
+                    <div class="menu-submenu-item">4.8. Quản lý thông tin bảo hiểm</div>
+                    <div class="menu-submenu-item">4.9. Quản lý sức khỏe học sinh</div>
+                    <div class="menu-submenu-item">4.10. Quản lý thông tin nơi nộp hồ sơ tuyển sinh</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-                <span>5. Nhập liệu</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                    <span>5. Nhập liệu</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">5.1. Nhập điểm môn học</div>
+                    <div class="menu-submenu-item">5.2. Đánh giá hạnh kiểm, rèn luyện</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm8-7h5v2h-5V7zm0 4h5v2h-5v-2zm0 4h5v2h-5v-2z"/></svg>
-                <span>6. Tổng kết</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm8-7h5v2h-5V7zm0 4h5v2h-5v-2zm0 4h5v2h-5v-2z"/></svg>
+                    <span>6. Tổng kết</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">6.1. Tổng kết học kỳ</div>
+                    <div class="menu-submenu-item">6.2. Tổng kết năm học</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
-                <span>7. In ấn</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                    <span>7. In ấn</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">7.1. Sổ gọi tên ghi điểm</div>
+                    <div class="menu-submenu-item">7.2. Học bạ THCS</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99l1.5 1.5z"/></svg>
-                <span>8. Thống kê</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99l1.5 1.5z"/></svg>
+                    <span>8. Thống kê</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">8.1. Thống kê hai mặt</div>
+                    <div class="menu-submenu-item">8.2. Thống kê phổ điểm</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-                <span>9. Báo cáo</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    <span>9. Báo cáo</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">9.1. Báo cáo định kỳ</div>
+                    <div class="menu-submenu-item">9.2. Báo cáo tổng hợp</div>
+                </div>
             </div>
-            <div class="menu-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
-                <span>10. Công cụ hỗ trợ</span><span class="caret">▼</span>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                    <span>10. Công cụ hỗ trợ</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item">10.1. Khóa sổ điểm</div>
+                    <div class="menu-submenu-item">10.2. Đồng bộ dữ liệu</div>
+                </div>
             </div>
         `;
 
         const ADMIN_BAR_1_TO_4 = `
-            <div class="menu-item"><span>1. Quản lý tài khoản phòng ban</span><span class="caret">▼</span></div>
-            <div class="menu-item"><span>2. Quản lý tài khoản đơn vị</span><span class="caret">▼</span></div>
-            <div class="menu-item"><span>3. Sáp nhập, giải thể trường</span><span class="caret">▼</span></div>
-            <div class="menu-item"><span>4. Danh mục</span><span class="caret">▼</span></div>
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <span>1. Hệ thống</span>
+                    <span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu admin-system-submenu">
+                    <div class="menu-submenu-item" data-action="nhom-nguoi-dung" onclick="window.location.href='NhomNguoiDung.html'">1.1. Nhóm người dùng</div>
+                    <div class="menu-submenu-item" data-action="phan-quyen-nhom-phan-mem" onclick="window.location.href='PhanQuyenNhomNguoiDungPhanMem.html'">1.2. Phân quyền nhóm người dùng phần mềm</div>
+                    <div class="menu-submenu-item" data-action="phan-quyen-nhom-menu" onclick="window.location.href='PhanQuyenNhomNguoiDungMenu.html'">1.3. Phân quyền nhóm người dùng menu</div>
+                    <div class="menu-submenu-item" data-action="danh-sach-nguoi-dung" onclick="window.location.href='DanhSachNguoiDung.html'">1.4. Danh sách người dùng</div>
+                </div>
+            </div>
         `;
 
         const MODULES = [
             {
                 id: 'ql_tieu_hoc',
                 label: 'Quản lý giáo dục Tiểu học',
-                color: '#8cc63f',
-                icon: ICONS.cap,
-                menuHtml: LEVEL_BAR_1_TO_10,
-                note: ''
-            },
-            {
-                id: 'ql_thcs',
-                label: 'Quản lý giáo dục THCS',
-                color: '#8cc63f',
-                icon: ICONS.cap,
-                menuHtml: LEVEL_BAR_1_TO_10,
-                note: ''
-            },
-            {
-                id: 'ql_thpt',
-                label: 'Quản lý giáo dục THPT',
                 color: '#8cc63f',
                 icon: ICONS.cap,
                 menuHtml: LEVEL_BAR_1_TO_10,
@@ -712,12 +826,28 @@
                 note: 'Giới thiệu phân hệ: Báo cáo số liệu Tiểu học.'
             },
             {
+                id: 'ql_thcs',
+                label: 'Quản lý giáo dục THCS',
+                color: '#8cc63f',
+                icon: ICONS.cap,
+                menuHtml: LEVEL_BAR_1_TO_10,
+                note: ''
+            },
+            {
                 id: 'bc_sl_thcs',
                 label: 'Báo cáo số liệu THCS',
                 color: '#1da1f2',
                 icon: ICONS.doc,
                 menuHtml: '',
                 note: 'Giới thiệu phân hệ: Báo cáo số liệu THCS.'
+            },
+            {
+                id: 'ql_thpt',
+                label: 'Quản lý giáo dục THPT',
+                color: '#8cc63f',
+                icon: ICONS.cap,
+                menuHtml: LEVEL_BAR_1_TO_10,
+                note: ''
             },
             {
                 id: 'bc_sl_thpt',
@@ -754,7 +884,6 @@
             }
         ];
 
-        // Ánh xạ cấp học được chọn ở trang đăng nhập sang phân hệ tương ứng.
         const LOGIN_LEVEL_TO_MODULE = {
             TH: 'ql_tieu_hoc',
             THCS: 'ql_thcs',
@@ -887,7 +1016,6 @@
             e.stopPropagation();
             closeSystemDropdown();
 
-            // Xóa cấp học và phân hệ của phiên đăng nhập khi người dùng thoát.
             sessionStorage.removeItem('selectedEducationLevel');
             sessionStorage.removeItem(ACTIVE_MODULE_STORAGE_KEY);
 
