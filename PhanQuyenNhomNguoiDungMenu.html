@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CƠ SỞ DỮ LIỆU NGÀNH GIÁO DỤC VÀ ĐÀO TẠO</title>
+    <link rel="shortcut icon" href="https://truong.hanoi.edu.vn/images/logo.ico"/>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* 1. Thanh Header đỏ mận giữ nguyên màu banner */
+        .navbar {
+            background-color: #8b1e38;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+            height: 48px;
+            width: 100%;
+            gap: 12px;
+            position: relative;
+            z-index: 40;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            min-width: 0;
+        }
+
+        .brand-section {
+            background-color: #6d1429;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            flex-shrink: 0;
+        }
+
+        .logo-hanoi {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 18px;
+            color: #ffffff;
+            margin-left: 12px;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .school-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: #ffe600;
+            margin-left: 18px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Dropdown phân hệ */
+        .module-dropdown {
+            position: relative;
+            margin-left: 18px;
+            width: 285px;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .module-trigger {
+            background-color: #ffffff;
+            border-radius: 3px;
+            height: 38px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+        }
+
+        .module-trigger-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding-left: 4px;
+            gap: 9px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .module-icon-badge {
+            width: 30px;
+            height: 28px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .module-icon-badge svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .module-icon-badge img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .module-current-text {
+            color: #333333;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .module-arrow-box {
+            width: 30px;
+            height: 100%;
+            border-left: 1px solid #e0e0e0;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333333;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .module-menu-list {
+            display: none;
+            position: absolute;
+            top: 39px;
+            left: 0;
+            width: 100%;
+            max-height: 440px;
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #cfcfcf;
+            border-radius: 2px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            z-index: 100;
+        }
+
+        .module-menu-list.open {
+            display: block;
+        }
+
+        .module-option-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 8px 7px 4px;
+            font-size: 13px;
+            color: #333333;
+            cursor: pointer;
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        .module-option-item span:last-child {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .module-option-item:last-child {
+            border-bottom: none;
+        }
+
+        .module-option-item:hover {
+            background-color: #eef5fc;
+        }
+
+        .module-option-item.active {
+            background-color: #e3effb;
+            font-weight: 600;
+        }
+
+        /* Cụm bên phải */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 16px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        .admin-user-icon {
+            width: 22px;
+            height: 22px;
+            fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .user-role-tag {
+            font-weight: 700;
+        }
+
+        .semester {
+            color: #ffe600;
+            text-decoration: underline;
+            font-weight: 700;
+            margin-left: 4px;
+            white-space: nowrap;
+        }
+
+        .guide-link {
+            color: #ffe600;
+            text-decoration: underline;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* Các nút icon to rõ bên góc phải */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            margin-left: 4px;
+        }
+
+        .nav-icon-btn {
+            color: #ffffff;
+            height: 100%;
+            padding: 0 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+            transition: background-color 0.15s ease;
+        }
+
+        .nav-icon-btn:hover,
+        .nav-icon-btn.active {
+            background-color: #6d1429;
+        }
+
+        /* Menu dropdown của nút 9 ô vuông + mũi tên hướng lên trên */
+        .system-menu-wrapper {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .system-dropdown-panel {
+            display: none;
+            position: absolute;
+            top: 54px;
+            right: 4px;
+            width: 270px;
+            background-color: #ffffff;
+            border: 1px solid #d4d4d4;
+            border-radius: 3px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            z-index: 120;
+            user-select: none;
+        }
+
+        .system-dropdown-panel.open {
+            display: block;
+        }
+
+        .system-dropdown-panel::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            right: 14px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #d4d4d4;
+        }
+
+        .system-dropdown-panel::after {
+            content: "";
+            position: absolute;
+            top: -9px;
+            right: 15px;
+            width: 0;
+            height: 0;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 9px solid #ffffff;
+        }
+
+        .system-dropdown-header {
+            padding: 13px 18px 11px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #d9534f;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 1px solid #efefef;
+            border-radius: 3px 3px 0 0;
+            background-color: #ffffff;
+        }
+
+        .system-dropdown-item {
+            padding: 12px 18px;
+            font-size: 13.5px;
+            color: #555555;
+            border-bottom: 1px solid #f2f2f2;
+            cursor: pointer;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .system-dropdown-item:last-child {
+            border-bottom: none;
+            border-radius: 0 0 3px 3px;
+        }
+
+        .system-dropdown-item:hover {
+            background-color: #f5f7fa;
+            color: #8b1e38;
+        }
+
+        /* 2. Thanh Menu Chức Năng */
+        .menu-bar {
+            background-color: #eceeef;
+            border-bottom: 1px solid #d8dadc;
+            padding: 0 14px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            z-index: 30;
+            overflow: visible;
+            white-space: nowrap;
+        }
+
+        .menu-bar.hidden {
+            display: none;
+        }
+
+        .menu-item-wrapper {
+            position: relative;
+            height: 100%;
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .menu-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12.5px;
+            color: #2f3542;
+            cursor: pointer;
+            padding: 6px 4px;
+            height: 100%;
+            transition: color 0.15s ease;
+        }
+
+        .menu-item-wrapper:hover > .menu-item {
+            color: #000000;
+        }
+
+        .menu-item .caret {
+            font-size: 8px;
+            color: #555555;
+            margin-left: 1px;
+        }
+
+        .menu-submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: -6px;
+            min-width: 195px;
+            background-color: #ffffff;
+            border: 1px solid #dcdcdc;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            padding: 6px 0;
+            z-index: 90;
+        }
+
+        .admin-system-submenu {
+            min-width: 340px;
+            max-width: 420px;
+        }
+
+        .admin-system-submenu .menu-submenu-item {
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .menu-item-wrapper:hover > .menu-submenu {
+            display: block;
+        }
+
+        .menu-submenu-item {
+            display: block;
+            padding: 10px 22px;
+            font-size: 13px;
+            color: #4a4a4a;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .menu-submenu-item:hover {
+            background-color: #f4f6f9;
+            color: #4a4a4a;
+        }
+
+        .scope-banner {
+            background-color: #fff8e7;
+            border-bottom: 1px solid #f0dfb4;
+            color: #5c4308;
+            font-size: 12.5px;
+            padding: 8px 52px;
+            display: none;
+        }
+
+        .scope-banner.visible {
+            display: block;
+        }
+
+        /* 3. Giao diện Phân quyền nhóm người dùng - menu */
+        .menu-permission-page {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            color: #333333;
+        }
+
+        .menu-permission-toolbar {
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 14px 6px 18px;
+            border-bottom: 1px solid #e7e7e7;
+            background-color: #ffffff;
+        }
+
+        .permission-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title-grid-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .title-grid-icon span {
+            border-radius: 1px;
+        }
+
+        .menu-permission-toolbar h1 {
+            color: #2874a8;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .save-permissions-btn {
+            min-width: 108px;
+            height: 36px;
+            border: 1px solid #24658f;
+            border-radius: 3px;
+            background-color: #2878aa;
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .save-permissions-btn:hover {
+            background-color: #1f638f;
+        }
+
+        .menu-permission-content {
+            display: grid;
+            grid-template-columns: minmax(340px, 420px) minmax(300px, 1fr);
+            align-items: start;
+            padding: 18px 20px 30px 26px;
+            gap: 44px;
+            border-bottom: 1px solid #ededed;
+        }
+
+        .filter-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 112px minmax(210px, 1fr);
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-row label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        /* Custom Picker không viền xanh */
+        .custom-picker {
+            position: relative;
+            width: 100%;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #d0d0d0;
+            border-radius: 4px;
+            box-shadow: none;
+            outline: none;
+        }
+
+        .custom-picker:focus-within,
+        .custom-picker.open {
+            border-color: #d0d0d0;
+            outline: none;
+            box-shadow: none;
+        }
+
+        .custom-picker-input {
+            width: calc(100% - 34px);
+            height: 100%;
+            border: 0;
+            outline: none;
+            box-shadow: none;
+            padding: 0 10px;
+            font-size: 13.5px;
+            color: #333333;
+            background: transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .custom-picker-input::placeholder {
+            color: #333333;
+            opacity: 1;
+        }
+
+        .custom-picker-arrow {
+            width: 34px;
+            height: 100%;
+            border: 0;
+            border-left: 1px solid #e0e0e0;
+            background: #f7f7f7;
+            color: #444444;
+            font-size: 10px;
+            cursor: pointer;
+            outline: none;
+            box-shadow: none;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .custom-picker-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 2px);
+            left: 0;
+            right: 0;
+            max-height: 280px;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 1px solid #dcdcdc;
+            border-radius: 2px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+            z-index: 200;
+        }
+
+        .custom-picker.open .custom-picker-menu {
+            display: block;
+        }
+
+        .custom-picker-option {
+            padding: 11px 14px;
+            font-size: 13.5px;
+            color: #333333;
+            cursor: pointer;
+            background: #ffffff;
+        }
+
+        .custom-picker-option:hover,
+        .custom-picker-option.active {
+            background: #f3f4f6;
+        }
+
+        .menu-tree-area {
+            display: grid;
+            grid-template-columns: 80px minmax(260px, 1fr);
+            align-items: start;
+            gap: 12px;
+        }
+
+        .menu-tree-label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #333333;
+            padding-top: 6px;
+        }
+
+        /* Cây menu dạng TreeView có nút [+] / [-] và checkbox */
+        .menu-tree {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 13.5px;
+            color: #333333;
+        }
+
+        .tree-node {
+            position: relative;
+        }
+
+        .tree-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 29px;
+            padding: 2px 6px;
+            border-radius: 2px;
+            user-select: none;
+        }
+
+        .tree-row:hover {
+            background-color: #f5f7fa;
+        }
+
+        .tree-toggle {
+            width: 13px;
+            height: 13px;
+            border: 1px solid #9a9a9a;
+            background-color: #ffffff;
+            color: #444444;
+            font-size: 10px;
+            line-height: 11px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        .tree-toggle-placeholder {
+            width: 13px;
+            height: 13px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .tree-checkbox {
+            width: 14px;
+            height: 14px;
+            margin: 0;
+            accent-color: #2878aa;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .tree-text {
+            cursor: pointer;
+            color: #333333;
+            font-weight: 600;
+        }
+
+        .tree-children {
+            list-style: none;
+            margin-left: 20px;
+            padding-left: 12px;
+            border-left: 1px dotted #c6c6c6;
+            display: none;
+        }
+
+        .tree-node.expanded > .tree-children {
+            display: block;
+        }
+
+        .tree-children .tree-text {
+            font-weight: 400;
+        }
+
+        /* Toast thông báo xanh */
+        .permission-toast {
+            position: fixed;
+            right: 10px;
+            bottom: 18px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            box-sizing: border-box;
+            width: min(332px, calc(100vw - 24px));
+            min-height: 76px;
+            padding: 13px 14px;
+            color: #fff;
+            background: #69ad78;
+            box-shadow: 0 3px 13px rgba(0,0,0,.23);
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 3px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+        }
+
+        .permission-toast.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .permission-toast:hover {
+            background: #438e58;
+        }
+
+        .permission-toast-check {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 31px;
+            height: 31px;
+            color: #fff;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .permission-toast > div {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .permission-toast strong,
+        .permission-toast div span {
+            display: block;
+        }
+
+        .permission-toast strong {
+            color: #fff;
+            font-size: 15px;
+            font-style: italic;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .permission-toast div span {
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .permission-toast button {
+            flex: 0 0 auto;
+            align-self: flex-start;
+            margin: -3px -2px 0 4px;
+            padding: 0 2px;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .permission-toast button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .menu-permission-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .filter-row,
+            .menu-tree-area {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            .permission-toast {
+                width: calc(100vw - 28px);
+                right: 14px;
+            }
+        }
+    </style>
+    <!-- Shared Supabase connection (same project and session on all four pages) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="02_supabase-config.js"></script>
+</head>
+<body>
+
+    <!-- 1. Thanh Header Chính -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="brand-section">
+                <a href="Default.html" aria-label="Về trang Default.html">
+                    <img
+                        class="logo-hanoi"
+                        src="https://truong.hanoi.edu.vn/images/CSDLDiaPhuong/HaNoi/logo.png"
+                        alt="Logo HANOI-EDU"
+                    />
+                </a>
+                <span class="brand-name">HANOI-EDU</span>
+            </div>
+
+            <span class="school-name">TRƯỜNG TIỂU HỌC - THCS & THPT NEW YORK</span>
+
+            <!-- Dropdown phân hệ -->
+            <div id="moduleDropdown" class="module-dropdown">
+                <div id="moduleTrigger" class="module-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <div class="module-trigger-left">
+                        <span id="currentModuleBadge" class="module-icon-badge" style="background-color:#157efb;"></span>
+                        <span id="currentModuleLabel" class="module-current-text">Quản trị hệ thống</span>
+                    </div>
+                    <span class="module-arrow-box">▼</span>
+                </div>
+
+                <div id="moduleMenuList" class="module-menu-list" role="listbox"></div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <div class="user-info">
+                <svg class="admin-user-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 12c2.48 0 4.5-2.02 4.5-4.5S14.48 3 12 3 7.5 5.02 7.5 7.5 9.52 12 12 12zm0 2c-3.04 0-9 1.52-9 4.5V21h18v-2.5c0-2.98-5.96-4.5-9-4.5z"/>
+                </svg>
+                <span class="user-role-tag">[admin]</span>
+                <span class="semester">Học kỳ I 2026-2027</span>
+            </div>
+
+            <a
+                class="guide-link"
+                href="https://tailieu.quangich.com/co-so-du-lieu-tich-hop-nghiep-vu-quan-ly-truong-hoc/ckh/1"
+                target="_blank"
+                rel="noopener noreferrer"
+            >Hướng dẫn</a>
+
+            <div class="nav-icons">
+                <span class="nav-icon-btn" title="Thông báo">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                </span>
+
+                <span class="nav-icon-btn" title="Truy cập nhanh">
+                    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="12" cy="12" r="9.5"></circle>
+                        <circle cx="12" cy="12" r="6" stroke-dasharray="2.2 2.2"></circle>
+                        <polyline points="12 7.5 12 12 15.5 13.8" stroke-width="2.1" stroke-linecap="round"></polyline>
+                    </svg>
+                </span>
+
+                <div id="systemMenuWrapper" class="system-menu-wrapper">
+                    <span id="systemAppsBtn" class="nav-icon-btn" title="Hệ thống" role="button" tabindex="0" aria-expanded="false">
+                        <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 7.5h4.5V3H3v4.5zm6.75 13.5h4.5v-4.5h-4.5V21zM3 21h4.5v-4.5H3V21zm0-6.75h4.5v-4.5H3v4.5zm6.75 0h4.5v-4.5h-4.5v4.5zM16.5 3v4.5H21V3h-4.5zm-6.75 4.5h4.5V3h-4.5v4.5zm6.75 6.75H21v-4.5h-4.5v4.5zm0 6.75H21v-4.5h-4.5V21z"/>
+                        </svg>
+                    </span>
+
+                    <div id="systemDropdownPanel" class="system-dropdown-panel" role="menu">
+                        <div class="system-dropdown-header">HỆ THỐNG</div>
+                        <div id="changePasswordItem" class="system-dropdown-item" role="menuitem">Đổi mật khẩu</div>
+                        <div class="system-dropdown-item" role="menuitem">Cấu hình hiển thị lưới</div>
+                        <div class="system-dropdown-item" role="menuitem">Danh sách ý kiến đã gửi</div>
+                        <div id="logoutSystemItem" class="system-dropdown-item" role="menuitem">Thoát</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Thanh Menu Chức Năng -->
+    <nav id="dynamicMenuBar" class="menu-bar" aria-label="Menu chức năng"></nav>
+
+    <div id="scopeBanner" class="scope-banner"></div>
+
+    <!-- 3. Nội dung chính: Nhóm quyền - menu -->
+    <main class="menu-permission-page">
+        <div class="menu-permission-toolbar">
+            <div class="permission-title-group">
+                <span class="title-grid-icon" aria-hidden="true">
+                    <span style="background:#f39c12;"></span>
+                    <span style="background:#2980b9;"></span>
+                    <span style="background:#27ae60;"></span>
+                    <span style="background:#e74c3c;"></span>
+                </span>
+                <h1>1.3. Phân quyền nhóm người dùng menu</h1>
+            </div>
+            <button type="button" class="save-permissions-btn" id="saveMenuPermissionsBtn">Ghi</button>
+        </div>
+
+        <section class="menu-permission-content">
+            <div class="filter-column">
+                <div class="filter-row">
+                    <label for="groupPickerInput">Nhóm quyền:</label>
+                    <div class="custom-picker" id="groupPicker" data-value="GIAO_VIEN_TIEU_HOC">
+                        <input id="groupPickerInput" type="text" class="custom-picker-input" value="Giáo viên Tiểu học" placeholder="--Chọn--" readonly aria-expanded="false">
+                        <button type="button" class="custom-picker-arrow" aria-label="Mở danh sách nhóm quyền">▼</button>
+                        <div class="custom-picker-menu" role="listbox">
+                            <div class="custom-picker-option active" data-value="GIAO_VIEN_TIEU_HOC" data-default-software="ql_tieu_hoc">Giáo viên Tiểu học</div>
+                            <div class="custom-picker-option" data-value="GIAO_VIEN_THCS" data-default-software="ql_thcs">Giáo viên Trung học cơ sở</div>
+                            <div class="custom-picker-option" data-value="GIAO_VIEN_THPT" data-default-software="ql_thpt">Giáo viên Trung học phổ thông</div>
+                            <div class="custom-picker-option" data-value="QUAN_TRI" data-default-software="ql_tieu_hoc">Quản trị</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <label for="softwarePickerInput">Phần mềm:</label>
+                    <div class="custom-picker" id="softwarePicker" data-value="ql_tieu_hoc">
+                        <input id="softwarePickerInput" type="text" class="custom-picker-input" value="Quản lý giáo dục Tiểu học" placeholder="--Chọn--" readonly aria-expanded="false">
+                        <button type="button" class="custom-picker-arrow" aria-label="Mở danh sách phần mềm">▼</button>
+                        <div class="custom-picker-menu" role="listbox">
+                            <div class="custom-picker-option active" data-value="ql_tieu_hoc">Quản lý giáo dục Tiểu học</div>
+                            <div class="custom-picker-option" data-value="ql_thcs">Quản lý giáo dục Trung học cơ sở</div>
+                            <div class="custom-picker-option" data-value="ql_thpt">Quản lý giáo dục Trung học phổ thông</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-tree-area">
+                <div class="menu-tree-label">Menu:</div>
+                <ul id="menuTree" class="menu-tree" role="tree" aria-label="Danh sách menu phân quyền"></ul>
+            </div>
+        </section>
+    </main>
+
+    <div class="permission-toast" id="permissionToast" role="status" aria-live="polite">
+        <span class="permission-toast-check">✓</span>
+        <div><strong>Thành công</strong><span>Cập nhật thành công!</span></div>
+        <button type="button" id="closePermissionToast" aria-label="Đóng thông báo">×</button>
+    </div>
+
+    <script>
+        const LOGOUT_URL = 'index.html';
+        const CHANGE_PASSWORD_URL = 'ChangePassword.html';
+        const DEFAULT_HOME_URL = 'Default.html';
+        const ACTIVE_MODULE_STORAGE_KEY = 'selectedActiveModule';
+
+        const ICONS = {
+            cap: `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 4.5 2.5 9.2 12 13.9 21.5 9.2 12 4.5" fill="#ffffff"/>
+                <path d="M6.4 12v3.6c0 1.4 2.5 2.5 5.6 2.5s5.6-1.1 5.6-2.5V12" stroke="#ffffff" stroke-width="1.9"/>
+                <line x1="20.4" y1="9.8" x2="20.4" y2="14.8" stroke="#fff3a1" stroke-width="1.8"/>
+                <circle cx="20.4" cy="15.6" r="1.1" fill="#fff3a1"/>
+            </svg>`,
+            doc: `<svg viewBox="0 0 24 24" fill="none">
+                <path d="M6.5 3.5h8.2l4.1 4.1v12.9H6.5V3.5z" fill="#ffffff"/>
+                <path d="M14.7 3.5v4.1h4.1" fill="#cce7fc"/>
+                <line x1="9.2" y1="11.2" x2="16.1" y2="11.2" stroke="#1da1f2" stroke-width="1.9" stroke-linecap="round"/>
+                <line x1="9.2" y1="14.5" x2="16.1" y2="14.5" stroke="#1da1f2" stroke-width="1.9" stroke-linecap="round"/>
+                <line x1="9.2" y1="17.8" x2="13.8" y2="17.8" stroke="#1da1f2" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>`,
+            newYorkSchoolOne: `<img src="https://cdn.phototourl.com/member/2026-10-24-32994162-f298-437d-84d7-427250d22b6e.png" alt="New York SchoolOne" />`,
+            gear: `<svg viewBox="0 0 24 24" fill="#ffffff">
+                <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+            </svg>`
+        };
+
+        const ADMIN_BAR_1_TO_4 = `
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <span>1. Hệ thống</span>
+                    <span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu admin-system-submenu">
+                    <div class="menu-submenu-item" onclick="window.location.href='NhomNguoiDung.html'">1.1. Nhóm người dùng</div>
+                    <div class="menu-submenu-item" onclick="window.location.href='PhanQuyenNhomNguoiDungPhanMem.html'">1.2. Phân quyền nhóm người dùng phần mềm</div>
+                    <div class="menu-submenu-item" onclick="window.location.href='PhanQuyenNhomNguoiDungMenu.html'">1.3. Phân quyền nhóm người dùng menu</div>
+                    <div class="menu-submenu-item" onclick="window.location.href='DanhSachNguoiDung.html'">1.4. Danh sách người dùng</div>
+                </div>
+            </div>
+        `;
+
+        const MODULES = [
+            { id: 'ql_tieu_hoc', label: 'Quản lý giáo dục Tiểu học', color: '#8cc63f', icon: ICONS.cap },
+            { id: 'bc_sl_tieu_hoc', label: 'Báo cáo số liệu Tiểu học', color: '#1da1f2', icon: ICONS.doc },
+            { id: 'ql_thcs', label: 'Quản lý giáo dục THCS', color: '#8cc63f', icon: ICONS.cap },
+            { id: 'bc_sl_thcs', label: 'Báo cáo số liệu THCS', color: '#1da1f2', icon: ICONS.doc },
+            { id: 'ql_thpt', label: 'Quản lý giáo dục THPT', color: '#8cc63f', icon: ICONS.cap },
+            { id: 'bc_sl_thpt', label: 'Báo cáo số liệu THPT', color: '#1da1f2', icon: ICONS.doc },
+            { id: 'tuyen_sinh', label: 'Tuyển sinh đầu cấp', color: '#8cc63f', icon: ICONS.cap },
+            { id: 'new_york_schoolone', label: 'New York SchoolOne', color: '#ffffff', border: '1px solid #d9d9d9', icon: ICONS.newYorkSchoolOne },
+            { id: 'admin_sys', label: 'Quản trị hệ thống', color: '#157efb', icon: ICONS.gear, menuHtml: ADMIN_BAR_1_TO_4 }
+        ];
+
+        const moduleDropdown = document.getElementById('moduleDropdown');
+        const moduleTrigger = document.getElementById('moduleTrigger');
+        const moduleMenuList = document.getElementById('moduleMenuList');
+        const currentModuleBadge = document.getElementById('currentModuleBadge');
+        const currentModuleLabel = document.getElementById('currentModuleLabel');
+        const dynamicMenuBar = document.getElementById('dynamicMenuBar');
+
+        const systemMenuWrapper = document.getElementById('systemMenuWrapper');
+        const systemAppsBtn = document.getElementById('systemAppsBtn');
+        const systemDropdownPanel = document.getElementById('systemDropdownPanel');
+        const changePasswordItem = document.getElementById('changePasswordItem');
+        const logoutSystemItem = document.getElementById('logoutSystemItem');
+
+        let selectedId = 'admin_sys';
+
+        function renderOptions() {
+            moduleMenuList.innerHTML = MODULES.map(m => `
+                <div class="module-option-item ${m.id === selectedId ? 'active' : ''}" data-id="${m.id}" role="option" aria-selected="${m.id === selectedId}">
+                    <span class="module-icon-badge" style="background-color:${m.color};${m.border ? `border:${m.border};` : ''}">${m.icon}</span>
+                    <span>${m.label}</span>
+                </div>
+            `).join('');
+
+            moduleMenuList.querySelectorAll('.module-option-item').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const moduleId = el.dataset.id;
+                    sessionStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, moduleId);
+                    closeDropdown();
+                    window.location.href = DEFAULT_HOME_URL;
+                });
+            });
+        }
+
+        function initHeader() {
+            const mod = MODULES.find(m => m.id === 'admin_sys');
+            currentModuleBadge.style.backgroundColor = mod.color;
+            currentModuleBadge.style.border = mod.border || 'none';
+            currentModuleBadge.innerHTML = mod.icon;
+            currentModuleLabel.textContent = mod.label;
+            dynamicMenuBar.classList.remove('hidden');
+            dynamicMenuBar.innerHTML = mod.menuHtml || '';
+            renderOptions();
+        }
+
+        function openDropdown() {
+            closeSystemDropdown();
+            moduleMenuList.classList.add('open');
+            moduleTrigger.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDropdown() {
+            moduleMenuList.classList.remove('open');
+            moduleTrigger.setAttribute('aria-expanded', 'false');
+        }
+
+        function openSystemDropdown() {
+            closeDropdown();
+            systemDropdownPanel.classList.add('open');
+            systemAppsBtn.classList.add('active');
+            systemAppsBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeSystemDropdown() {
+            systemDropdownPanel.classList.remove('open');
+            systemAppsBtn.classList.remove('active');
+            systemAppsBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        moduleTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (moduleMenuList.classList.contains('open')) closeDropdown();
+            else openDropdown();
+        });
+
+        systemAppsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (systemDropdownPanel.classList.contains('open')) closeSystemDropdown();
+            else openSystemDropdown();
+        });
+
+        changePasswordItem.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeSystemDropdown();
+            sessionStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, selectedId);
+            window.location.href = CHANGE_PASSWORD_URL;
+        });
+
+        logoutSystemItem.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeSystemDropdown();
+            sessionStorage.removeItem('selectedEducationLevel');
+            sessionStorage.removeItem(ACTIVE_MODULE_STORAGE_KEY);
+            window.location.href = LOGOUT_URL;
+        });
+
+        systemDropdownPanel.querySelectorAll('.system-dropdown-item:not(#logoutSystemItem):not(#changePasswordItem)').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeSystemDropdown();
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!moduleDropdown.contains(e.target)) closeDropdown();
+            if (!systemMenuWrapper.contains(e.target)) closeSystemDropdown();
+        });
+
+        initHeader();
+    </script>
+
+    <script>
+    (() => {
+        'use strict';
+
+        const STORAGE_KEY = 'newYorkSchool.menuPermissions.v1';
+        const groupPicker = document.getElementById('groupPicker');
+        const softwarePicker = document.getElementById('softwarePicker');
+        const menuTree = document.getElementById('menuTree');
+        const saveBtn = document.getElementById('saveMenuPermissionsBtn');
+        const toast = document.getElementById('permissionToast');
+        const closeToastBtn = document.getElementById('closePermissionToast');
+        let toastTimer = null;
+
+        function initCustomPicker(pickerEl, onChange) {
+            const input = pickerEl.querySelector('.custom-picker-input');
+            const arrow = pickerEl.querySelector('.custom-picker-arrow');
+            const options = Array.from(pickerEl.querySelectorAll('.custom-picker-option'));
+
+            const close = () => {
+                pickerEl.classList.remove('open');
+                input.setAttribute('aria-expanded', 'false');
+            };
+
+            const toggle = (e) => {
+                e.stopPropagation();
+                const isOpen = pickerEl.classList.toggle('open');
+                input.setAttribute('aria-expanded', String(isOpen));
+            };
+
+            input.addEventListener('click', toggle);
+            arrow.addEventListener('click', toggle);
+
+            options.forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const val = opt.dataset.value;
+                    const text = opt.textContent.trim();
+
+                    pickerEl.dataset.value = val;
+                    input.value = val === '' ? '' : text;
+                    options.forEach(o => o.classList.toggle('active', o === opt));
+                    close();
+
+                    if (typeof onChange === 'function') onChange(opt);
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!pickerEl.contains(e.target)) close();
+            });
+        }
+
+        function setPickerValue(pickerEl, value) {
+            const input = pickerEl.querySelector('.custom-picker-input');
+            const options = Array.from(pickerEl.querySelectorAll('.custom-picker-option'));
+            const matched = options.find(o => o.dataset.value === value) || options[0];
+            if (!matched) return;
+
+            pickerEl.dataset.value = matched.dataset.value;
+            input.value = matched.dataset.value === '' ? '' : matched.textContent.trim();
+            options.forEach(o => o.classList.toggle('active', o === matched));
+        }
+
+        const MENU_TREE_DATA = {
+            ql_tieu_hoc: [
+                { id: '1', label: '1. Thông tin trường', children: [
+                    { id: '1.1', label: '1.1. Hồ sơ trường' },
+                    { id: '1.2', label: '1.2. Cấu hình trường' }
+                ] },
+                { id: '2', label: '2. Lớp học', children: [
+                    { id: '2.1', label: '2.1. Danh sách lớp' },
+                    { id: '2.2', label: '2.2. Phân công giáo viên chủ nhiệm' }
+                ] },
+                { id: '3', label: '3. Nhân sự', children: [
+                    { id: '3.1', label: '3.1. Hồ sơ nhân sự' },
+                    { id: '3.2', label: '3.2. Phân công giảng dạy' }
+                ] },
+                { id: '4', label: '4. Học sinh', children: [
+                    { id: '4.1', label: '4.1. Hồ sơ học sinh' },
+                    { id: '4.2', label: '4.2. Quản lý biến động học sinh' },
+                    { id: '4.3', label: '4.3. Kết quả học tập rèn luyện' },
+                    { id: '4.4', label: '4.4. Khen thưởng, kỷ luật' },
+                    { id: '4.5', label: '4.5. Xét tốt nghiệp Tiểu học' },
+                    { id: '4.6', label: '4.6. Quản lý học sinh' },
+                    { id: '4.7', label: '4.7. Quản lý năng khiếu, sở thích học sinh' },
+                    { id: '4.8', label: '4.8. Quản lý thông tin bảo hiểm' },
+                    { id: '4.9', label: '4.9. Quản lý sức khỏe học sinh' },
+                    { id: '4.10', label: '4.10. Quản lý thông tin nơi nộp hồ sơ tuyển sinh' }
+                ] },
+                { id: '5', label: '5. Nhập liệu', children: [
+                    { id: '5.1', label: '5.1. Nhập điểm môn học' },
+                    { id: '5.2', label: '5.2. Đánh giá hạnh kiểm, rèn luyện' }
+                ] },
+                { id: '6', label: '6. Tổng kết', children: [
+                    { id: '6.1', label: '6.1. Tổng kết học kỳ' },
+                    { id: '6.2', label: '6.2. Tổng kết năm học' }
+                ] },
+                { id: '7', label: '7. In ấn', children: [
+                    { id: '7.1', label: '7.1. Sổ gọi tên ghi điểm' },
+                    { id: '7.2', label: '7.2. Học bạ Tiểu học' }
+                ] },
+                { id: '8', label: '8. Thống kê', children: [
+                    { id: '8.1', label: '8.1. Thống kê hai mặt' },
+                    { id: '8.2', label: '8.2. Thống kê phổ điểm' }
+                ] },
+                { id: '9', label: '9. Báo cáo', children: [
+                    { id: '9.1', label: '9.1. Báo cáo định kỳ' },
+                    { id: '9.2', label: '9.2. Báo cáo tổng hợp' }
+                ] },
+                { id: '10', label: '10. Công cụ hỗ trợ', children: [
+                    { id: '10.1', label: '10.1. Khóa sổ điểm' },
+                    { id: '10.2', label: '10.2. Đồng bộ dữ liệu' }
+                ] }
+            ],
+            ql_thcs: [
+                { id: '1', label: '1. Thông tin trường', children: [
+                    { id: '1.1', label: '1.1. Hồ sơ trường' },
+                    { id: '1.2', label: '1.2. Cấu hình trường' }
+                ] },
+                { id: '2', label: '2. Lớp học', children: [
+                    { id: '2.1', label: '2.1. Danh sách lớp' },
+                    { id: '2.2', label: '2.2. Phân công giáo viên chủ nhiệm' }
+                ] },
+                { id: '3', label: '3. Nhân sự', children: [
+                    { id: '3.1', label: '3.1. Hồ sơ nhân sự' },
+                    { id: '3.2', label: '3.2. Phân công giảng dạy' }
+                ] },
+                { id: '4', label: '4. Học sinh', children: [
+                    { id: '4.1', label: '4.1. Hồ sơ học sinh' },
+                    { id: '4.2', label: '4.2. Quản lý biến động học sinh' },
+                    { id: '4.3', label: '4.3. Kết quả học tập rèn luyện' },
+                    { id: '4.4', label: '4.4. Khen thưởng, kỷ luật' },
+                    { id: '4.5', label: '4.5. Xét tốt nghiệp THCS' },
+                    { id: '4.6', label: '4.6. Quản lý học sinh' },
+                    { id: '4.7', label: '4.7. Quản lý năng khiếu, sở thích học sinh' },
+                    { id: '4.8', label: '4.8. Quản lý thông tin bảo hiểm' },
+                    { id: '4.9', label: '4.9. Quản lý sức khỏe học sinh' },
+                    { id: '4.10', label: '4.10. Quản lý thông tin nơi nộp hồ sơ tuyển sinh' }
+                ] },
+                { id: '5', label: '5. Nhập liệu', children: [
+                    { id: '5.1', label: '5.1. Nhập điểm môn học' },
+                    { id: '5.2', label: '5.2. Đánh giá hạnh kiểm, rèn luyện' }
+                ] },
+                { id: '6', label: '6. Tổng kết', children: [
+                    { id: '6.1', label: '6.1. Tổng kết học kỳ' },
+                    { id: '6.2', label: '6.2. Tổng kết năm học' }
+                ] },
+                { id: '7', label: '7. In ấn', children: [
+                    { id: '7.1', label: '7.1. Sổ gọi tên ghi điểm' },
+                    { id: '7.2', label: '7.2. Học bạ THCS' }
+                ] },
+                { id: '8', label: '8. Thống kê', children: [
+                    { id: '8.1', label: '8.1. Thống kê hai mặt' },
+                    { id: '8.2', label: '8.2. Thống kê phổ điểm' }
+                ] },
+                { id: '9', label: '9. Báo cáo', children: [
+                    { id: '9.1', label: '9.1. Báo cáo định kỳ' },
+                    { id: '9.2', label: '9.2. Báo cáo tổng hợp' }
+                ] },
+                { id: '10', label: '10. Công cụ hỗ trợ', children: [
+                    { id: '10.1', label: '10.1. Khóa sổ điểm' },
+                    { id: '10.2', label: '10.2. Đồng bộ dữ liệu' }
+                ] }
+            ],
+            ql_thpt: [
+                { id: '1', label: '1. Thông tin trường', children: [
+                    { id: '1.1', label: '1.1. Hồ sơ trường' },
+                    { id: '1.2', label: '1.2. Cấu hình trường' }
+                ] },
+                { id: '2', label: '2. Lớp học', children: [
+                    { id: '2.1', label: '2.1. Danh sách lớp' },
+                    { id: '2.2', label: '2.2. Tổ hợp môn lựa chọn' }
+                ] },
+                { id: '3', label: '3. Nhân sự', children: [
+                    { id: '3.1', label: '3.1. Hồ sơ nhân sự' },
+                    { id: '3.2', label: '3.2. Phân công giảng dạy' }
+                ] },
+                { id: '4', label: '4. Học sinh', children: [
+                    { id: '4.1', label: '4.1. Hồ sơ học sinh' },
+                    { id: '4.2', label: '4.2. Quản lý biến động học sinh' },
+                    { id: '4.3', label: '4.3. Kết quả học tập rèn luyện' },
+                    { id: '4.4', label: '4.4. Khen thưởng, kỷ luật' },
+                    { id: '4.5', label: '4.5. Xét tốt nghiệp THPT' },
+                    { id: '4.6', label: '4.6. Quản lý học sinh' },
+                    { id: '4.7', label: '4.7. Quản lý năng khiếu, sở thích học sinh' },
+                    { id: '4.8', label: '4.8. Quản lý thông tin bảo hiểm' },
+                    { id: '4.9', label: '4.9. Quản lý sức khỏe học sinh' },
+                    { id: '4.10', label: '4.10. Quản lý hồ sơ thi / xét tuyển' }
+                ] },
+                { id: '5', label: '5. Nhập liệu', children: [
+                    { id: '5.1', label: '5.1. Nhập điểm môn học' },
+                    { id: '5.2', label: '5.2. Đánh giá rèn luyện' }
+                ] },
+                { id: '6', label: '6. Tổng kết', children: [
+                    { id: '6.1', label: '6.1. Tổng kết học kỳ' },
+                    { id: '6.2', label: '6.2. Tổng kết năm học' }
+                ] },
+                { id: '7', label: '7. In ấn', children: [
+                    { id: '7.1', label: '7.1. Học bạ THPT' },
+                    { id: '7.2', label: '7.2. Sổ gọi tên ghi điểm' }
+                ] },
+                { id: '8', label: '8. Thống kê', children: [
+                    { id: '8.1', label: '8.1. Thống kê kết quả' },
+                    { id: '8.2', label: '8.2. Thống kê phổ điểm' }
+                ] },
+                { id: '9', label: '9. Báo cáo', children: [
+                    { id: '9.1', label: '9.1. Báo cáo định kỳ' },
+                    { id: '9.2', label: '9.2. Báo cáo tổng hợp' }
+                ] },
+                { id: '10', label: '10. Công cụ hỗ trợ', children: [
+                    { id: '10.1', label: '10.1. Đồng bộ CSDL' },
+                    { id: '10.2', label: '10.2. Khóa sổ điểm' }
+                ] }
+            ],
+            admin_sys: [
+                {
+                    id: '1',
+                    label: '1. Hệ thống',
+                    children: [
+                        { id: '1.1', label: '1.1. Nhóm người dùng' },
+                        { id: '1.2', label: '1.2. Phân quyền nhóm người dùng phần mềm' },
+                        { id: '1.3', label: '1.3. Phân quyền nhóm người dùng menu' },
+                        { id: '1.4', label: '1.4. Danh sách người dùng' }
+                    ]
+                }
+            ]
+        };
+
+        function readStorage() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                return raw && typeof raw === 'object' ? raw : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function writeStorage(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function getKey() {
+            const groupVal = groupPicker.dataset.value || 'DEFAULT';
+            const softwareVal = softwarePicker.dataset.value || 'ql_tieu_hoc';
+            return `${groupVal}__${softwareVal}`;
+        }
+
+        function renderTree() {
+            const currentSoftware = softwarePicker.dataset.value || 'ql_tieu_hoc';
+            const nodes = MENU_TREE_DATA[currentSoftware] || MENU_TREE_DATA.ql_tieu_hoc;
+            const saved = readStorage()[getKey()] || [];
+
+            menuTree.innerHTML = nodes.map(node => {
+                const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+                const childrenHtml = hasChildren
+                    ? `<ul class="tree-children">
+                        ${node.children.map(ch => `
+                            <li class="tree-node">
+                                <div class="tree-row">
+                                    <span class="tree-toggle-placeholder"></span>
+                                    <input type="checkbox" class="tree-checkbox child-cb" data-parent="${node.id}" value="${ch.id}" ${saved.includes(ch.id) ? 'checked' : ''}>
+                                    <span class="tree-text">${ch.label}</span>
+                                </div>
+                            </li>
+                        `).join('')}
+                    </ul>`
+                    : '';
+
+                return `
+                    <li class="tree-node" data-node="${node.id}">
+                        <div class="tree-row">
+                            ${hasChildren
+                                ? `<button type="button" class="tree-toggle" aria-label="Mở/thu gọn">+</button>`
+                                : `<span class="tree-toggle-placeholder"></span>`}
+                            <input type="checkbox" class="tree-checkbox parent-cb" data-id="${node.id}" value="${node.id}" ${saved.includes(node.id) ? 'checked' : ''}>
+                            <span class="tree-text">${node.label}</span>
+                        </div>
+                        ${childrenHtml}
+                    </li>
+                `;
+            }).join('');
+
+            menuTree.querySelectorAll('.tree-node[data-node]').forEach(nodeEl => {
+                const parentCb = nodeEl.querySelector('.parent-cb');
+                const childCbs = Array.from(nodeEl.querySelectorAll('.child-cb'));
+                const toggleBtn = nodeEl.querySelector('.tree-toggle');
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', () => {
+                        const expanded = nodeEl.classList.toggle('expanded');
+                        toggleBtn.textContent = expanded ? '−' : '+';
+                    });
+                }
+
+                const syncParent = () => {
+                    if (childCbs.length === 0) return;
+                    const checkedCount = childCbs.filter(c => c.checked).length;
+                    parentCb.checked = checkedCount === childCbs.length;
+                    parentCb.indeterminate = checkedCount > 0 && checkedCount < childCbs.length;
+                };
+
+                parentCb.addEventListener('change', () => {
+                    childCbs.forEach(c => { c.checked = parentCb.checked; });
+                    parentCb.indeterminate = false;
+                });
+
+                childCbs.forEach(c => c.addEventListener('change', syncParent));
+                syncParent();
+            });
+
+            menuTree.querySelectorAll('.tree-text').forEach(label => {
+                label.addEventListener('click', () => {
+                    const cb = label.previousElementSibling;
+                    if (cb && cb.type === 'checkbox') {
+                        cb.checked = !cb.checked;
+                        cb.dispatchEvent(new Event('change'));
+                    }
+                });
+            });
+        }
+
+        function showToast(message = 'Cập nhật thành công!') {
+            const messageNode = toast.querySelector('.permission-toast div span');
+            if (messageNode) messageNode.textContent = message;
+            window.clearTimeout(toastTimer);
+            toast.classList.remove('show');
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            toastTimer = window.setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3600);
+        }
+
+        saveBtn.addEventListener('click', () => {
+            if (!groupPicker.dataset.value) {
+                window.alert('Vui lòng chọn Nhóm quyền trước khi ghi.');
+                return;
+            }
+            if (!softwarePicker.dataset.value) {
+                window.alert('Vui lòng chọn Phần mềm trước khi ghi.');
+                return;
+            }
+            const checkedValues = Array.from(menuTree.querySelectorAll('.tree-checkbox:checked')).map(cb => cb.value);
+            const data = readStorage();
+            data[getKey()] = checkedValues;
+            if (!writeStorage(data)) {
+                window.alert('Không thể lưu dữ liệu phân quyền menu trên trình duyệt.');
+                return;
+            }
+            showToast('Cập nhật thành công!');
+        });
+
+        closeToastBtn.addEventListener('click', () => {
+            toast.classList.remove('show');
+            window.clearTimeout(toastTimer);
+        });
+
+        initCustomPicker(groupPicker, (selectedOpt) => {
+            const targetSoftware = selectedOpt.dataset.defaultSoftware || 'ql_tieu_hoc';
+            setPickerValue(softwarePicker, targetSoftware);
+            renderTree();
+        });
+
+        initCustomPicker(softwarePicker, () => {
+            renderTree();
+        });
+
+        setPickerValue(groupPicker, 'GIAO_VIEN_TIEU_HOC');
+        setPickerValue(softwarePicker, 'ql_tieu_hoc');
+        renderTree();
+    })();
+    </script>
+
+</body>
+</html>

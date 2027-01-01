@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CƠ SỞ DỮ LIỆU NGÀNH GIÁO DỤC VÀ ĐÀO TẠO</title>
+    <link rel="shortcut icon" href="https://truong.hanoi.edu.vn/images/logo.ico"/>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* 1. Thanh Header đỏ mận giữ nguyên màu banner */
+        .navbar {
+            background-color: #8b1e38;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+            height: 48px;
+            width: 100%;
+            gap: 12px;
+            position: relative;
+            z-index: 40;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            min-width: 0;
+        }
+
+        .brand-section {
+            background-color: #6d1429;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            flex-shrink: 0;
+        }
+
+        .logo-hanoi {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 18px;
+            color: #ffffff;
+            margin-left: 12px;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .school-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: #ffe600;
+            margin-left: 18px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Dropdown phân hệ */
+        .module-dropdown {
+            position: relative;
+            margin-left: 18px;
+            width: 285px;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .module-trigger {
+            background-color: #ffffff;
+            border-radius: 3px;
+            height: 38px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+        }
+
+        .module-trigger-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding-left: 4px;
+            gap: 9px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .module-icon-badge {
+            width: 30px;
+            height: 28px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .module-icon-badge svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .module-icon-badge img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .module-current-text {
+            color: #333333;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .module-arrow-box {
+            width: 30px;
+            height: 100%;
+            border-left: 1px solid #e0e0e0;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333333;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .module-menu-list {
+            display: none;
+            position: absolute;
+            top: 39px;
+            left: 0;
+            width: 100%;
+            max-height: 440px;
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #cfcfcf;
+            border-radius: 2px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            z-index: 100;
+        }
+
+        .module-menu-list.open {
+            display: block;
+        }
+
+        .module-option-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 8px 7px 4px;
+            font-size: 13px;
+            color: #333333;
+            cursor: pointer;
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        .module-option-item span:last-child {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .module-option-item:last-child {
+            border-bottom: none;
+        }
+
+        .module-option-item:hover {
+            background-color: #eef5fc;
+        }
+
+        .module-option-item.active {
+            background-color: #e3effb;
+            font-weight: 600;
+        }
+
+        /* Cụm bên phải */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 16px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        .admin-user-icon {
+            width: 22px;
+            height: 22px;
+            fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .user-role-tag {
+            font-weight: 700;
+        }
+
+        .semester {
+            color: #ffe600;
+            text-decoration: underline;
+            font-weight: 700;
+            margin-left: 4px;
+            white-space: nowrap;
+        }
+
+        .guide-link {
+            color: #ffe600;
+            text-decoration: underline;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            margin-left: 4px;
+        }
+
+        .nav-icon-btn {
+            color: #ffffff;
+            height: 100%;
+            padding: 0 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+            transition: background-color 0.15s ease;
+        }
+
+        .nav-icon-btn:hover,
+        .nav-icon-btn.active {
+            background-color: #6d1429;
+        }
+
+        .system-menu-wrapper {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .system-dropdown-panel {
+            display: none;
+            position: absolute;
+            top: 54px;
+            right: 4px;
+            width: 270px;
+            background-color: #ffffff;
+            border: 1px solid #d4d4d4;
+            border-radius: 3px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            z-index: 120;
+            user-select: none;
+        }
+
+        .system-dropdown-panel.open {
+            display: block;
+        }
+
+        .system-dropdown-panel::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            right: 14px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #d4d4d4;
+        }
+
+        .system-dropdown-panel::after {
+            content: "";
+            position: absolute;
+            top: -9px;
+            right: 15px;
+            width: 0;
+            height: 0;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 9px solid #ffffff;
+        }
+
+        .system-dropdown-header {
+            padding: 13px 18px 11px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #d9534f;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 1px solid #efefef;
+            border-radius: 3px 3px 0 0;
+            background-color: #ffffff;
+        }
+
+        .system-dropdown-item {
+            padding: 12px 18px;
+            font-size: 13.5px;
+            color: #555555;
+            border-bottom: 1px solid #f2f2f2;
+            cursor: pointer;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .system-dropdown-item:last-child {
+            border-bottom: none;
+            border-radius: 0 0 3px 3px;
+        }
+
+        .system-dropdown-item:hover {
+            background-color: #f5f7fa;
+            color: #8b1e38;
+        }
+
+        /* 2. Thanh Menu Chức Năng */
+        .menu-bar {
+            background-color: #eceeef;
+            border-bottom: 1px solid #d8dadc;
+            padding: 0 14px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            z-index: 30;
+            overflow: visible;
+            white-space: nowrap;
+        }
+
+        .menu-bar.hidden {
+            display: none;
+        }
+
+        .menu-item-wrapper {
+            position: relative;
+            height: 100%;
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .menu-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12.5px;
+            color: #2f3542;
+            cursor: pointer;
+            padding: 6px 4px;
+            height: 100%;
+            transition: color 0.15s ease;
+        }
+
+        .menu-item-wrapper:hover > .menu-item {
+            color: #000000;
+        }
+
+        .menu-item .caret {
+            font-size: 8px;
+            color: #555555;
+            margin-left: 1px;
+        }
+
+        .menu-submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: -6px;
+            min-width: 195px;
+            background-color: #ffffff;
+            border: 1px solid #dcdcdc;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            padding: 6px 0;
+            z-index: 90;
+        }
+
+        .admin-system-submenu {
+            min-width: 340px;
+            max-width: 420px;
+        }
+
+        .admin-system-submenu .menu-submenu-item {
+            padding: 10px 16px;
+            font-size: 12.5px;
+        }
+
+        .menu-item-wrapper:hover > .menu-submenu {
+            display: block;
+        }
+
+        .menu-submenu-item {
+            display: block;
+            padding: 10px 22px;
+            font-size: 13px;
+            color: #4a4a4a;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .menu-submenu-item:hover {
+            background-color: #f4f6f9;
+            color: #4a4a4a;
+        }
+
+        .scope-banner {
+            background-color: #fff8e7;
+            border-bottom: 1px solid #f0dfb4;
+            color: #5c4308;
+            font-size: 12.5px;
+            padding: 8px 52px;
+            display: none;
+        }
+
+        .scope-banner.visible {
+            display: block;
+        }
+
+        /* 3. Nội dung trang 1.1. Nhóm người dùng theo ảnh mẫu */
+        .permission-page {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            color: #333;
+            width: 100%;
+        }
+
+        .permission-toolbar {
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 14px;
+            border-bottom: 1px solid #e6e6e6;
+            background: #fff;
+        }
+
+        .permission-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title-grid-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .title-grid-icon span {
+            border-radius: 1px;
+        }
+
+        .permission-toolbar h1 {
+            color: #2874a8;
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        .permission-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .primary-btn {
+            min-width: 82px;
+            height: 32px;
+            padding: 0 14px;
+            border: 1px solid #24658f;
+            border-radius: 3px;
+            background: #2b7eb3;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: inset 0 1px rgba(255,255,255,.16);
+            white-space: nowrap;
+        }
+
+        .primary-btn:hover {
+            background: #1f638f;
+        }
+
+        .fullscreen-btn {
+            width: 32px;
+            height: 32px;
+            margin-left: 2px;
+            border: 1px solid #dcdcdc;
+            border-radius: 3px;
+            color: #555;
+            background: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .permission-table-wrap {
+            flex: 1;
+            overflow: auto;
+            background: #fff;
+        }
+
+        .permission-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 13px;
+        }
+
+        .permission-table thead th {
+            height: 38px;
+            padding: 6px 8px;
+            text-align: center;
+            color: #fff;
+            background: #2678a9;
+            border: 1px solid #b8d0df;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .permission-table thead th.text-left {
+            text-align: left;
+        }
+
+        .permission-table tbody td {
+            height: 34px;
+            padding: 5px 8px;
+            border: 1px solid #e5e5e5;
+            color: #444;
+            overflow-wrap: anywhere;
+            vertical-align: middle;
+        }
+
+        .permission-table .check-col { width: 42px; text-align: center; }
+        .permission-table .edit-col { width: 46px; text-align: center; }
+        .permission-table .number-col { width: 48px; text-align: center; }
+        .permission-table .code-col { width: 32%; }
+        .permission-table .name-col { width: auto; }
+        .permission-table .flag-col { width: 92px; text-align: center; }
+
+        .permission-table input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            accent-color: #2878aa;
+            vertical-align: middle;
+        }
+
+        .empty-row td {
+            height: 44px !important;
+            text-align: center;
+            color: #777;
+        }
+
+        .permission-table tbody tr.editing-row td {
+            background-color: #d9eaf7;
+        }
+
+        .edit-row-btn {
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            color: #333333;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+            border-radius: 3px;
+        }
+
+        .edit-row-btn:hover {
+            background: rgba(40, 120, 170, 0.14);
+            color: #1f638f;
+        }
+
+        /* Form Thêm mới / Chỉnh sửa nằm inline trong bảng (giống ảnh 2 & 3) */
+        .inline-form-row td {
+            background-color: #f9fbfd;
+            padding: 16px 20px !important;
+            border-bottom: 1px solid #dce6ee;
+        }
+
+        .inline-form-container {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .inline-form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 14px;
+        }
+
+        .inline-form-group label {
+            width: 150px;
+            flex: 0 0 150px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            text-align: left;
+        }
+
+        .inline-form-group input[type="text"] {
+            flex: 1;
+            height: 30px;
+            padding: 4px 9px;
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            font-size: 13px;
+            color: #333;
+            background-color: #fff;
+            outline: none;
+        }
+
+        .inline-form-group input[type="text"]:focus:not(:disabled) {
+            border-color: #66afe9;
+            box-shadow: 0 0 4px rgba(102, 175, 233, 0.55);
+        }
+
+        .inline-form-group input[type="text"]:disabled {
+            background-color: #f2f2f2;
+            color: #777;
+            border-color: #dcdcdc;
+            cursor: not-allowed;
+        }
+
+        .inline-checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-left: 164px;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .inline-checkbox-row label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .inline-form-error {
+            margin-left: 164px;
+            margin-bottom: 8px;
+            color: #c9302c;
+            font-size: 12.5px;
+        }
+
+        .inline-form-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .inline-form-buttons .primary-btn {
+            min-width: 78px;
+            height: 32px;
+        }
+
+        /* Footer phân trang */
+        .permission-footer {
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-top: 1px solid #e5e5e5;
+            background: #fafafa;
+        }
+
+        .pager {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .pager button {
+            min-width: 34px;
+            height: 34px;
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #444;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .pager button:disabled {
+            opacity: .55;
+            cursor: default;
+        }
+
+        .pager .current-page {
+            background: #2878aa;
+            color: #fff;
+            border-color: #2878aa;
+        }
+
+        .page-size-label {
+            color: #777;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+        .permission-footer select {
+            height: 34px;
+            width: 70px;
+            border: 1px solid #ddd;
+            background: #fff;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        .record-count {
+            margin-left: auto;
+            color: #777;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* Toast thông báo */
+        .success-toast {
+            position: fixed;
+            right: 16px;
+            bottom: 22px;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 340px;
+            min-height: 70px;
+            padding: 12px 15px;
+            color: #fff;
+            background: rgba(76, 166, 91, .92);
+            box-shadow: 0 3px 12px rgba(0,0,0,.22);
+            border-radius: 3px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity .2s, transform .2s;
+        }
+
+        .success-toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .toast-check {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .success-toast strong,
+        .success-toast #toastMessage {
+            display: block;
+        }
+
+        .success-toast strong {
+            font-size: 14.5px;
+            font-style: italic;
+            margin-bottom: 2px;
+        }
+
+        .success-toast #toastMessage {
+            font-size: 13.5px;
+        }
+
+        .success-toast button {
+            align-self: flex-start;
+            margin-left: auto;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+    <!-- Chế độ chạy độc lập: chưa kết nối Supabase -->
+</head>
+<body>
+
+    <!-- 1. Thanh Header Chính (giữ nguyên banner đỏ) -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="brand-section">
+                <a href="Default.html" aria-label="Về trang Default.html">
+                    <img
+                        class="logo-hanoi"
+                        src="https://truong.hanoi.edu.vn/images/CSDLDiaPhuong/HaNoi/logo.png"
+                        alt="Logo HANOI-EDU"
+                    />
+                </a>
+                <span class="brand-name">HANOI-EDU</span>
+            </div>
+
+            <span class="school-name">TRƯỜNG TIỂU HỌC - THCS & THPT NEW YORK</span>
+
+            <!-- Dropdown phân hệ -->
+            <div id="moduleDropdown" class="module-dropdown">
+                <div id="moduleTrigger" class="module-trigger" role="button" tabindex="0" aria-expanded="false">
+                    <div class="module-trigger-left">
+                        <span id="currentModuleBadge" class="module-icon-badge" style="background-color:#157efb;"></span>
+                        <span id="currentModuleLabel" class="module-current-text">Quản trị hệ thống</span>
+                    </div>
+                    <span class="module-arrow-box">▼</span>
+                </div>
+
+                <div id="moduleMenuList" class="module-menu-list" role="listbox"></div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <div class="user-info">
+                <svg class="admin-user-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 12c2.48 0 4.5-2.02 4.5-4.5S14.48 3 12 3 7.5 5.02 7.5 7.5 9.52 12 12 12zm0 2c-3.04 0-9 1.52-9 4.5V21h18v-2.5c0-2.98-5.96-4.5-9-4.5z"/>
+                </svg>
+                <span class="user-role-tag">[admin]</span>
+                <span class="semester">Học kỳ I 2026-2027</span>
+            </div>
+
+            <a
+                class="guide-link"
+                href="https://tailieu.quangich.com/co-so-du-lieu-tich-hop-nghiep-vu-quan-ly-truong-hoc/ckh/1"
+                target="_blank"
+                rel="noopener noreferrer"
+            >Hướng dẫn</a>
+
+            <div class="nav-icons">
+                <span class="nav-icon-btn" title="Thông báo">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                </span>
+
+                <span class="nav-icon-btn" title="Truy cập nhanh">
+                    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="12" cy="12" r="9.5"></circle>
+                        <circle cx="12" cy="12" r="6" stroke-dasharray="2.2 2.2"></circle>
+                        <polyline points="12 7.5 12 12 15.5 13.8" stroke-width="2.1" stroke-linecap="round"></polyline>
+                    </svg>
+                </span>
+
+                <div id="systemMenuWrapper" class="system-menu-wrapper">
+                    <span id="systemAppsBtn" class="nav-icon-btn" title="Hệ thống" role="button" tabindex="0" aria-expanded="false">
+                        <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 7.5h4.5V3H3v4.5zm6.75 13.5h4.5v-4.5h-4.5V21zM3 21h4.5v-4.5H3V21zm0-6.75h4.5v-4.5H3v4.5zm6.75 0h4.5v-4.5h-4.5v4.5zM16.5 3v4.5H21V3h-4.5zm-6.75 4.5h4.5V3h-4.5v4.5zm6.75 6.75H21v-4.5h-4.5v4.5zm0 6.75H21v-4.5h-4.5V21z"/>
+                        </svg>
+                    </span>
+
+                    <div id="systemDropdownPanel" class="system-dropdown-panel" role="menu">
+                        <div class="system-dropdown-header">HỆ THỐNG</div>
+                        <div id="changePasswordItem" class="system-dropdown-item" role="menuitem">Đổi mật khẩu</div>
+                        <div class="system-dropdown-item" role="menuitem">Cấu hình hiển thị lưới</div>
+                        <div class="system-dropdown-item" role="menuitem">Danh sách ý kiến đã gửi</div>
+                        <div id="logoutSystemItem" class="system-dropdown-item" role="menuitem">Thoát</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Thanh Menu Chức Năng -->
+    <nav id="dynamicMenuBar" class="menu-bar" aria-label="Menu chức năng"></nav>
+
+    <div id="scopeBanner" class="scope-banner"></div>
+
+    <!-- 3. Nội dung chính: 1.1. Nhóm người dùng -->
+    <main class="permission-page">
+        <div class="permission-toolbar">
+            <div class="permission-title-group">
+                <span class="title-grid-icon" aria-hidden="true">
+                    <span style="background:#f39c12;"></span>
+                    <span style="background:#2980b9;"></span>
+                    <span style="background:#27ae60;"></span>
+                    <span style="background:#e74c3c;"></span>
+                </span>
+                <h1>1.1. Nhóm người dùng</h1>
+            </div>
+            <div class="permission-actions">
+                <button type="button" class="primary-btn" id="showAddFormBtn">Thêm mới</button>
+                <button type="button" class="primary-btn" id="deleteSelectedBtn">Xóa</button>
+                <button type="button" class="primary-btn" id="deletePermissionsBtn">Xóa phân quyền phần mềm và menu</button>
+                <button type="button" class="fullscreen-btn" id="fullscreenBtn" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
+            </div>
+        </div>
+
+        <div class="permission-table-wrap">
+            <table class="permission-table">
+                <thead>
+                    <tr>
+                        <th class="check-col"><input type="checkbox" id="selectAllGroups" aria-label="Chọn tất cả" /></th>
+                        <th class="edit-col">Sửa</th>
+                        <th class="number-col">STT</th>
+                        <th class="code-col text-left">Mã</th>
+                        <th class="name-col text-left">Tên</th>
+                        <th class="flag-col">Hiệu lực</th>
+                        <th class="flag-col">Là nhóm<br>quản trị</th>
+                        <th class="flag-col">Là nhóm hệ<br>thống</th>
+                    </tr>
+                </thead>
+                <tbody id="groupsTableBody"></tbody>
+            </table>
+        </div>
+
+        <footer class="permission-footer">
+            <div class="pager">
+                <button type="button" disabled title="Trang đầu">|◀</button>
+                <button type="button" disabled title="Trang trước">◀</button>
+                <button type="button" class="current-page">1</button>
+                <button type="button" disabled title="Trang sau">▶</button>
+                <button type="button" disabled title="Trang cuối">▶|</button>
+            </div>
+            <label class="page-size-label" for="pageSize">Số bản ghi/trang</label>
+            <select id="pageSize" aria-label="Số bản ghi mỗi trang">
+                <option selected>50</option>
+                <option>100</option>
+                <option>200</option>
+            </select>
+            <span class="record-count" id="recordCount">Dòng 0 đến 0/0</span>
+        </footer>
+    </main>
+
+    <div class="success-toast" id="successToast" role="status" aria-live="polite">
+        <span class="toast-check">✓</span>
+        <div>
+            <strong>Thành công</strong>
+            <span id="toastMessage">Cập nhật thành công!</span>
+        </div>
+        <button type="button" id="closeToastBtn" aria-label="Đóng thông báo">×</button>
+    </div>
+
+    <script>
+        const LOGOUT_URL = 'index.html';
+        const CHANGE_PASSWORD_URL = 'ChangePassword.html';
+        const DEFAULT_HOME_URL = 'Default.html';
+        const ACTIVE_MODULE_STORAGE_KEY = 'selectedActiveModule';
+
+        const ICONS = {
+            cap: `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 4.5 2.5 9.2 12 13.9 21.5 9.2 12 4.5" fill="#ffffff"/>
+                <path d="M6.4 12v3.6c0 1.4 2.5 2.5 5.6 2.5s5.6-1.1 5.6-2.5V12" stroke="#ffffff" stroke-width="1.9"/>
+                <line x1="20.4" y1="9.8" x2="20.4" y2="14.8" stroke="#fff3a1" stroke-width="1.8"/>
+                <circle cx="20.4" cy="15.6" r="1.1" fill="#fff3a1"/>
+            </svg>`,
+            doc: `<svg viewBox="0 0 24 24" fill="none">
+                <path d="M6.5 3.5h8.2l4.1 4.1v12.9H6.5V3.5z" fill="#ffffff"/>
+                <path d="M14.7 3.5v4.1h4.1" fill="#cce7fc"/>
+                <line x1="9.2" y1="11.2" x2="16.1" y2="11.2" stroke="#1da1f2" stroke-width="1.9" stroke-linecap="round"/>
+                <line x1="9.2" y1="14.5" x2="16.1" y2="14.5" stroke="#1da1f2" stroke-width="1.9" stroke-linecap="round"/>
+                <line x1="9.2" y1="17.8" x2="13.8" y2="17.8" stroke="#1da1f2" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>`,
+            newYorkSchoolOne: `<img src="https://cdn.phototourl.com/member/2026-10-24-32994162-f298-437d-84d7-427250d22b6e.png" alt="New York SchoolOne" />`,
+            gear: `<svg viewBox="0 0 24 24" fill="#ffffff">
+                <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+            </svg>`
+        };
+
+        const LEVEL_BAR_1_TO_10 = `
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1e88e5"><path d="M12 3L2 8v2h20V8L12 3zm-7 9v7H3v2h18v-2h-2v-7h-2v7h-3v-7h-4v7H7v-7H5z"/></svg>
+                    <span>1. Thông tin trường</span><span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu">
+                    <div class="menu-submenu-item" data-action="ho-so-truong">1.1. Hồ sơ trường</div>
+                </div>
+            </div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>2. Lớp học</span><span class="caret">▼</span></div></div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>3. Nhân sự</span><span class="caret">▼</span></div></div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>4. Học sinh</span><span class="caret">▼</span></div></div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>5. Nhập liệu</span><span class="caret">▼</span></div></div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>6. Tổng kết</span><span class="caret">▼</span></div></div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>7. In ấn</span><span class="caret">▼</span></div></div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>8. Thống kê</span><span class="caret">▼</span></div></div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>9. Báo cáo</span><span class="caret">▼</span></div></div>
+            <div class="menu-item-wrapper"><div class="menu-item"><span>10. Công cụ hỗ trợ</span><span class="caret">▼</span></div></div>
+        `;
+
+        const ADMIN_BAR_1_TO_4 = `
+            <div class="menu-item-wrapper">
+                <div class="menu-item">
+                    <span>1. Hệ thống</span>
+                    <span class="caret">▼</span>
+                </div>
+                <div class="menu-submenu admin-system-submenu">
+                    <div class="menu-submenu-item" data-action="nhom-nguoi-dung" onclick="window.location.href='NhomNguoiDung.html'">1.1. Nhóm người dùng</div>
+                    <div class="menu-submenu-item" data-action="phan-quyen-nhom-phan-mem" onclick="window.location.href='PhanQuyenNhomNguoiDungPhanMem.html'">1.2. Phân quyền nhóm người dùng phần mềm</div>
+                    <div class="menu-submenu-item" data-action="phan-quyen-nhom-menu" onclick="window.location.href='PhanQuyenNhomNguoiDungMenu.html'">1.3. Phân quyền nhóm người dùng menu</div>
+                    <div class="menu-submenu-item" data-action="danh-sach-nguoi-dung" onclick="window.location.href='DanhSachNguoiDung.html'">1.4. Danh sách người dùng</div>
+                </div>
+            </div>
+        `;
+
+        const MODULES = [
+            { id: 'ql_tieu_hoc', label: 'Quản lý giáo dục Tiểu học', color: '#8cc63f', icon: ICONS.cap, menuHtml: LEVEL_BAR_1_TO_10, note: '' },
+            { id: 'bc_sl_tieu_hoc', label: 'Báo cáo số liệu Tiểu học', color: '#1da1f2', icon: ICONS.doc, menuHtml: '', note: 'Giới thiệu phân hệ: Báo cáo số liệu Tiểu học.' },
+            { id: 'ql_thcs', label: 'Quản lý giáo dục THCS', color: '#8cc63f', icon: ICONS.cap, menuHtml: LEVEL_BAR_1_TO_10, note: '' },
+            { id: 'bc_sl_thcs', label: 'Báo cáo số liệu THCS', color: '#1da1f2', icon: ICONS.doc, menuHtml: '', note: 'Giới thiệu phân hệ: Báo cáo số liệu THCS.' },
+            { id: 'ql_thpt', label: 'Quản lý giáo dục THPT', color: '#8cc63f', icon: ICONS.cap, menuHtml: LEVEL_BAR_1_TO_10, note: '' },
+            { id: 'bc_sl_thpt', label: 'Báo cáo số liệu THPT', color: '#1da1f2', icon: ICONS.doc, menuHtml: '', note: 'Giới thiệu phân hệ: Báo cáo số liệu THPT.' },
+            { id: 'tuyen_sinh', label: 'Tuyển sinh đầu cấp', color: '#8cc63f', icon: ICONS.cap, menuHtml: '', note: 'Giới thiệu phân hệ: Tuyển sinh đầu cấp.' },
+            { id: 'new_york_schoolone', label: 'New York SchoolOne', color: '#ffffff', border: '1px solid #d9d9d9', icon: ICONS.newYorkSchoolOne, menuHtml: '', note: 'Giới thiệu phân hệ: New York SchoolOne.' },
+            { id: 'admin_sys', label: 'Quản trị hệ thống', color: '#157efb', icon: ICONS.gear, menuHtml: ADMIN_BAR_1_TO_4, note: '' }
+        ];
+
+        function getInitialModuleId() {
+            const savedActiveModule = sessionStorage.getItem(ACTIVE_MODULE_STORAGE_KEY);
+            if (savedActiveModule && MODULES.some(m => m.id === savedActiveModule)) {
+                return savedActiveModule;
+            }
+            return 'admin_sys';
+        }
+
+        const moduleDropdown = document.getElementById('moduleDropdown');
+        const moduleTrigger = document.getElementById('moduleTrigger');
+        const moduleMenuList = document.getElementById('moduleMenuList');
+        const currentModuleBadge = document.getElementById('currentModuleBadge');
+        const currentModuleLabel = document.getElementById('currentModuleLabel');
+        const dynamicMenuBar = document.getElementById('dynamicMenuBar');
+        const scopeBanner = document.getElementById('scopeBanner');
+
+        const systemMenuWrapper = document.getElementById('systemMenuWrapper');
+        const systemAppsBtn = document.getElementById('systemAppsBtn');
+        const systemDropdownPanel = document.getElementById('systemDropdownPanel');
+        const changePasswordItem = document.getElementById('changePasswordItem');
+        const logoutSystemItem = document.getElementById('logoutSystemItem');
+
+        let selectedId = getInitialModuleId();
+
+        function renderOptions() {
+            moduleMenuList.innerHTML = MODULES.map(m => `
+                <div class="module-option-item ${m.id === selectedId ? 'active' : ''}" data-id="${m.id}" role="option" aria-selected="${m.id === selectedId}">
+                    <span class="module-icon-badge" style="background-color:${m.color};${m.border ? `border:${m.border};` : ''}">${m.icon}</span>
+                    <span>${m.label}</span>
+                </div>
+            `).join('');
+
+            moduleMenuList.querySelectorAll('.module-option-item').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const moduleId = el.dataset.id;
+                    selectModule(moduleId);
+                    closeDropdown();
+                    if (moduleId.startsWith('ql_')) {
+                        window.location.href = DEFAULT_HOME_URL;
+                    }
+                });
+            });
+        }
+
+        function selectModule(id) {
+            const mod = MODULES.find(m => m.id === id) || MODULES[0];
+            selectedId = mod.id;
+            sessionStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, mod.id);
+
+            currentModuleBadge.style.backgroundColor = mod.color;
+            currentModuleBadge.style.border = mod.border || 'none';
+            currentModuleBadge.innerHTML = mod.icon;
+            currentModuleLabel.textContent = mod.label;
+
+            if (mod.menuHtml) {
+                dynamicMenuBar.classList.remove('hidden');
+                dynamicMenuBar.innerHTML = mod.menuHtml;
+            } else {
+                dynamicMenuBar.classList.add('hidden');
+                dynamicMenuBar.innerHTML = '';
+            }
+
+            if (mod.note) {
+                scopeBanner.classList.add('visible');
+                scopeBanner.textContent = mod.note;
+            } else {
+                scopeBanner.classList.remove('visible');
+                scopeBanner.textContent = '';
+            }
+
+            renderOptions();
+        }
+
+        function openDropdown() {
+            closeSystemDropdown();
+            moduleMenuList.classList.add('open');
+            moduleTrigger.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDropdown() {
+            moduleMenuList.classList.remove('open');
+            moduleTrigger.setAttribute('aria-expanded', 'false');
+        }
+
+        function openSystemDropdown() {
+            closeDropdown();
+            systemDropdownPanel.classList.add('open');
+            systemAppsBtn.classList.add('active');
+            systemAppsBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeSystemDropdown() {
+            systemDropdownPanel.classList.remove('open');
+            systemAppsBtn.classList.remove('active');
+            systemAppsBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        moduleTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            moduleMenuList.classList.contains('open') ? closeDropdown() : openDropdown();
+        });
+
+        systemAppsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            systemDropdownPanel.classList.contains('open') ? closeSystemDropdown() : openSystemDropdown();
+        });
+
+        changePasswordItem.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeSystemDropdown();
+            sessionStorage.setItem(ACTIVE_MODULE_STORAGE_KEY, selectedId);
+            window.location.href = CHANGE_PASSWORD_URL;
+        });
+
+        logoutSystemItem.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeSystemDropdown();
+            sessionStorage.removeItem('selectedEducationLevel');
+            sessionStorage.removeItem(ACTIVE_MODULE_STORAGE_KEY);
+            window.location.href = LOGOUT_URL;
+        });
+
+        systemDropdownPanel.querySelectorAll('.system-dropdown-item:not(#logoutSystemItem):not(#changePasswordItem)').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeSystemDropdown();
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!moduleDropdown.contains(e.target)) closeDropdown();
+            if (!systemMenuWrapper.contains(e.target)) closeSystemDropdown();
+        });
+
+        selectModule(selectedId);
+    </script>
+
+    <!-- Script xử lý 1.1. Nhóm người dùng -->
+    <script>
+    (() => {
+        // Chế độ độc lập: lưu dữ liệu tạm trên trình duyệt bằng localStorage.
+        // Chưa cần Supabase hoặc file cấu hình kết nối.
+        const LOCAL_STORAGE_KEY = 'ny_school_user_groups_local_v1';
+        let groups = [];
+        try {
+            const savedGroups = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+            groups = Array.isArray(savedGroups) ? savedGroups : [];
+        } catch (e) {
+            groups = [];
+        }
+        const usedNumericPrefixes = new Set();
+        groups.forEach(group => {
+            const match = String(group.code || '').match(/^(\d{2}_\d{8})_/);
+            if (match) usedNumericPrefixes.add(match[1]);
+        });
+        function persistGroups() {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(groups));
+        }
+
+        let isAdding = false;
+        let editingIndex = -1;
+
+        const tbody = document.getElementById('groupsTableBody');
+        const recordCount = document.getElementById('recordCount');
+        const selectAllCheckbox = document.getElementById('selectAllGroups');
+        const toast = document.getElementById('successToast');
+        let toastTimer = null;
+
+        function showToast(message) {
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[ch]);
+        }
+
+        // Sinh tiền tố số ngẫu nhiên dạng 00_00000000_ và đảm bảo luôn khác nhau
+        function generateUniquePrefix() {
+            let prefix = '';
+            do {
+                const part1 = String(Math.floor(Math.random() * 100)).padStart(2, '0');
+                const part2 = String(Math.floor(Math.random() * 100000000)).padStart(8, '0');
+                prefix = `${part1}_${part2}`;
+            } while (usedNumericPrefixes.has(prefix));
+            usedNumericPrefixes.add(prefix);
+            return prefix;
+        }
+
+        function buildInlineFormHtml(mode, group = null) {
+            const isEdit = mode === 'edit';
+            const codeValue = isEdit ? escapeHtml(group.code) : '';
+            const nameValue = isEdit ? escapeHtml(group.name) : '';
+            const isActive = isEdit ? group.isActive : false;
+            const isAdmin = isEdit ? group.isAdmin : false;
+            const disabledAttr = isEdit ? 'disabled' : '';
+            const submitLabel = isEdit ? 'Sửa' : 'Thêm';
+            const codePlaceholder = isEdit ? '' : '';
+
+            return `
+                <tr class="inline-form-row">
+                    <td colspan="8">
+                        <div class="inline-form-container">
+                            <div class="inline-form-group">
+                                <label for="inlineGroupCode">Mã nhóm quyền</label>
+                                <input id="inlineGroupCode" type="text" value="${codeValue}" placeholder="${codePlaceholder}" autocomplete="off" ${disabledAttr} />
+                            </div>
+                            <div class="inline-form-group">
+                                <label for="inlineGroupName">Tên nhóm quyền</label>
+                                <input id="inlineGroupName" type="text" value="${nameValue}" placeholder="${isEdit ? '' : ''}" autocomplete="off" ${disabledAttr} />
+                            </div>
+                            <div class="inline-checkbox-row">
+                                <input id="inlineIsActive" type="checkbox" ${isActive ? 'checked' : ''} />
+                                <label for="inlineIsActive">Hiệu lực?</label>
+                            </div>
+                            <div class="inline-checkbox-row">
+                                <input id="inlineIsAdmin" type="checkbox" ${isAdmin ? 'checked' : ''} />
+                                <label for="inlineIsAdmin">Là nhóm quản trị?</label>
+                            </div>
+                            <div id="inlineFormError" class="inline-form-error" role="alert"></div>
+                            <div class="inline-form-buttons">
+                                <button type="button" class="primary-btn" id="inlineSubmitBtn">${submitLabel}</button>
+                                <button type="button" class="primary-btn" id="inlineCancelBtn">Hủy</button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }
+
+        function renderTable() {
+            let html = '';
+
+            // Ảnh 3: Form thêm mới hiện ở ngay đầu bảng
+            if (isAdding) {
+                html += buildInlineFormHtml('add');
+            }
+
+            if (groups.length === 0 && !isAdding) {
+                html += '<tr class="empty-row"><td colspan="8">Không có bản ghi nào!</td></tr>';
+            } else {
+                groups.forEach((g, i) => {
+                    html += `
+                        <tr class="${editingIndex === i ? 'editing-row' : ''}">
+                            <td class="check-col"><input class="group-check" type="checkbox" data-index="${i}" aria-label="Chọn ${escapeHtml(g.code)}" /></td>
+                            <td class="edit-col"><button class="edit-row-btn" type="button" data-edit="${i}" title="Sửa nhóm người dùng" aria-label="Sửa nhóm người dùng">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button></td>
+                            <td class="number-col">${i + 1}</td>
+                            <td>${escapeHtml(g.code)}</td>
+                            <td>${escapeHtml(g.name)}</td>
+                            <td class="flag-col"><input type="checkbox" ${g.isActive ? 'checked' : ''} disabled /></td>
+                            <td class="flag-col"><input type="checkbox" ${g.isAdmin ? 'checked' : ''} disabled /></td>
+                            <td class="flag-col"><input type="checkbox" ${g.isSystem ? 'checked' : ''} disabled /></td>
+                        </tr>
+                    `;
+
+                    // Ảnh 2: Form chỉnh sửa hiện ngay bên dưới dòng được bấm cây bút
+                    if (editingIndex === i) {
+                        html += buildInlineFormHtml('edit', g);
+                    }
+                });
+            }
+
+            tbody.innerHTML = html;
+            recordCount.textContent = groups.length
+                ? `Dòng 1 đến ${groups.length}/${groups.length}`
+                : 'Dòng 0 đến 0/0';
+            selectAllCheckbox.checked = false;
+
+            bindTableEvents();
+        }
+
+        function bindTableEvents() {
+            // Nút cây bút sửa
+            tbody.querySelectorAll('[data-edit]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    isAdding = false;
+                    const clickedIndex = Number(btn.dataset.edit);
+                    editingIndex = editingIndex === clickedIndex ? -1 : clickedIndex;
+                    renderTable();
+                });
+            });
+
+            // Nút Hủy trong form inline
+            const cancelBtn = document.getElementById('inlineCancelBtn');
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', () => {
+                    isAdding = false;
+                    editingIndex = -1;
+                    renderTable();
+                });
+            }
+
+            // Nút Thêm / Sửa trong form inline
+            const submitBtn = document.getElementById('inlineSubmitBtn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', async () => {
+                    const errorBox = document.getElementById('inlineFormError');
+                    const isActive = document.getElementById('inlineIsActive').checked;
+                    const isAdmin = document.getElementById('inlineIsAdmin').checked;
+
+                    if (isAdding) {
+                        const rawSuffix = document.getElementById('inlineGroupCode').value.trim();
+                        const name = document.getElementById('inlineGroupName').value.trim();
+
+                        if (!rawSuffix || !name) {
+                            errorBox.textContent = 'Vui lòng nhập đầy đủ Mã nhóm quyền và Tên nhóm quyền.';
+                            return;
+                        }
+
+                        const prefix = generateUniquePrefix();
+                        const fullCode = `${prefix}_${rawSuffix}`;
+
+                        const newGroup = { code: fullCode, name, isActive, isAdmin, isSystem: true };
+                        groups.push(newGroup);
+                        persistGroups();
+
+                        isAdding = false;
+                        renderTable();
+                        showToast('Thành công');
+                    } else if (editingIndex >= 0) {
+                        // Chỉ cập nhật Hiệu lực và Là nhóm quản trị; Mã và Tên giữ nguyên
+                        const updated = { ...groups[editingIndex], isActive, isAdmin };
+                        groups[editingIndex] = updated;
+                        persistGroups();
+
+                        editingIndex = -1;
+                        renderTable();
+                        showToast('Cập nhật thành công!');
+                    }
+                });
+            }
+
+            // Tự động focus vào ô nhập mã khi mở form thêm mới
+            if (isAdding) {
+                const codeInput = document.getElementById('inlineGroupCode');
+                if (codeInput) codeInput.focus();
+            }
+        }
+
+        // Nút Thêm mới trên thanh công cụ
+        document.getElementById('showAddFormBtn').addEventListener('click', () => {
+            editingIndex = -1;
+            isAdding = true;
+            renderTable();
+        });
+
+        // Chọn tất cả checkbox
+        selectAllCheckbox.addEventListener('change', (e) => {
+            tbody.querySelectorAll('.group-check').forEach(cb => {
+                cb.checked = e.target.checked;
+            });
+        });
+
+        // Nút Xóa
+        document.getElementById('deleteSelectedBtn').addEventListener('click', () => {
+            const selected = [...tbody.querySelectorAll('.group-check:checked')]
+                .map(cb => Number(cb.dataset.index))
+                .sort((a, b) => b - a);
+
+            if (!selected.length) {
+                window.alert('Vui lòng chọn bản ghi cần xóa.');
+                return;
+            }
+            if (!window.confirm(`Bạn có chắc chắn muốn xóa ${selected.length} nhóm quyền đã chọn?`)) return;
+
+            selected.forEach(i => groups.splice(i, 1));
+            persistGroups();
+            editingIndex = -1;
+            renderTable();
+            showToast('Xóa thành công!');
+        });
+
+        // Nút Xóa phân quyền phần mềm và menu
+        document.getElementById('deletePermissionsBtn').addEventListener('click', () => {
+            const selected = tbody.querySelectorAll('.group-check:checked');
+            if (!selected.length) {
+                window.alert('Vui lòng chọn nhóm quyền cần xóa phân quyền.');
+                return;
+            }
+            if (!window.confirm(`Xóa phân quyền phần mềm và menu của ${selected.length} nhóm đã chọn?`)) return;
+            showToast('Đã xóa phân quyền phần mềm và menu!');
+        });
+
+        // Nút toàn màn hình
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen?.();
+            } else {
+                document.exitFullscreen?.();
+            }
+        });
+
+        document.getElementById('closeToastBtn').addEventListener('click', () => {
+            toast.classList.remove('show');
+        });
+
+        // Hiển thị dữ liệu cục bộ ngay khi mở trang.
+        renderTable();
+    })();
+    </script>
+
+</body>
+</html>
